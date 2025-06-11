@@ -1,0 +1,43 @@
+﻿using MediatR;
+using Microsoft.AspNetCore.Mvc;
+using System;
+using System.Collections.Generic;
+using System.Threading.Tasks;
+using UserManagement.Application.RolesPermissions.Commands;
+using UserManagement.Application.RolesPermissions.Queries;
+
+[ApiController]
+[Route("api/[controller]")]
+public class RolePermissionsController : ControllerBase
+{
+    private readonly IMediator _mediator;
+
+    public RolePermissionsController(IMediator mediator)
+    {
+        _mediator = mediator;
+    }
+
+    // POST: api/RolePermissions
+    [HttpPost]
+    public async Task<IActionResult> Create([FromBody] CreateRolePermissionCommand command)
+    {
+        var result = await _mediator.Send(command);
+        return CreatedAtAction(nameof(GetByRoleId), new { roleId = command.RoleId }, new { id = result });
+    }
+
+    // GET: api/RolePermissions/role/{roleId}
+    [HttpGet("role/{roleId}")]
+    public async Task<IActionResult> GetByRoleId(Guid roleId)
+    {
+        var result = await _mediator.Send(new GetRolePermissionsByRoleIdQuery(roleId));
+        return Ok(result);
+    }
+
+    // Optional: DELETE - if needed
+    // [HttpDelete("{id}")]
+    // public async Task<IActionResult> Delete(Guid id)
+    // {
+    //     await _mediator.Send(new DeleteRolePermissionCommand(id));
+    //     return NoContent();
+    // }
+}

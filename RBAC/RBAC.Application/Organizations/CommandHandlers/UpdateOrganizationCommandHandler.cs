@@ -1,0 +1,36 @@
+﻿using MediatR;
+using UserManagement.Application.Organizations.Commands;
+using UserManagement.Domain.IRepository.Organizations;
+using UserManagement.Domain.Models.Entity;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace UserManagement.Application.Organizations.CommandHandlers
+{
+    public class UpdateOrganizationCommandHandler : IRequestHandler<UpdateOrganizationCommand, bool>
+    {
+        private readonly IOrganizationRepository _repository;
+        public UpdateOrganizationCommandHandler(IOrganizationRepository repository) => _repository = repository;
+        public async Task<bool> Handle(UpdateOrganizationCommand request, CancellationToken cancellationToken)
+        {
+            var entity = new Organization
+            {
+                Id = request.Id,
+                Name = request.Name,
+                Code = request.Code,
+                Domain = request.Domain,
+                Status = request.Status,
+                SubscriptionPlan = request.SubscriptionPlan,
+                MaxUsers = request.MaxUsers,
+                Settings = request.Settings,
+                CreatedAt = request.CreatedAt,
+                UpdatedAt = DateTime.UtcNow,
+            };
+            return await _repository.UpdateOrganizationAsync(entity);
+        }
+    }
+
+}

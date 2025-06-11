@@ -1,0 +1,68 @@
+﻿using MediatR;
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc;
+using UserManagement.Application.Roles.Commands;
+using UserManagement.Application.Roles.Queries;
+
+namespace UserManagement.API.Controllers
+{
+    [ApiController]
+    [Tags("Role")]
+    [Route("api/[controller]")]
+    public class RoleController : ControllerBase
+    {
+        private readonly IMediator _mediator;
+
+        public RoleController(IMediator mediator)
+        {
+            _mediator = mediator;
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> GetAllRole()
+        {
+            var roleList = await _mediator.Send(new GetAllRoleQuery());
+            return Ok(roleList);
+        }
+
+        [HttpGet("{id}")]
+        public async Task<IActionResult> GetRoleById(Guid id)
+        {
+            var result = await _mediator.Send(new GetRoleByIdQuery(id));
+
+            if (result == null)
+                return NotFound();
+
+            return Ok(result);
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> CreateRole([FromBody] CreateRoleCommand command)
+        {
+            var roleId = await _mediator.Send(command);
+            return CreatedAtAction(nameof(CreateRole), new { id = roleId }, new { id = roleId });
+        }
+
+        [HttpPut]
+        public async Task<IActionResult> UpdateRole([FromBody] UpdateRoleCommand command)
+        {
+            if (command.Id != command.Id)
+                return BadRequest("ID in URL and body do not match.");
+
+            var updatedId = await _mediator.Send(command);
+            return Ok(new { Message = "Role updated successfully", Id = updatedId });
+        }
+
+        [HttpDelete("{id}")]
+        public async Task<IActionResult> DeleteRole(Guid id)
+        {
+            var result = await _mediator.Send(new DeleteRoleCommand(id));
+            if (!result)
+                return NotFound("Role not found or already deleted.");
+
+            return Ok("Role deleted successfully.");
+        }
+
+
+    }
+}
