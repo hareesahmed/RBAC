@@ -17,3 +17,4 @@
 /RBAC/RBAC.Domain/obj
 /RBAC/RBAC.Infrastructure/bin/Debug/net6.0
 /RBAC/RBAC.Infrastructure/obj
+/RBAC/.sonarqube
