@@ -46,9 +46,6 @@ namespace UserManagement.API.Controllers
         [HttpPut]
         public async Task<IActionResult> UpdateRole([FromBody] UpdateRoleCommand command)
         {
-            if (command.Id != command.Id)
-                return BadRequest("ID in URL and body do not match.");
-
             var updatedId = await _mediator.Send(command);
             return Ok(new { Message = "Role updated successfully", Id = updatedId });
         }

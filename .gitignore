@@ -18,3 +18,8 @@
 /RBAC/RBAC.Infrastructure/bin/Debug/net6.0
 /RBAC/RBAC.Infrastructure/obj
 /RBAC/.sonarqube
+/RBAC/.vs/AwalERP/CopilotIndices/17.14.670.39694
+/RBAC/UserManagement.API/obj
+/RBAC/UserManagement.Application/obj
+/RBAC/UserManagement.Domain/obj
+/RBAC/UserManagement.Infrastructure/obj

@@ -6,38 +6,41 @@ using System.Threading.Tasks;
 using UserManagement.Application.RolesPermissions.Commands;
 using UserManagement.Application.RolesPermissions.Queries;
 
-[ApiController]
-[Route("api/[controller]")]
-public class RolePermissionsController : ControllerBase
+namespace UserManagement.API.Controllers
 {
-    private readonly IMediator _mediator;
-
-    public RolePermissionsController(IMediator mediator)
+    [ApiController]
+    [Route("api/[controller]")]
+    public class RolePermissionsController : ControllerBase
     {
-        _mediator = mediator;
-    }
+        private readonly IMediator _mediator;
 
-    // POST: api/RolePermissions
-    [HttpPost]
-    public async Task<IActionResult> Create([FromBody] CreateRolePermissionCommand command)
-    {
-        var result = await _mediator.Send(command);
-        return CreatedAtAction(nameof(GetByRoleId), new { roleId = command.RoleId }, new { id = result });
-    }
+        public RolePermissionsController(IMediator mediator)
+        {
+            _mediator = mediator;
+        }
 
-    // GET: api/RolePermissions/role/{roleId}
-    [HttpGet("role/{roleId}")]
-    public async Task<IActionResult> GetByRoleId(Guid roleId)
-    {
-        var result = await _mediator.Send(new GetRolePermissionsByRoleIdQuery(roleId));
-        return Ok(result);
-    }
+        // POST: api/RolePermissions
+        [HttpPost]
+        public async Task<IActionResult> Create([FromBody] CreateRolePermissionCommand command)
+        {
+            var result = await _mediator.Send(command);
+            return CreatedAtAction(nameof(GetByRoleId), new { roleId = command.RoleId }, new { id = result });
+        }
 
-    // Optional: DELETE - if needed
-    // [HttpDelete("{id}")]
-    // public async Task<IActionResult> Delete(Guid id)
-    // {
-    //     await _mediator.Send(new DeleteRolePermissionCommand(id));
-    //     return NoContent();
-    // }
+        // GET: api/RolePermissions/role/{roleId}
+        [HttpGet("role/{roleId}")]
+        public async Task<IActionResult> GetByRoleId(Guid roleId)
+        {
+            var result = await _mediator.Send(new GetRolePermissionsByRoleIdQuery(roleId));
+            return Ok(result);
+        }
+
+        // Optional: DELETE - if needed
+        // [HttpDelete("{id}")]
+        // public async Task<IActionResult> Delete(Guid id)
+        // {
+        //     await _mediator.Send(new DeleteRolePermissionCommand(id));
+        //     return NoContent();
+        // }
+    }
 }
