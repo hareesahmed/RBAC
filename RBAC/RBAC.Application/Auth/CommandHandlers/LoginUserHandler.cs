@@ -106,9 +106,8 @@ namespace UserManagement.Application.Auth.CommandHandlers
             var roleClaim = principal.Claims.FirstOrDefault(c => c.Type == ClaimTypes.Role)?.Value;
 
             var refreshToken = JwtHelper.GenerateJwt(username!, roleClaim!, _config);
-
-            await AuthRepository.CreateUserSessionAsync(result.user_id, jwt, refreshToken);
-            await AuthRepository.UserManagementAuditlog(user.organization_id, result.user_id, "NewSession", jwt);
+           Guid sessionId = await AuthRepository.CreateUserSessionAsync(result.user_id, jwt, refreshToken);
+            await AuthRepository.RbacAuditlog(user.organization_id, result.user_id, "NewSession", sessionId);
 
             return new ResponseEntity<LoginResponse>
             {

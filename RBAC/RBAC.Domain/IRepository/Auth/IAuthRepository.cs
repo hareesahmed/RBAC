@@ -21,9 +21,9 @@ namespace UserManagement.Infrastructure.IRepository.Auth
         Task<UserDto> ValidateUserAsync(string username, string password, string role);
         Task UpdateFailedLoginAsync(Guid userId, int attempts, DateTime? lockUntil);
         Task ResetFailedLoginAsync(Guid userId);
-        Task CreateUserSessionAsync(Guid userId, string sessionToken, string? refreshToken);
+        Task<Guid> CreateUserSessionAsync(Guid userId, string sessionToken, string? refreshToken);
         Task<bool> InvalidateSessionAsync(string sessionToken);
-        Task<bool> UserManagementAuditlog(Guid OrgainzationId, Guid UserId, string Action, string sessionId);
+        Task<bool> RbacAuditlog(Guid OrgainzationId, Guid UserId, string Action, Guid sessionId);
 
     }
 }

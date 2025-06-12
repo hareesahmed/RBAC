@@ -143,7 +143,7 @@ namespace UserManagement.Infrastructure.Repository.Auth
                     UserId = userId
                 });
         }
-        public async Task CreateUserSessionAsync(Guid userId, string sessionToken, string? refreshToken)
+        public async Task<Guid> CreateUserSessionAsync(Guid userId, string sessionToken, string? refreshToken)
         {
             using var connection = CreateConnection();
             var sessionId = Guid.NewGuid();
@@ -170,6 +170,7 @@ namespace UserManagement.Infrastructure.Repository.Auth
                 LastAccessedAt = now,
                 RefreshToken = refreshToken
             });
+            return sessionId;
         }
 
         public async Task<bool> InvalidateSessionAsync(string sessionToken)
@@ -190,12 +191,12 @@ namespace UserManagement.Infrastructure.Repository.Auth
             return rows > 0;
         }
 
-        public async Task<bool> UserManagementAuditlog(Guid OrgainzationId, Guid UserId, string Action, string sessionId)
+        public async Task<bool> RbacAuditlog(Guid OrgainzationId, Guid UserId, string Action, Guid sessionId)
         {
 
             using var connection = CreateConnection();
             var query = @"
-        INSERT INTO manage_users.UserManagement_audit_log (
+        INSERT INTO manage_users.rbac_audit_log (
             organization_id, 
             user_id, 
             action, 
