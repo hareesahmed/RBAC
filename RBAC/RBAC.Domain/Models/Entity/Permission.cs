@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using System.Text.Json.Serialization;
 using System.Threading.Tasks;
 
 namespace UserManagement.Domain.Models.Entity
@@ -17,9 +18,12 @@ namespace UserManagement.Domain.Models.Entity
         public bool IsSystemPermission { get; set; } = false;
         public DateTime CreatedAt { get; set; }
         public DateTime UpdatedAt { get; set; }
-
+        public bool IsDeleted { get; set; }
+        public DateTime DeletedAt { get; set; }
         // Navigation properties
-        public Resource? Resource { get; set; }
+        [JsonIgnore]
+        public Screen? Resource { get; set; }
+        [JsonIgnore]
         public List<RolePermission> RolePermissions { get; set; } = new();
     }
 }

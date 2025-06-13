@@ -29,6 +29,8 @@ using UserManagement.Domain.IRepository.Users;
 using UserManagement.Infrastructure.Repository.Microservices;
 using UserManagement.Infrastructure.Repository.RolesPermissions;
 using UserManagement.Infrastructure.Repository.Users;
+using RBAC.Domain.IRepository;
+using RBAC.Infrastructure.Repository;
 
 namespace UserManagement.Infrastructure
 {
@@ -49,7 +51,8 @@ namespace UserManagement.Infrastructure
             services.AddScoped<IRolePermissionRep, RolePermissionRep>();
             services.AddScoped<IMicroserviceRep, MicroserviceRep>();
             services.AddScoped<INavigationMenuRepository, NavigationMenuRepository>();
-
+            services.AddScoped<IScreenRepository, ScreenRepository>();
+            services.AddScoped<IScreenActionRepository, ScreenActionRepository>();
             services.AddSingleton<DapperContext>();
         }
     }

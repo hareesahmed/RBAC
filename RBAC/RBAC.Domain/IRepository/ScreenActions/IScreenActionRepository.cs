@@ -1,0 +1,18 @@
+﻿using RBAC.Domain.Models.Entity;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace RBAC.Domain.IRepository
+{
+    public interface IScreenActionRepository
+    {
+        Task<IEnumerable<ScreenAction>> GetAllScreenActionsAsync();
+        Task<ScreenAction?> GetByIdScreenActionsAsync(Guid id);
+        Task<Guid> CreateScreenActionsAsync(ScreenAction screenAction);
+        Task<bool> UpdateScreenActionsAsync(ScreenAction screenAction);
+        Task<bool> DeleteScreenActionsAsync(Guid id);
+    }
+}

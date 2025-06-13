@@ -1,0 +1,19 @@
+﻿using RBAC.Domain.Models.Entity;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using UserManagement.Domain.Models.Entity;
+
+namespace RBAC.Domain.IRepository
+{
+    public interface IScreenRepository
+    {
+        Task<IEnumerable<Screen>> GetAllScreensAsync();
+        Task<Screen?> GetByIdScreensAsync(Guid id);
+        Task<Guid> CreateScreensAsync(Screen screen);
+        Task<bool> UpdateScreensAsync(Screen screen);
+        Task<bool> DeleteScreensAsync(Guid id);
+    }
+}

@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using System.Text.Json.Serialization;
 using System.Threading.Tasks;
 
 namespace UserManagement.Domain.Models.Entity
@@ -22,12 +23,15 @@ namespace UserManagement.Domain.Models.Entity
         public bool IsMenuItem { get; set; } = true;
         public bool IsActive { get; set; } = true;
         public string Metadata { get; set; } = "{}";
+        public bool IsDeleted { get; set; }
+        public DateTime DeletedAt { get; set; }
         public DateTime CreatedAt { get; set; }
         public DateTime UpdatedAt { get; set; }
         public Guid? CreatedBy { get; set; }
         public Guid? UpdatedBy { get; set; }
-
-        public  List<Microservice> Microservices { get; set; }
+        [JsonIgnore]
+        public List<Microservice> Microservices { get; set; }
     }
-
 }
+
+
