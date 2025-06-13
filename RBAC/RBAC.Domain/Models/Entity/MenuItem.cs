@@ -28,5 +28,8 @@ namespace UserManagement.Domain.Models.Entity
         public string Metadata { get; set; } 
         public DateTimeOffset created_at { get; set; }
         public DateTimeOffset updated_at { get; set; }
+        public bool IsDeleted { get; set; } = false;
+        public DateTimeOffset? DeletedAt { get; set; }
+
     }
 }

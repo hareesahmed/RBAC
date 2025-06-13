@@ -39,7 +39,6 @@ namespace UserManagement.Application.Auth.CommandHandlers
                     Token = newAccessToken,
                     Role = roleClaim!,
                     UserName = username!,
-                    UserId = Guid.Empty
                 });
             }
         

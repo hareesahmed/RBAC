@@ -52,7 +52,7 @@ namespace UserManagement.API.Controllers
             if (!success)
                 return NotFound();
 
-            return NoContent();
+            return Ok("Updated Successfully");
         }
 
         [HttpDelete("{id}")]

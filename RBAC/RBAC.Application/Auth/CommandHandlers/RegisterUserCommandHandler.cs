@@ -12,6 +12,7 @@ using System.Data;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using UserManagement.Domain.IRepository.UserRoles;
 
 namespace UserManagement.Application.Auth.CommandHandlers
 {
@@ -20,12 +21,14 @@ namespace UserManagement.Application.Auth.CommandHandlers
         private readonly IAuthRepository _repo;
         private readonly IEmailService _emailService;
         private readonly IJwtService _jwtService;
+        private readonly IUserRoleRepository _roleRepository;
 
-        public RegisterUserCommandHandler(IAuthRepository repo, IEmailService emailService, IJwtService jwtService)
+        public RegisterUserCommandHandler(IAuthRepository repo, IEmailService emailService, IJwtService jwtService, IUserRoleRepository userRoleRepository)
         {
             _repo = repo;
             _emailService = emailService;
             _jwtService = jwtService;
+            _roleRepository = userRoleRepository;
         }
 
         public async Task<Guid> Handle(RegisterUserCommand request, CancellationToken cancellationToken)
@@ -44,7 +47,21 @@ namespace UserManagement.Application.Auth.CommandHandlers
             };
 
             var userId = await _repo.RegisterUserAsync(user);
+            var userRole = new UserRole
+            {
+                Id = Guid.NewGuid(),
+                UserId = userId,
+                RoleId = Guid.Parse("22222222-2222-2222-2222-222222222222"), // user role
+                AssignedAt = DateTime.UtcNow,
+                AssignedBy = null,
+                ExpiresAt = null,
+                IsActive = true,
+                AssignmentContext = "{}",
+                IsDeleted = false,
+                DeletedAt = null
+            };
 
+            await _roleRepository.InsertUserRoleAsync(userRole);
             var token = _jwtService.GenerateEmailVerificationToken(userId);
             await _emailService.SendVerificationEmailAsync(user.Email, token);
 

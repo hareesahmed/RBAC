@@ -39,7 +39,7 @@ namespace UserManagement.Infrastructure.Repository.MenuItems
                     created_at,
                     updated_at
                 FROM manage_users.menu_items
-                WHERE is_active = true
+                WHERE is_active = true and is_deleted = false
                 ORDER BY sort_order;
             ";
             return await _db.QueryAsync<MenuItem>(sql);
@@ -64,7 +64,7 @@ namespace UserManagement.Infrastructure.Repository.MenuItems
                     created_at,
                     updated_at
                 FROM manage_users.menu_items
-                WHERE id = @Id AND is_active = true;
+                WHERE id = @Id AND is_active = true and is_deleted = false;
             ";
 
             return await _db.QueryFirstOrDefaultAsync<MenuItem>(sql, new { Id = id });
@@ -73,17 +73,18 @@ namespace UserManagement.Infrastructure.Repository.MenuItems
         {
             var sql = @"
             INSERT INTO manage_users.menu_items 
-            (id, menu_id, screen_id, parent_item_id, title, icon, sort_order, is_active, is_separator, external_url, badge_text, metadata, created_at, updated_at)
-            VALUES (@Id, @menu_id, @ScreenId, @ParentItemId, @Title, @Icon, @SortOrder, true, @IsSeparator, @ExternalUrl, @BadgeText, @Metadata::jsonb, @created_at, @updated_at);
+            (id, menu_id, screen_id, parent_item_id, title, icon, sort_order, is_active, is_separator, external_url, badge_text, metadata, created_at, updated_at,is_deleted,deleted_at)
+            VALUES (@Id, @menu_id, @ScreenId, @ParentItemId, @Title, @Icon, @SortOrder, true, @IsSeparator, @ExternalUrl, @BadgeText, @Metadata::jsonb, @created_at, @updated_at,@IsDeleted,@DeletedAt);
         ";
 
             item.Id = Guid.NewGuid();
             item.created_at = item.updated_at = DateTimeOffset.UtcNow;
+            item.IsDeleted = false;
+            item.DeletedAt = null;
 
             await _db.ExecuteAsync(sql, item);
             return item.Id;
         }
-
         public async Task<bool> UpdateAsync(MenuItem item)
         {
             var sql = @"
@@ -110,12 +111,22 @@ namespace UserManagement.Infrastructure.Repository.MenuItems
         public async Task<bool> DeleteAsync(Guid id)
         {
             var sql = @"
-            UPDATE manage_users.menu_items SET 
-                is_active = false, 
-                updated_at = @UpdatedAt 
-            WHERE id = @Id;
-        ";
-            var result = await _db.ExecuteAsync(sql, new { Id = id, UpdatedAt = DateTimeOffset.UtcNow });
+                UPDATE manage_users.menu_items 
+                SET 
+                    is_active = false,
+                    is_deleted = true,
+                    deleted_at = @DeletedAt,
+                    updated_at = @UpdatedAt
+                WHERE id = @Id;
+            ";
+
+            var result = await _db.ExecuteAsync(sql, new
+            {
+                Id = id,
+                UpdatedAt = DateTimeOffset.UtcNow,
+                DeletedAt = DateTimeOffset.UtcNow
+            });
+
             return result > 0;
         }
     }

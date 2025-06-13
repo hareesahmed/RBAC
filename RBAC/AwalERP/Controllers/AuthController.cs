@@ -44,16 +44,16 @@ namespace UserManagement.API.Controllers
         [Authorize]
         public async Task<IActionResult> ChangePassword(ChangePasswordRequest request)
         {
-            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier)
+            var userName = User.FindFirstValue(ClaimTypes.NameIdentifier)
                          ?? User.FindFirstValue(ClaimTypes.Name)
                          ?? User.FindFirstValue("sub"); 
 
-            if (string.IsNullOrEmpty(userId))
+            if (string.IsNullOrEmpty(userName))
                 return Unauthorized();
 
             var command = new ChangePasswordCommand
             {
-                UserId = userId,
+                UserName = userName,
                 OldPassword = request.OldPassword,
                 NewPassword = request.NewPassword
             };

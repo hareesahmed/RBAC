@@ -42,12 +42,12 @@ namespace UserManagement.Infrastructure.Repository.Auth
 
         public async Task UpdatePasswordAsync(Guid userId, string newPasswordHash)
         {
-            string sql = "UPDATE manage_users.users SET password_hash = @PasswordHash, updated_at = NOW() WHERE id = @Id";
+            string sql = "UPDATE manage_users.users SET password_hash = @PasswordHash, updated_at = NOW(),password_changed_at=NOW() WHERE id = @Id";
             await _db.ExecuteAsync(sql, new { PasswordHash = newPasswordHash, Id = userId });
         }
         public async Task<User> GetActiveUserByUsernameAsync(string username)
         {
-            string sql = "SELECT * FROM manage_users.vw_active_users WHERE username = @Username";
+            string sql = "SELECT username,password_hash,id FROM manage_users.users WHERE username = @Username";
             return await _db.QueryFirstOrDefaultAsync<User>(sql, new { Username = username });
         }
 
@@ -67,7 +67,7 @@ namespace UserManagement.Infrastructure.Repository.Auth
 
             const string sql = @"
             SELECT manage_users.register_user(
-                @OrganizationId,
+                @Organization_Id,
                 @Username,
                 @Email,
                 @PasswordHash,
