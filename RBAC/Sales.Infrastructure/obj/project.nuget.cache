@@ -1,12 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "LcE66EmP27k=",
+  "dgSpecHash": "ixVUZZEh8Xk=",
   "success": true,
   "projectFilePath": "D:\\VISUAL STUDIO 2022\\AwalERPGit\\RBAC\\Sales.Infrastructure\\Sales.Infrastructure.csproj",
-  "expectedPackageFiles": [
-    "C:\\Users\\cipl1411\\.nuget\\packages\\dapper\\2.1.66\\dapper.2.1.66.nupkg.sha512",
-    "C:\\Users\\cipl1411\\.nuget\\packages\\microsoft.bcl.asyncinterfaces\\9.0.1\\microsoft.bcl.asyncinterfaces.9.0.1.nupkg.sha512",
-    "C:\\Users\\cipl1411\\.nuget\\packages\\system.reflection.emit.lightweight\\4.7.0\\system.reflection.emit.lightweight.4.7.0.nupkg.sha512"
-  ],
+  "expectedPackageFiles": [],
   "logs": []
 }
