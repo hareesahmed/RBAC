@@ -11,8 +11,6 @@ namespace UserManagement.Infrastructure.DbConnection
 {
     public class DapperContext
     {
-
-
         private readonly IConfiguration _configuration;
         private readonly string _connectionString;
 

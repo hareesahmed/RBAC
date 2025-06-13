@@ -1,0 +1,6 @@
+D:\AwalPlastics\RBAC\Sales.API\obj\Debug\net6.0\Sales.API.csproj.AssemblyReference.cache
+D:\AwalPlastics\RBAC\Sales.API\obj\Debug\net6.0\Sales.API.GeneratedMSBuildEditorConfig.editorconfig
+D:\AwalPlastics\RBAC\Sales.API\obj\Debug\net6.0\Sales.API.AssemblyInfoInputs.cache
+D:\AwalPlastics\RBAC\Sales.API\obj\Debug\net6.0\Sales.API.AssemblyInfo.cs
+D:\AwalPlastics\RBAC\Sales.API\obj\Debug\net6.0\Sales.API.csproj.CoreCompileInputs.cache
+D:\AwalPlastics\RBAC\Sales.API\obj\Debug\net6.0\Sales.API.MvcApplicationPartsAssemblyInfo.cache

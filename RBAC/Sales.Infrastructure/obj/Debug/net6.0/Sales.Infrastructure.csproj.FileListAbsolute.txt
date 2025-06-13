@@ -1,0 +1,5 @@
+D:\AwalPlastics\RBAC\Sales.Infrastructure\obj\Debug\net6.0\Sales.Infrastructure.csproj.AssemblyReference.cache
+D:\AwalPlastics\RBAC\Sales.Infrastructure\obj\Debug\net6.0\Sales.Infrastructure.GeneratedMSBuildEditorConfig.editorconfig
+D:\AwalPlastics\RBAC\Sales.Infrastructure\obj\Debug\net6.0\Sales.Infrastructure.AssemblyInfoInputs.cache
+D:\AwalPlastics\RBAC\Sales.Infrastructure\obj\Debug\net6.0\Sales.Infrastructure.AssemblyInfo.cs
+D:\AwalPlastics\RBAC\Sales.Infrastructure\obj\Debug\net6.0\Sales.Infrastructure.csproj.CoreCompileInputs.cache

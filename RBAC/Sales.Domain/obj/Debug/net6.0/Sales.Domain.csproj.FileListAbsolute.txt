@@ -1,0 +1,4 @@
+D:\AwalPlastics\RBAC\Sales.Domain\obj\Debug\net6.0\Sales.Domain.GeneratedMSBuildEditorConfig.editorconfig
+D:\AwalPlastics\RBAC\Sales.Domain\obj\Debug\net6.0\Sales.Domain.AssemblyInfoInputs.cache
+D:\AwalPlastics\RBAC\Sales.Domain\obj\Debug\net6.0\Sales.Domain.AssemblyInfo.cs
+D:\AwalPlastics\RBAC\Sales.Domain\obj\Debug\net6.0\Sales.Domain.csproj.CoreCompileInputs.cache
