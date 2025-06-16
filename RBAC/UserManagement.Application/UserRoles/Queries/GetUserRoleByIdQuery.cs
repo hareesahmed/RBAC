@@ -1,0 +1,12 @@
+﻿using MediatR;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using UserManagement.Domain.Models.Entity;
+
+namespace RBAC.Application.UserRoles.Queries
+{
+    public record GetUserRoleByIdQuery(Guid Id) : IRequest<UserRole>;
+}

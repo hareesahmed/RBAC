@@ -3,17 +3,15 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.10.35027.167
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "UserManagement.API", "AwalERP\UserManagement.API.csproj", "{F5C7F60D-B4DD-4862-9A61-E289F6AD2999}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "UserManagement.API", "UserManagement.API\UserManagement.API.csproj", "{F5C7F60D-B4DD-4862-9A61-E289F6AD2999}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "UserManagement.Application", "RBAC.Application\UserManagement.Application.csproj", "{36158CB1-4F13-4C78-B21F-1E9E306EA9F1}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "UserManagement.Application", "UserManagement.Application\UserManagement.Application.csproj", "{36158CB1-4F13-4C78-B21F-1E9E306EA9F1}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "UserManagement.Domain", "RBAC.Domain\UserManagement.Domain.csproj", "{FEA7DEBB-9C1B-4D0B-BF70-976E5BA40E6C}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "UserManagement.Domain", "UserManagement.Domain\UserManagement.Domain.csproj", "{FEA7DEBB-9C1B-4D0B-BF70-976E5BA40E6C}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "UserManagement.Infrastructure", "RBAC.Infrastructure\UserManagement.Infrastructure.csproj", "{65552843-29D6-4D46-BD41-44A23D825CEF}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "UserManagement.Infrastructure", "UserManagement.Infrastructure\UserManagement.Infrastructure.csproj", "{65552843-29D6-4D46-BD41-44A23D825CEF}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Services", "Services", "{2904155B-E29A-473C-9EFE-DB0C7FDF940E}"
-EndProject
-Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Sales", "Sales", "{E2183FDA-BFF2-4895-8F40-2F4C1088CD48}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "UserManagement", "UserManagement", "{C0CC2094-7013-494B-AEAE-4C9ECB564D3C}"
 EndProject
@@ -48,7 +46,6 @@ Global
 		{36158CB1-4F13-4C78-B21F-1E9E306EA9F1} = {C0CC2094-7013-494B-AEAE-4C9ECB564D3C}
 		{FEA7DEBB-9C1B-4D0B-BF70-976E5BA40E6C} = {C0CC2094-7013-494B-AEAE-4C9ECB564D3C}
 		{65552843-29D6-4D46-BD41-44A23D825CEF} = {C0CC2094-7013-494B-AEAE-4C9ECB564D3C}
-		{E2183FDA-BFF2-4895-8F40-2F4C1088CD48} = {2904155B-E29A-473C-9EFE-DB0C7FDF940E}
 		{C0CC2094-7013-494B-AEAE-4C9ECB564D3C} = {2904155B-E29A-473C-9EFE-DB0C7FDF940E}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
