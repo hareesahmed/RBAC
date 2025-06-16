@@ -23,3 +23,6 @@
 /RBAC/UserManagement.Application/obj
 /RBAC/UserManagement.Domain/obj
 /RBAC/UserManagement.Infrastructure/obj
+/RBAC/UserManagement.Application/bin/Debug/net6.0
+/RBAC/UserManagement.Domain/bin/Debug/net6.0
+/RBAC/UserManagement.Infrastructure/bin/Debug/net6.0
