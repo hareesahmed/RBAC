@@ -37,7 +37,8 @@ namespace UserManagement.Infrastructure.Repository.Roles
                     updated_at AS UpdatedAt, 
                     created_by AS CreatedBy, 
                     updated_by AS UpdatedBy
-                FROM manage_users.roles";
+                FROM manage_users.roles
+                WHERE is_active = true AND is_deleted = false";
 
             return await _dbConnection.QueryAsync<Role>(sql);
         }
@@ -74,7 +75,7 @@ namespace UserManagement.Infrastructure.Repository.Roles
                      VALUES (
                          @Id, @OrganizationId, @Name, @Code, @Description, @RoleType,
                          @IsActive, @IsSystemRole, @ParentRoleId,
-                         @CreatedAt, @UpdatedAt, @CreatedBy, @UpdatedBy,@IsDeleted,DeletedAt
+                         @CreatedAt, @UpdatedAt, @CreatedBy, @UpdatedBy,@IsDeleted,@Deleted_At
                      )";
 
             await _dbConnection.ExecuteAsync(sql, role);
@@ -101,11 +102,9 @@ namespace UserManagement.Infrastructure.Repository.Roles
 
         public async Task<bool> DeleteRole(Guid Id)
         {
-            var sql = @"DELETE FROM manage_users.roles WHERE id = @Id";
+            var sql = @"update manage_users.roles set is_deleted=true,deleted_at= NOW() WHERE id = @Id";
             var affectedRows = await _dbConnection.ExecuteAsync(sql, new { Id });
             return affectedRows > 0;
         }
-
-
     }
 }

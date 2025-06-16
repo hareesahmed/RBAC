@@ -20,9 +20,22 @@ namespace UserManagement.Infrastructure.Repository.UserRoles
         {
             _dbConnection = new NpgsqlConnection(configuration.GetConnectionString("PostgresConnection"));
         }
-        public Task<UserRole> GetUserRoleById(Guid Id)
+        public async Task<UserRole> GetUserRoleById(Guid Id)
         {
-            throw new NotImplementedException();
+            var sql = @"SELECT 
+                    id AS Id, 
+                    user_id As UserId, 
+                    role_id As RoleId, 
+                    assigned_at As AssignedAt, 
+                    assigned_by As AssignedBy, 
+                    expires_at As ExpiresAt, 
+                    is_active As IsActive, 
+                    assignment_context As AssignmentContext, 
+                    is_deleted AS IsDeleted, 
+                    deleted_at AS DeletedAt 
+                FROM manage_users.user_roles WHERE id= @Id";
+
+            return await _dbConnection.QueryFirstOrDefaultAsync<UserRole>(sql, new { Id = Id });
         }
 
         public async Task InsertUserRoleAsync(UserRole userRole)
@@ -42,7 +55,7 @@ namespace UserManagement.Infrastructure.Repository.UserRoles
 
         public async Task<bool> DeleteUserRole(Guid Id)
         {
-            var sql = @"DELETE FROM manage_users.user_roles WHERE id = @Id";
+            var sql = @"Update manage_users.user_roles set is_deleted=true,deleted_at= NOW() WHERE id = @Id";
             var affectedRows = await _dbConnection.ExecuteAsync(sql, new { Id });
             return affectedRows > 0;
         }

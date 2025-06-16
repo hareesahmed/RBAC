@@ -31,7 +31,9 @@ namespace UserManagement.Application.UserRoles.CommandHandlers
                 ExpiresAt = DateTime.UtcNow,
                 AssignedAt = DateTime.UtcNow,
                 AssignedBy = request.AssignedBy,
-                AssignmentContext = request.AssignmentContext
+                AssignmentContext = request.AssignmentContext,
+                IsDeleted = false,
+                DeletedAt = DateTime.UtcNow,
             };
 
             await _repository.InsertUserRoleAsync(userRole);

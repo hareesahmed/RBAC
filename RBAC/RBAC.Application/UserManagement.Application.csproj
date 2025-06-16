@@ -13,8 +13,6 @@
     <Folder Include="Group\Commands\" />
     <Folder Include="Group\Queries\" />
     <Folder Include="Group\QueryHandlers\" />
-    <Folder Include="UserRoles\Queries\" />
-    <Folder Include="UserRoles\QueryHandlers\" />
   </ItemGroup>
 
   <ItemGroup>

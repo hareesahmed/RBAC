@@ -35,7 +35,9 @@ namespace UserManagement.Application.Roles.CommandHandlers
                 CreatedAt = DateTime.UtcNow,
                 UpdatedAt = DateTime.UtcNow,
                 CreatedBy = request.CreatedBy,
-                UpdatedBy = request.CreatedBy
+                UpdatedBy = request.CreatedBy,
+                IsDeleted = false,
+                Deleted_At = DateTime.UtcNow,
             };
 
             await _repository.InsertRoleAsync(role);

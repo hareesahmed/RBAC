@@ -1,6 +1,7 @@
 ﻿using MediatR;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using RBAC.Application.UserRoles.Queries;
 using UserManagement.Application.Roles.Commands;
 using UserManagement.Application.UserRoles.Commands;
 
@@ -16,6 +17,17 @@ namespace UserManagement.API.Controllers
         public UserRolesController(IMediator mediator)
         {
             _mediator = mediator;
+        }
+
+        [HttpGet("{id}")]
+        public async Task<IActionResult> GetUserRoleById(Guid id)
+        {
+            var result = await _mediator.Send(new GetUserRoleByIdQuery(id));
+
+            if (result == null)
+                return NotFound();
+
+            return Ok(result);
         }
 
         [HttpPost]
