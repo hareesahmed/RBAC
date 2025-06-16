@@ -1675,24 +1675,19 @@
     ]
   },
   "packageFolders": {
-    "C:\\Users\\cipl1260\\.nuget\\packages\\": {},
-    "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages": {}
+    "C:\\Users\\cipl1411\\.nuget\\packages\\": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "D:\\AwalPlastics\\RBAC\\Sales.Application\\Sales.Application.csproj",
+      "projectUniqueName": "D:\\VISUAL STUDIO 2022\\AwalERPGit\\RBAC\\Sales.Application\\Sales.Application.csproj",
       "projectName": "Sales.Application",
-      "projectPath": "D:\\AwalPlastics\\RBAC\\Sales.Application\\Sales.Application.csproj",
-      "packagesPath": "C:\\Users\\cipl1260\\.nuget\\packages\\",
-      "outputPath": "D:\\AwalPlastics\\RBAC\\Sales.Application\\obj\\",
+      "projectPath": "D:\\VISUAL STUDIO 2022\\AwalERPGit\\RBAC\\Sales.Application\\Sales.Application.csproj",
+      "packagesPath": "C:\\Users\\cipl1411\\.nuget\\packages\\",
+      "outputPath": "D:\\VISUAL STUDIO 2022\\AwalERPGit\\RBAC\\Sales.Application\\obj\\",
       "projectStyle": "PackageReference",
-      "fallbackFolders": [
-        "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
-      ],
       "configFilePaths": [
-        "C:\\Users\\cipl1260\\AppData\\Roaming\\NuGet\\NuGet.Config",
-        "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
+        "C:\\Users\\cipl1411\\AppData\\Roaming\\NuGet\\NuGet.Config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
       ],
       "originalTargetFrameworks": [
@@ -1707,11 +1702,11 @@
         "net6.0": {
           "targetAlias": "net6.0",
           "projectReferences": {
-            "D:\\AwalPlastics\\RBAC\\Sales.Domain\\Sales.Domain.csproj": {
-              "projectPath": "D:\\AwalPlastics\\RBAC\\Sales.Domain\\Sales.Domain.csproj"
+            "D:\\VISUAL STUDIO 2022\\AwalERPGit\\RBAC\\Sales.Domain\\Sales.Domain.csproj": {
+              "projectPath": "D:\\VISUAL STUDIO 2022\\AwalERPGit\\RBAC\\Sales.Domain\\Sales.Domain.csproj"
             },
-            "D:\\AwalPlastics\\RBAC\\Sales.Infrastructure\\Sales.Infrastructure.csproj": {
-              "projectPath": "D:\\AwalPlastics\\RBAC\\Sales.Infrastructure\\Sales.Infrastructure.csproj"
+            "D:\\VISUAL STUDIO 2022\\AwalERPGit\\RBAC\\Sales.Infrastructure\\Sales.Infrastructure.csproj": {
+              "projectPath": "D:\\VISUAL STUDIO 2022\\AwalERPGit\\RBAC\\Sales.Infrastructure\\Sales.Infrastructure.csproj"
             }
           }
         }

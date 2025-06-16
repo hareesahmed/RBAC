@@ -10,9 +10,9 @@ namespace Sales.Domain.IRepository.EnquiryTypes
     public interface IEnquiryTypeRepository
     {
         Task<IEnumerable<EnquiryType>> GetAllAsync();
-        Task<EnquiryType> GetByIdAsync(Guid id);
-        Task<Guid> CreateAsync(EnquiryType menuItem);
-        Task<bool> UpdateAsync(EnquiryType menuItem);
-        Task<bool> DeleteAsync(Guid id);
+        Task<EnquiryType> GetByIdAsync(int id);
+        Task<int> CreateAsync(EnquiryType enquiryType);
+        Task<bool> UpdateAsync(EnquiryType enquiryType);
+        Task<bool> DeleteAsync(int id);
     }
 }

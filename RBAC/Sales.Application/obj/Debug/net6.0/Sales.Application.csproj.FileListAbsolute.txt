@@ -3,3 +3,20 @@ D:\AwalPlastics\RBAC\Sales.Application\obj\Debug\net6.0\Sales.Application.Genera
 D:\AwalPlastics\RBAC\Sales.Application\obj\Debug\net6.0\Sales.Application.AssemblyInfoInputs.cache
 D:\AwalPlastics\RBAC\Sales.Application\obj\Debug\net6.0\Sales.Application.AssemblyInfo.cs
 D:\AwalPlastics\RBAC\Sales.Application\obj\Debug\net6.0\Sales.Application.csproj.CoreCompileInputs.cache
+D:\VISUAL STUDIO 2022\AwalERPGit\RBAC\Sales.Application\bin\Debug\net6.0\Sales.Application.deps.json
+D:\VISUAL STUDIO 2022\AwalERPGit\RBAC\Sales.Application\bin\Debug\net6.0\Sales.Application.dll
+D:\VISUAL STUDIO 2022\AwalERPGit\RBAC\Sales.Application\bin\Debug\net6.0\Sales.Application.pdb
+D:\VISUAL STUDIO 2022\AwalERPGit\RBAC\Sales.Application\bin\Debug\net6.0\Sales.Domain.dll
+D:\VISUAL STUDIO 2022\AwalERPGit\RBAC\Sales.Application\bin\Debug\net6.0\Sales.Infrastructure.dll
+D:\VISUAL STUDIO 2022\AwalERPGit\RBAC\Sales.Application\bin\Debug\net6.0\Sales.Domain.pdb
+D:\VISUAL STUDIO 2022\AwalERPGit\RBAC\Sales.Application\bin\Debug\net6.0\Sales.Infrastructure.pdb
+D:\VISUAL STUDIO 2022\AwalERPGit\RBAC\Sales.Application\obj\Debug\net6.0\Sales.Application.csproj.AssemblyReference.cache
+D:\VISUAL STUDIO 2022\AwalERPGit\RBAC\Sales.Application\obj\Debug\net6.0\Sales.Application.GeneratedMSBuildEditorConfig.editorconfig
+D:\VISUAL STUDIO 2022\AwalERPGit\RBAC\Sales.Application\obj\Debug\net6.0\Sales.Application.AssemblyInfoInputs.cache
+D:\VISUAL STUDIO 2022\AwalERPGit\RBAC\Sales.Application\obj\Debug\net6.0\Sales.Application.AssemblyInfo.cs
+D:\VISUAL STUDIO 2022\AwalERPGit\RBAC\Sales.Application\obj\Debug\net6.0\Sales.Application.csproj.CoreCompileInputs.cache
+D:\VISUAL STUDIO 2022\AwalERPGit\RBAC\Sales.Application\obj\Debug\net6.0\Sales.Ap.0A743CAB.Up2Date
+D:\VISUAL STUDIO 2022\AwalERPGit\RBAC\Sales.Application\obj\Debug\net6.0\Sales.Application.dll
+D:\VISUAL STUDIO 2022\AwalERPGit\RBAC\Sales.Application\obj\Debug\net6.0\refint\Sales.Application.dll
+D:\VISUAL STUDIO 2022\AwalERPGit\RBAC\Sales.Application\obj\Debug\net6.0\Sales.Application.pdb
+D:\VISUAL STUDIO 2022\AwalERPGit\RBAC\Sales.Application\obj\Debug\net6.0\ref\Sales.Application.dll

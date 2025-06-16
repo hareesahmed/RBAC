@@ -2,3 +2,14 @@ D:\AwalPlastics\RBAC\Sales.Domain\obj\Debug\net6.0\Sales.Domain.GeneratedMSBuild
 D:\AwalPlastics\RBAC\Sales.Domain\obj\Debug\net6.0\Sales.Domain.AssemblyInfoInputs.cache
 D:\AwalPlastics\RBAC\Sales.Domain\obj\Debug\net6.0\Sales.Domain.AssemblyInfo.cs
 D:\AwalPlastics\RBAC\Sales.Domain\obj\Debug\net6.0\Sales.Domain.csproj.CoreCompileInputs.cache
+D:\VISUAL STUDIO 2022\AwalERPGit\RBAC\Sales.Domain\bin\Debug\net6.0\Sales.Domain.deps.json
+D:\VISUAL STUDIO 2022\AwalERPGit\RBAC\Sales.Domain\bin\Debug\net6.0\Sales.Domain.dll
+D:\VISUAL STUDIO 2022\AwalERPGit\RBAC\Sales.Domain\bin\Debug\net6.0\Sales.Domain.pdb
+D:\VISUAL STUDIO 2022\AwalERPGit\RBAC\Sales.Domain\obj\Debug\net6.0\Sales.Domain.GeneratedMSBuildEditorConfig.editorconfig
+D:\VISUAL STUDIO 2022\AwalERPGit\RBAC\Sales.Domain\obj\Debug\net6.0\Sales.Domain.AssemblyInfoInputs.cache
+D:\VISUAL STUDIO 2022\AwalERPGit\RBAC\Sales.Domain\obj\Debug\net6.0\Sales.Domain.AssemblyInfo.cs
+D:\VISUAL STUDIO 2022\AwalERPGit\RBAC\Sales.Domain\obj\Debug\net6.0\Sales.Domain.csproj.CoreCompileInputs.cache
+D:\VISUAL STUDIO 2022\AwalERPGit\RBAC\Sales.Domain\obj\Debug\net6.0\Sales.Domain.dll
+D:\VISUAL STUDIO 2022\AwalERPGit\RBAC\Sales.Domain\obj\Debug\net6.0\refint\Sales.Domain.dll
+D:\VISUAL STUDIO 2022\AwalERPGit\RBAC\Sales.Domain\obj\Debug\net6.0\Sales.Domain.pdb
+D:\VISUAL STUDIO 2022\AwalERPGit\RBAC\Sales.Domain\obj\Debug\net6.0\ref\Sales.Domain.dll
