@@ -1,6 +1,6 @@
 ﻿using Dapper;
-using RBAC.Domain.IRepository;
-using RBAC.Domain.Models.Entity;
+using UserManagement.Domain.IRepository;
+using UserManagement.Domain.Models.Entity;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -8,7 +8,7 @@ using System.Text;
 using System.Threading.Tasks;
 using UserManagement.Infrastructure.DbConnection;
 
-namespace RBAC.Infrastructure.Repository
+namespace UserManagement.Infrastructure.Repository
 {
     public class ScreenActionRepository : IScreenActionRepository
     {

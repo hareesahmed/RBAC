@@ -12,10 +12,11 @@ namespace UserManagement.API.Controllers
     public class MenuItemsController : ControllerBase
     {
         private readonly IMediator _mediator;
-
-        public MenuItemsController(IMediator mediator)
+        private readonly ILogger<UsersController> _logger;
+        public MenuItemsController(IMediator mediator, ILogger<UsersController> logger)
         {
             _mediator = mediator;
+            _logger = logger;
         }
 
         [HttpGet]

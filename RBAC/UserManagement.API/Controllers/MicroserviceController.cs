@@ -11,10 +11,11 @@ namespace UserManagement.API.Controllers
     public class MicroserviceController : ControllerBase
     {
         private readonly IMediator _mediator;
-
-        public MicroserviceController(IMediator mediator)
+        private readonly ILogger<UsersController> _logger;
+        public MicroserviceController(IMediator mediator, ILogger<UsersController> logger)
         {
             _mediator = mediator;
+            _logger = logger;
         }
 
         [HttpPost]

@@ -12,10 +12,12 @@ namespace UserManagement.API.Controllers
     public class NavigationMenusController : ControllerBase
     {
         private readonly IMediator _mediator;
+        private readonly ILogger<UsersController> _logger;
 
-        public NavigationMenusController(IMediator mediator)
+        public NavigationMenusController(IMediator mediator, ILogger<UsersController> logger)
         {
             _mediator = mediator;
+            _logger = logger;
         }
 
         [HttpGet]

@@ -13,10 +13,12 @@ namespace UserManagement.API.Controllers
     public class OrganizationsController : ControllerBase
     {
         private readonly IMediator _mediator;
+        private readonly ILogger<UsersController> _logger;
 
-        public OrganizationsController(IMediator mediator)
+        public OrganizationsController(IMediator mediator, ILogger<UsersController> logger)
         {
             _mediator = mediator;
+            _logger = logger;
         }
 
 

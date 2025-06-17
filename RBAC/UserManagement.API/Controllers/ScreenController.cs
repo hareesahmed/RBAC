@@ -1,18 +1,23 @@
 ﻿using MediatR;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
-using RBAC.Application.Screens.Commands;
-using RBAC.Application.Screens.Queries;
-using RBAC.Application.Screens.QueryHandlers;
+using UserManagement.Application.Screens.Commands;
+using UserManagement.Application.Screens.Queries;
+using UserManagement.Application.Screens.QueryHandlers;
 
-namespace RBAC.API.Controllers
+namespace UserManagement.API.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
     public class ScreenController : ControllerBase
     {
         private readonly IMediator _mediator;
-        public ScreenController(IMediator mediator)=>_mediator = mediator;
+        private readonly ILogger<UsersController> _logger;
+        public ScreenController(IMediator mediator, ILogger<UsersController> logger)
+        {
+            _mediator = mediator;
+            _logger = logger;
+        }
 
         [HttpGet]
         public async Task<IActionResult> GetAllScreen()

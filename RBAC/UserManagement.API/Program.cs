@@ -2,17 +2,18 @@ using MediatR;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
 using Npgsql;
+using Serilog;
+using System.Data;
+using System.Reflection;
+using System.Text;
 using UserManagement.Application.Auth.Commands;
+using UserManagement.Application.Users.Handlers;
 using UserManagement.Domain.IRepository.Auth;
 using UserManagement.Domain.IRepository.MenuItems;
 using UserManagement.Infrastructure;
 using UserManagement.Infrastructure.IRepository.Auth;
 using UserManagement.Infrastructure.Repository.Auth;
 using UserManagement.Infrastructure.Repository.MenuItems;
-using System.Data;
-using System.Reflection;
-using System.Text;
-using UserManagement.Application.Users.Handlers;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -77,6 +78,13 @@ builder.Services.AddScoped<IDbConnection>(sp =>
     new NpgsqlConnection(builder.Configuration.GetConnectionString("PostgresConnection")));
 builder.Services.AddInfrastructureServices();
 builder.Services.AddHttpContextAccessor();
+
+builder.Host.UseSerilog((context, services, configuration) => configuration
+    .ReadFrom.Configuration(context.Configuration)
+    .ReadFrom.Services(services)
+    .Enrich.FromLogContext()
+    .WriteTo.Console()
+    .WriteTo.File($"logs/log-.txt", rollingInterval: RollingInterval.Day));
 
 var app = builder.Build();
 

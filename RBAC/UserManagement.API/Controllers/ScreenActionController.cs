@@ -1,18 +1,19 @@
 ﻿using MediatR;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
-using RBAC.Application.ScreenActions.Commands;
-using RBAC.Application.ScreenActions.Queries;
-using RBAC.Application.Screens.Commands;
-using RBAC.Application.Screens.Queries;
+using UserManagement.Application.ScreenActions.Commands;
+using UserManagement.Application.ScreenActions.Queries;
+using UserManagement.Application.Screens.Commands;
+using UserManagement.Application.Screens.Queries;
 
-namespace RBAC.API.Controllers
+namespace UserManagement.API.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
     public class ScreenActionController : ControllerBase
     {
         private readonly IMediator _mediator;
+        private readonly ILogger<UsersController> _logger;
         public ScreenActionController(IMediator mediator) =>
             _mediator = mediator;
 

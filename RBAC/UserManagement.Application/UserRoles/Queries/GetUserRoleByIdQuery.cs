@@ -6,7 +6,7 @@ using System.Text;
 using System.Threading.Tasks;
 using UserManagement.Domain.Models.Entity;
 
-namespace RBAC.Application.UserRoles.Queries
+namespace UserManagement.Application.UserRoles.Queries
 {
     public record GetUserRoleByIdQuery(Guid Id) : IRequest<UserRole>;
 }

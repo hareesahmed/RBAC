@@ -1,15 +1,15 @@
 ﻿using MediatR;
-using RBAC.Application.ScreenActions.Queries;
-using RBAC.Application.Screens.Queries;
-using RBAC.Domain.IRepository;
-using RBAC.Domain.Models.Entity;
+using UserManagement.Application.ScreenActions.Queries;
+using UserManagement.Application.Screens.Queries;
+using UserManagement.Domain.IRepository;
+using UserManagement.Domain.Models.Entity;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace RBAC.Application.ScreenActions.QueryHandlers
+namespace UserManagement.Application.ScreenActions.QueryHandlers
 {
     public class GetAllScreenActionQueryHandler :IRequestHandler<GetAllScreenActionQuery,IEnumerable<ScreenAction>>
     {

@@ -11,7 +11,12 @@ namespace UserManagement.API.Controllers
     public class PermissionsController : ControllerBase
     {
         private readonly IMediator _mediator;
-        public PermissionsController(IMediator mediator) => _mediator = mediator;
+        private readonly ILogger<UsersController> _logger;
+        public PermissionsController(IMediator mediator, ILogger<UsersController> logger)
+        {
+            _mediator = mediator;
+            _logger = logger;
+        }
 
 
         [HttpGet]

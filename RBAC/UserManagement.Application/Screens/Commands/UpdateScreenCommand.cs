@@ -1,12 +1,12 @@
 ﻿using MediatR;
-using RBAC.Domain.Models.Entity;
+using UserManagement.Domain.Models.Entity;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace RBAC.Application.Screens.Commands
+namespace UserManagement.Application.Screens.Commands
 {
     public class UpdateScreenCommand : IRequest<bool>
     {

@@ -12,10 +12,11 @@ namespace UserManagement.API.Controllers
     public class RoleController : ControllerBase
     {
         private readonly IMediator _mediator;
-
-        public RoleController(IMediator mediator)
+        private readonly ILogger<UsersController> _logger;
+        public RoleController(IMediator mediator, ILogger<UsersController> logger)
         {
             _mediator = mediator;
+            _logger = logger;
         }
 
         [HttpGet]

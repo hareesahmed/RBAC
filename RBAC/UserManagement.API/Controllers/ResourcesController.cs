@@ -12,6 +12,7 @@ namespace UserManagement.API.Controllers
     [ApiController]
     public class ResourcesController : ControllerBase
     {
+        private readonly ILogger<UsersController> _logger;
         private readonly IMediator _mediator;
         public ResourcesController(IMediator mediator)=>_mediator = mediator;
 

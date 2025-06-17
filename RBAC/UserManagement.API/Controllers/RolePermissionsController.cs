@@ -13,10 +13,11 @@ namespace UserManagement.API.Controllers
     public class RolePermissionsController : ControllerBase
     {
         private readonly IMediator _mediator;
-
-        public RolePermissionsController(IMediator mediator)
+        private readonly ILogger<UsersController> _logger;
+        public RolePermissionsController(IMediator mediator, ILogger<UsersController> logger)
         {
             _mediator = mediator;
+            _logger = logger;
         }
 
         // POST: api/RolePermissions

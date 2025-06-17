@@ -30,9 +30,9 @@ namespace UserManagement.Infrastructure.Repository.Users
                 is_verified, preferences, created_by, updated_by
             )
             VALUES (
-                @OrganizationId, @Username, @Email, @PasswordHash,
+                @organization_id, @Username, @Email, @password_hash,
                 @FirstName, @LastName, @Phone, @AvatarUrl, @IsActive,
-                @IsVerified, @Preferences::jsonb, @CreatedBy, @UpdatedBy
+                @is_verified, @Preferences::jsonb, @CreatedBy, @UpdatedBy
             )
             RETURNING id;";
 
@@ -100,7 +100,7 @@ namespace UserManagement.Infrastructure.Repository.Users
                 phone = @Phone,
                 avatar_url = @AvatarUrl,
                 is_active = @IsActive,
-                is_verified = @IsVerified,
+                is_verified = @is_verified,
                 updated_at = CURRENT_TIMESTAMP,
                 updated_by = @UpdatedBy,
                 preferences = @Preferences::jsonb
