@@ -29,8 +29,10 @@ using UserManagement.Domain.IRepository.Users;
 using UserManagement.Infrastructure.Repository.Microservices;
 using UserManagement.Infrastructure.Repository.RolesPermissions;
 using UserManagement.Infrastructure.Repository.Users;
-using RBAC.Domain.IRepository;
-using RBAC.Infrastructure.Repository;
+using UserManagement.Domain.IRepository;
+using UserManagement.Infrastructure.Repository;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.Extensions.Configuration;
 
 namespace UserManagement.Infrastructure
 {

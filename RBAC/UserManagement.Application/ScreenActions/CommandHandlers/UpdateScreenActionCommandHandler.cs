@@ -1,15 +1,15 @@
 ﻿using MediatR;
-using RBAC.Application.ScreenActions.Commands;
-using RBAC.Application.Screens.Commands;
-using RBAC.Domain.IRepository;
-using RBAC.Domain.Models.Entity;
+using UserManagement.Application.ScreenActions.Commands;
+using UserManagement.Application.Screens.Commands;
+using UserManagement.Domain.IRepository;
+using UserManagement.Domain.Models.Entity;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace RBAC.Application.ScreenActions.CommandHandlers
+namespace UserManagement.Application.ScreenActions.CommandHandlers
 {
     public class UpdateScreenActionCommandHandler : IRequestHandler<UpdateScreenActionCommand, bool>
     {

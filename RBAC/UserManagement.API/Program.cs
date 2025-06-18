@@ -3,16 +3,12 @@ using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
 using Npgsql;
 using UserManagement.Application.Auth.Commands;
-using UserManagement.Domain.IRepository.Auth;
-using UserManagement.Domain.IRepository.MenuItems;
 using UserManagement.Infrastructure;
-using UserManagement.Infrastructure.IRepository.Auth;
-using UserManagement.Infrastructure.Repository.Auth;
-using UserManagement.Infrastructure.Repository.MenuItems;
 using System.Data;
-using System.Reflection;
 using System.Text;
-using UserManagement.Application.Users.Handlers;
+using UserManagement.API.Middleware;
+using Shared.Middleware.JWTMiddleware.Configuration;
+using Shared.Middleware.JWTMiddleware.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -77,6 +73,14 @@ builder.Services.AddScoped<IDbConnection>(sp =>
     new NpgsqlConnection(builder.Configuration.GetConnectionString("PostgresConnection")));
 builder.Services.AddInfrastructureServices();
 builder.Services.AddHttpContextAccessor();
+var jwtConfig = builder.Configuration
+    .GetSection("Jwt")
+    .Get<JwtConfiguration>();
+builder.Services.AddSingleton(jwtConfig);
+builder.Services.AddScoped<IAuthorizationService, AuthorizationService>();
+builder.Services.AddScoped<IPasswordService, PasswordService>();
+builder.Services.AddScoped<IJwtService, JwtService>();
+builder.Services.AddMemoryCache();
 
 var app = builder.Build();
 
@@ -89,6 +93,7 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 app.UseRouting();
+app.UseMiddleware<JwtAuthenticationMiddleware>();
 app.UseAuthentication();
 app.UseAuthorization();
 

@@ -6,7 +6,7 @@ using System.Text.Json.Serialization;
 using System.Threading.Tasks;
 using UserManagement.Domain.Models.Entity;
 
-namespace RBAC.Domain.Models.Entity
+namespace UserManagement.Domain.Models.Entity
 {
     public class ScreenAction
     {

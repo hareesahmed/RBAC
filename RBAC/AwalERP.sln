@@ -15,6 +15,8 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Services", "Services", "{29
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "UserManagement", "UserManagement", "{C0CC2094-7013-494B-AEAE-4C9ECB564D3C}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Shared", "Shared.JWTMiddleware\Shared.csproj", "{664FE03B-0E55-4B9D-8300-3A5DBFD69B2A}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -37,6 +39,10 @@ Global
 		{65552843-29D6-4D46-BD41-44A23D825CEF}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{65552843-29D6-4D46-BD41-44A23D825CEF}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{65552843-29D6-4D46-BD41-44A23D825CEF}.Release|Any CPU.Build.0 = Release|Any CPU
+		{664FE03B-0E55-4B9D-8300-3A5DBFD69B2A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{664FE03B-0E55-4B9D-8300-3A5DBFD69B2A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{664FE03B-0E55-4B9D-8300-3A5DBFD69B2A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{664FE03B-0E55-4B9D-8300-3A5DBFD69B2A}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -47,6 +53,7 @@ Global
 		{FEA7DEBB-9C1B-4D0B-BF70-976E5BA40E6C} = {C0CC2094-7013-494B-AEAE-4C9ECB564D3C}
 		{65552843-29D6-4D46-BD41-44A23D825CEF} = {C0CC2094-7013-494B-AEAE-4C9ECB564D3C}
 		{C0CC2094-7013-494B-AEAE-4C9ECB564D3C} = {2904155B-E29A-473C-9EFE-DB0C7FDF940E}
+		{664FE03B-0E55-4B9D-8300-3A5DBFD69B2A} = {2904155B-E29A-473C-9EFE-DB0C7FDF940E}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {7B2B0179-65B0-49FB-81E3-4AAEEDC69981}

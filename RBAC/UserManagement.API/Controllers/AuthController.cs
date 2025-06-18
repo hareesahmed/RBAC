@@ -54,7 +54,7 @@ namespace UserManagement.API.Controllers
             var command = new ChangePasswordCommand
             {
                 UserName = userName,
-                OldPassword = request.OldPassword,
+                OldPassword = request.CurrentPassword,
                 NewPassword = request.NewPassword
             };
 

@@ -1,13 +1,13 @@
 ﻿using MediatR;
-using RBAC.Application.ScreenActions.Commands;
-using RBAC.Domain.IRepository;
+using UserManagement.Application.ScreenActions.Commands;
+using UserManagement.Domain.IRepository;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace RBAC.Application.ScreenActions.CommandHandlers
+namespace UserManagement.Application.ScreenActions.CommandHandlers
 {
     public class DeleteScreenActionCommandHandler : IRequestHandler<DeleteScreenActionCommand, bool>
     {

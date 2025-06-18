@@ -1,4 +1,5 @@
 ﻿using MediatR;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using UserManagement.Application.MenuItems.Commands;
@@ -7,6 +8,7 @@ using UserManagement.Domain.Models.Entity;
 
 namespace UserManagement.API.Controllers
 {
+    [Authorize]
     [ApiController]
     [Route("api/menu-items")]
     public class MenuItemsController : ControllerBase

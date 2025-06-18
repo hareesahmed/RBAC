@@ -1,9 +1,9 @@
 ﻿using MediatR;
-using RBAC.Application.UserRoles.Queries;
+using UserManagement.Application.UserRoles.Queries;
 using UserManagement.Domain.IRepository.UserRoles;
 using UserManagement.Domain.Models.Entity;
 
-namespace RBAC.Application.UserRoles.QueryHandlers
+namespace UserManagement.Application.UserRoles.QueryHandlers
 {
     public class GetUserRoleByIdHandler : IRequestHandler<GetUserRoleByIdQuery, UserRole>
     {

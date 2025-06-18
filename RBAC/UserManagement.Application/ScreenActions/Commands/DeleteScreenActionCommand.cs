@@ -5,7 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace RBAC.Application.ScreenActions.Commands
+namespace UserManagement.Application.ScreenActions.Commands
 {
     public class DeleteScreenActionCommand : IRequest<bool>
     {

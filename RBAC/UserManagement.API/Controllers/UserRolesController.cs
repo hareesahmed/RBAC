@@ -1,7 +1,7 @@
 ﻿using MediatR;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
-using RBAC.Application.UserRoles.Queries;
+using UserManagement.Application.UserRoles.Queries;
 using UserManagement.Application.Roles.Commands;
 using UserManagement.Application.UserRoles.Commands;
 

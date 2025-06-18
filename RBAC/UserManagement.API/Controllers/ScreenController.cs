@@ -1,11 +1,11 @@
 ﻿using MediatR;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
-using RBAC.Application.Screens.Commands;
-using RBAC.Application.Screens.Queries;
-using RBAC.Application.Screens.QueryHandlers;
+using UserManagement.Application.Screens.Commands;
+using UserManagement.Application.Screens.Queries;
+using UserManagement.Application.Screens.QueryHandlers;
 
-namespace RBAC.API.Controllers
+namespace UserManagement.API.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
