@@ -1,0 +1,16 @@
+﻿################################################################################
+# This .gitignore file was automatically created by Microsoft(R) Visual Studio.
+################################################################################
+
+/.vs
+/RBAC/.vs
+/RBAC/Core.API/bin/Debug/net6.0
+/RBAC/Core.API/obj
+/Core.API/bin/Debug/net6.0
+/Core.API/obj
+/Core.Application/bin/Debug/net6.0
+/Core.Application/obj
+/Core.Domain/bin/Debug/net6.0
+/Core.Domain/obj
+/Core.Infrastructure/bin/Debug/net6.0
+/Core.Infrastructure/obj
