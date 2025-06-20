@@ -8,9 +8,9 @@
     ".NETCoreApp,Version=v6.0": {
       "UserManagement.API/1.0.0": {
         "dependencies": {
+          "JWTMiddleware": "1.0.0",
           "MediatR": "6.0.0",
           "MediatR.Extensions.Microsoft.DependencyInjection": "6.0.1",
-          "Shared": "1.0.0",
           "Swashbuckle.AspNetCore": "6.5.0",
           "UserManagement.Application": "1.0.0",
           "UserManagement.Domain": "1.0.0",
@@ -2540,7 +2540,7 @@
           "System.Xml.ReaderWriter": "4.3.0"
         }
       },
-      "Shared/1.0.0": {
+      "JWTMiddleware/1.0.0": {
         "dependencies": {
           "BCrypt.Net-Next": "4.0.3",
           "EntityFramework": "6.5.1",
@@ -2552,7 +2552,7 @@
           "UserManagement.Infrastructure": "1.0.0"
         },
         "runtime": {
-          "Shared.dll": {}
+          "JWTMiddleware.dll": {}
         }
       },
       "UserManagement.Application/1.0.0": {
@@ -4164,7 +4164,7 @@
       "path": "system.xml.xdocument/4.3.0",
       "hashPath": "system.xml.xdocument.4.3.0.nupkg.sha512"
     },
-    "Shared/1.0.0": {
+    "JWTMiddleware/1.0.0": {
       "type": "project",
       "serviceable": false,
       "sha512": ""

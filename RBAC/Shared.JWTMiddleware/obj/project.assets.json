@@ -10618,9 +10618,9 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "D:\\VISUAL STUDIO 2022\\AwalERP(UserManagement)\\RBAC\\Shared.JWTMiddleware\\Shared.csproj",
-      "projectName": "Shared",
-      "projectPath": "D:\\VISUAL STUDIO 2022\\AwalERP(UserManagement)\\RBAC\\Shared.JWTMiddleware\\Shared.csproj",
+      "projectUniqueName": "D:\\VISUAL STUDIO 2022\\AwalERP(UserManagement)\\RBAC\\Shared.JWTMiddleware\\JWTMiddleware.csproj",
+      "projectName": "JWTMiddleware",
+      "projectPath": "D:\\VISUAL STUDIO 2022\\AwalERP(UserManagement)\\RBAC\\Shared.JWTMiddleware\\JWTMiddleware.csproj",
       "packagesPath": "C:\\Users\\cipl1411\\.nuget\\packages\\",
       "outputPath": "D:\\VISUAL STUDIO 2022\\AwalERP(UserManagement)\\RBAC\\Shared.JWTMiddleware\\obj\\",
       "projectStyle": "PackageReference",

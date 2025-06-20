@@ -7,8 +7,6 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Folder Include="Auth\QueryHandlers\" />
-    <Folder Include="Auth\Queries\" />
     <Folder Include="Group\CommandHandlers\" />
     <Folder Include="Group\Commands\" />
     <Folder Include="Group\Queries\" />

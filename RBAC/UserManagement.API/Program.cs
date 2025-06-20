@@ -2,19 +2,23 @@ using MediatR;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
 using Npgsql;
-using UserManagement.Application.Auth.Commands;
 using UserManagement.Infrastructure;
 using System.Data;
 using System.Text;
 using UserManagement.API.Middleware;
-using Shared.Middleware.JWTMiddleware.Configuration;
-using Shared.Middleware.JWTMiddleware.Services;
+using AuthenticationMiddleware.Extensions;
+using JWTMiddleware.Auth.Command;
+using UserManagement.Application.MenuItems.Commands;
+using AuthenticationMiddleware.Services;
+using UserManagement.Domain.IRepository.Auth;
+using UserManagement.Infrastructure.Repository.Auth;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 
 builder.Services.AddControllers();
+builder.Services.AddCustomAuthentication(builder.Configuration);
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(c =>
@@ -45,42 +49,18 @@ builder.Services.AddSwaggerGen(c =>
         }
     });
 });
-builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
-    .AddJwtBearer(options =>
-    {
-        options.TokenValidationParameters = new TokenValidationParameters
-        {
-            ValidateIssuer = true,
-            ValidateAudience = true,
-            ValidateLifetime = true,
-            ValidateIssuerSigningKey = true,
-            ValidIssuer = builder.Configuration["Jwt:Issuer"],
-            ValidAudience = builder.Configuration["Jwt:Audience"],
-            IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(builder.Configuration["Jwt:Key"]))
-        };
-    });
-builder.Services.AddAuthorization(options =>
-{
-    options.AddPolicy("User", policy =>
-        policy.RequireRole("Admin", "User"));
 
-    options.AddPolicy("Admin", policy =>
-        policy.RequireRole("Admin"));
-});
-
-builder.Services.AddMediatR(typeof(RegisterUserCommand));
+builder.Services.AddMediatR(typeof(CreateMenuItemCommand));
+builder.Services.AddMediatR(typeof(LoginUserCommand));
 builder.Services.AddScoped<IDbConnection>(sp =>
     new NpgsqlConnection(builder.Configuration.GetConnectionString("PostgresConnection")));
 builder.Services.AddInfrastructureServices();
 builder.Services.AddHttpContextAccessor();
-var jwtConfig = builder.Configuration
-    .GetSection("Jwt")
-    .Get<JwtConfiguration>();
-builder.Services.AddSingleton(jwtConfig);
+builder.Services.AddScoped<IJwtService, JwtService>();
 builder.Services.AddScoped<IAuthorizationService, AuthorizationService>();
 builder.Services.AddScoped<IPasswordService, PasswordService>();
-builder.Services.AddScoped<IJwtService, JwtService>();
-builder.Services.AddMemoryCache();
+builder.Services.AddScoped<IEmailService, EmailService>();
+
 
 var app = builder.Build();
 
@@ -93,7 +73,6 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 app.UseRouting();
-app.UseMiddleware<JwtAuthenticationMiddleware>();
 app.UseAuthentication();
 app.UseAuthorization();
 

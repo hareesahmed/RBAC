@@ -83,7 +83,7 @@ namespace UserManagement.Infrastructure.Repository.Users
 
         public async Task<User> GetByIdUsersAsync(Guid id)
         {
-            const string sql = "SELECT * FROM manage_users.users WHERE id = @Id;";
+            const string sql = "SELECT id,username,email,first_name as FirstName,last_name as LastName,organization_id FROM manage_users.users WHERE id = @Id;";
             using var connection = await _dbConnectionFactory.GetOpenConnectionAsync();
             return await connection.QueryFirstOrDefaultAsync<User>(sql, new { Id = id });
         }
