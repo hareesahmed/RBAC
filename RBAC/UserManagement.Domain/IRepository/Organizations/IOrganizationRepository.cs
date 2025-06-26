@@ -10,10 +10,10 @@ namespace UserManagement.Domain.IRepository.Organizations
     public interface IOrganizationRepository
     {
         Task<IEnumerable<Organization>> GetAllOrganizationAsync();
-        Task<Organization?> GetByIdOrganizationAsync(Guid id);
+        Task<Organization?> GetByIdOrganizationAsync(Guid ExtId);
         Task<Guid> CreateOrganizationAsync(Organization organization);
         Task<bool> UpdateOrganizationAsync(Organization organization);
-        Task<bool> DeleteOrganizationAsync(Guid id);
+        Task<bool> DeleteOrganizationAsync(Guid ExtId);
 
     }
 }

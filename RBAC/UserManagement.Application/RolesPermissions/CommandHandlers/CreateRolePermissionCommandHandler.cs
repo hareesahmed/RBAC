@@ -23,7 +23,7 @@ namespace UserManagement.Application.RolesPermissions.CommandHandlers
         {
             var rolePermission = new RolePermission
             {
-                Id = Guid.NewGuid(),
+                ExtId = Guid.NewGuid(),
                 RoleId = request.RoleId,
                 PermissionId = request.PermissionId,
                 GrantedBy = request.GrantedBy,

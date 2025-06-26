@@ -10,7 +10,7 @@ namespace UserManagement.Domain.IRepository.RolesPermissions
     public interface IRolePermissionRep
     {
         Task<Guid> CreateRolePermissionAsync(RolePermission rolePermission);
-        Task<IEnumerable<RolePermission>> GetByRoleIdAsync(Guid roleId);
+        Task<IEnumerable<RolePermission>> GetByRoleIdAsync(int roleId);
     }
 
 }

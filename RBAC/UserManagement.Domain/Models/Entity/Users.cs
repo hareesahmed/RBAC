@@ -8,13 +8,11 @@ using System.Threading.Tasks;
 
 namespace UserManagement.Domain.Models.Entity
 {
-    public class User
+    public class User : AuditableEntity
     {
-        [Required]
-        public Guid id { get; set; }
 
         [Required(ErrorMessage = "Organization ID is required")]
-        public Guid organization_id { get; set; }
+        public int OrganizationId { get; set; }
 
         [Required(ErrorMessage = "Username is required")]
         [StringLength(50, MinimumLength = 3, ErrorMessage = "Username must be between 3 and 50 characters")]
@@ -29,7 +27,7 @@ namespace UserManagement.Domain.Models.Entity
         [Required(ErrorMessage = "Password hash is required")]
         [StringLength(255, ErrorMessage = "Password hash cannot exceed 255 characters")]
         [JsonIgnore] 
-        public string password_hash { get; set; } = string.Empty;
+        public string PasswordHash { get; set; } = string.Empty;
 
         [Required(ErrorMessage = "First name is required")]
         [StringLength(50, MinimumLength = 1, ErrorMessage = "First name must be between 1 and 50 characters")]
@@ -49,7 +47,7 @@ namespace UserManagement.Domain.Models.Entity
 
         public bool IsActive { get; set; } = true;
 
-        public bool is_verified { get; set; } = false;
+        public bool IsVerified { get; set; } = false;
 
         public DateTime? LastLoginAt { get; set; }
 
@@ -57,23 +55,12 @@ namespace UserManagement.Domain.Models.Entity
         public DateTime PasswordChangedAt { get; set; }
 
         [Range(0, 10, ErrorMessage = "Failed login attempts must be between 0 and 10")]
-        public int failed_login_attempts { get; set; } = 0;
+        public int FailedLoginAttempts { get; set; } = 0;
 
         public DateTime? LockedUntil { get; set; }
 
         [Required]
         public string Preferences { get; set; } = "{}";
-
-        [Required]
-        public DateTime CreatedAt { get; set; }
-
-        [Required]
-        public DateTime UpdatedAt { get; set; }
-
-        public Guid? CreatedBy { get; set; }
-        public Guid? UpdatedBy { get; set; }
-        public bool IsDeleted { get; set; }
-        public DateTime DeletedAt { get; set; }
 
         // public Organization? Organization { get; set; }
         // public List<UserRole> UserRoles { get; set; } = new();

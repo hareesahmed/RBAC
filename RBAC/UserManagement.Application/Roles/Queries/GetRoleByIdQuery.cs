@@ -8,5 +8,5 @@ using System.Threading.Tasks;
 
 namespace UserManagement.Application.Roles.Queries
 {
-    public record GetRoleByIdQuery(Guid Id) : IRequest<Role>;
+    public record GetRoleByIdQuery(Guid ExtId) : IRequest<Role>;
 }

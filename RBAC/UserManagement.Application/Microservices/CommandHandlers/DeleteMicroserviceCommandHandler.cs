@@ -20,7 +20,7 @@ namespace UserManagement.Application.Microservices.CommandHandlers
 
         public async Task<bool> Handle(DeleteMicroserviceCommand request, CancellationToken cancellationToken)
         {
-            return await _repository.DeleteMicroserviceAsync(request.Id);
+            return await _repository.DeleteMicroserviceAsync(request.ExtId);
         }
     }
 

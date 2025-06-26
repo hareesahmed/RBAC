@@ -8,16 +8,11 @@ using System.Threading.Tasks;
 
 namespace UserManagement.Domain.Models.Entity
 {
-    public class Resource
+    public class Resource : AuditableEntity
     {
-        [Required]
-        public Guid Id { get; set; }
-
         [Required(ErrorMessage = "Microservice ID is required")]
-        public Guid MicroserviceId { get; set; }
+        public int MicroserviceId { get; set; }
 
-        [Required]
-        public Guid ScreenId { get; set; }
 
         [Required(ErrorMessage = "Resource name is required")]
         [StringLength(100, MinimumLength = 2, ErrorMessage = "Resource name must be between 2 and 100 characters")]
@@ -45,19 +40,10 @@ namespace UserManagement.Domain.Models.Entity
 
         public bool IsProtected { get; set; } = true;
 
-        public Guid? ParentResourceId { get; set; }
+        public int? ParentResourceId { get; set; }
 
         [Required]
-        public string Metadata { get; set; } = "{}";
-
-        [Required]
-        public DateTime CreatedAt { get; set; }
-
-        [Required]
-        public DateTime UpdatedAt { get; set; }
-
-        public bool IsDeleted { get; set; }
-        public DateTime DeletedAt { get; set; }
+        public string Metadata { get; set; } = "{}";       
 
         // Navigation properties
         [JsonIgnore]

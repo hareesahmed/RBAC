@@ -20,7 +20,7 @@ namespace UserManagement.Application.Microservices.CommandHandlers
 
         public async Task<bool> Handle(UpdateMicroserviceCommand request, CancellationToken cancellationToken)
         {
-            var microservice = await _repository.GetByIdMicroserviceAsync(request.Id);
+            var microservice = await _repository.GetByIdMicroserviceAsync(request.ExtId);
             if (microservice == null)
                 return false;
 

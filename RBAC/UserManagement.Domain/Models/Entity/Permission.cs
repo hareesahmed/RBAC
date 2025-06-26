@@ -8,13 +8,11 @@ using System.Threading.Tasks;
 
 namespace UserManagement.Domain.Models.Entity
 {
-    public class Permission
+    public class Permission : AuditableEntity
     {
-        [Required]
-        public Guid Id { get; set; }
 
         [Required(ErrorMessage = "Resource ID is required")]
-        public Guid ResourceId { get; set; }
+        public int ResourceId { get; set; }
 
         [Required(ErrorMessage = "Permission name is required")]
         [StringLength(100, MinimumLength = 2, ErrorMessage = "Permission name must be between 2 and 100 characters")]
@@ -34,15 +32,6 @@ namespace UserManagement.Domain.Models.Entity
         public string? Description { get; set; }
 
         public bool IsSystemPermission { get; set; } = false;
-
-        [Required]
-        public DateTime CreatedAt { get; set; }
-
-        [Required]
-        public DateTime UpdatedAt { get; set; }
-
-        public bool IsDeleted { get; set; }
-        public DateTime DeletedAt { get; set; }
 
         // Navigation properties
         [JsonIgnore]

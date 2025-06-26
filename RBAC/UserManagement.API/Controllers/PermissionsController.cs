@@ -26,31 +26,36 @@ namespace UserManagement.API.Controllers
             return Ok(list);
         }
 
-        [HttpGet("{id}")]
-        public async Task<IActionResult> GetByIdPermissions(Guid id)
+        [HttpGet("{ExtId}")]
+        public async Task<IActionResult> GetByIdPermissions(Guid ExtId)
         {
-            var permission = await _mediator.Send(new GetByIdPermissionQuery { Id = id });
-            return permission == null ? NotFound($"Permission with ID '{id}' not found.") : Ok(permission);
+            var permission = await _mediator.Send(new GetByIdPermissionQuery { ExtId = ExtId });
+            return permission == null ? NotFound($"Permission with ID '{ExtId}' not found.") : Ok(permission);
         }
         [HttpPost]
         public async Task<IActionResult> CreatePermissions([FromBody] CreatePermissionCommand command)
         {
             var id = await _mediator.Send(command);
-            return CreatedAtAction(nameof(GetByIdPermissions), new { id }, new { Message = "Permission created successfully.", Id = id });
+            //return CreatedAtAction(nameof(GetByIdPermissions), (id), new { Message = "Permission created successfully.", Id = id });
+            return Ok(new
+            {
+                message = "Permission created successfully.",
+                Id = id
+            });
         }
 
-        [HttpPut("{id}")]
-        public async Task<IActionResult> UpdatePermissions(Guid id, [FromBody] UpdatePermissionCommand command)
+        [HttpPut("{ExtId}")]
+        public async Task<IActionResult> UpdatePermissions(Guid ExtId, [FromBody] UpdatePermissionCommand command)
         {
-            if (id != command.Id) return BadRequest("Mismatched ID");
+            if (ExtId != command.ExtId) return BadRequest("Mismatched ID");
             var result = await _mediator.Send(command);
             return result ? Ok("Permission updatad successfully") : NotFound("Permission not found");
         }
 
-        [HttpDelete("{id}")]
-        public async Task<IActionResult> DeletePermissions(Guid id)
+        [HttpDelete("{ExtId}")]
+        public async Task<IActionResult> DeletePermissions(Guid ExtId)
         {
-            var result = await _mediator.Send(new DeletePermissionCommand { Id = id });
+            var result = await _mediator.Send(new DeletePermissionCommand { ExtId = ExtId });
             return result ? Ok("Permission deleted successfully") : NotFound("Permission not found");
         }
 

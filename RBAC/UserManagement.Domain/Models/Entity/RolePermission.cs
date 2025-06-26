@@ -7,21 +7,19 @@ using System.Threading.Tasks;
 
 namespace UserManagement.Domain.Models.Entity
 {
-    public class RolePermission
+    public class RolePermission : AuditableEntity
     {
-        [Required]
-        public Guid Id { get; set; }
 
         [Required(ErrorMessage = "Role ID is required")]
-        public Guid RoleId { get; set; }
+        public int RoleId { get; set; }
 
         [Required(ErrorMessage = "Permission ID is required")]
-        public Guid PermissionId { get; set; }
+        public int PermissionId { get; set; }
 
         [Required]
         public DateTime GrantedAt { get; set; }
 
-        public Guid? GrantedBy { get; set; }
+        public int? GrantedBy { get; set; }
 
         // Navigation properties
         public Role? Role { get; set; }

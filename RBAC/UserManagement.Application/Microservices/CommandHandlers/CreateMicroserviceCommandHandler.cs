@@ -23,7 +23,7 @@ namespace UserManagement.Application.Microservices.CommandHandlers
         {
             var microservice = new Microservice
             {
-                Id = Guid.NewGuid(),
+                ExtId = Guid.NewGuid(),
                 Name = request.Name,
                 Code = request.Code,
                 Description = request.Description,
@@ -37,7 +37,7 @@ namespace UserManagement.Application.Microservices.CommandHandlers
             };
 
             await _repository.AddMicroserviceAsync(microservice);
-            return microservice.Id;
+            return microservice.ExtId;
         }
     }
 

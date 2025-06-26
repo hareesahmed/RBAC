@@ -20,7 +20,7 @@ namespace UserManagement.Application.NavigationMenus.CommandHandlers
 
         public async Task<bool> Handle(DeleteNavigationMenuCommand request, CancellationToken cancellationToken)
         {
-            return await _repository.DeleteAsync(request.Id);
+            return await _repository.DeleteAsync(request.ExtId);
         }
     }
 }

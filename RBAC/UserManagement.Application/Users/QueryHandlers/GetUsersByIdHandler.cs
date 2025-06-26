@@ -22,7 +22,7 @@ namespace UserManagement.Application.Users.QueryHandlers
 
         public async Task<User> Handle(GetUsersByIdQuery request, CancellationToken cancellationToken)
         {
-            return await _userRepo.GetByIdUsersAsync(request.Id);
+            return await _userRepo.GetByIdUsersAsync(request.ExtId);
         }
     }
 

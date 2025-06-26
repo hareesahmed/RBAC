@@ -10,7 +10,7 @@ namespace UserManagement.Application.ScreenActions.Queries
 {
     public class GetScreenActionByIdQuery : IRequest<ScreenAction>
     {
-        public Guid Id { get; set; }
+        public Guid ExtId { get; set; }
     }
 
 }

@@ -10,7 +10,7 @@ namespace UserManagement.Application.Organizations.Queries
 {
     public class GetOrganizationByIdQuery : IRequest<Organization>
     {
-        public Guid Id { get; set; }
+        public Guid ExtId { get; set; }
     }
 
 }

@@ -7,10 +7,8 @@ using System.Threading.Tasks;
 
 namespace UserManagement.Domain.Models.Entity
 {
-    public class Organization
+    public class Organization : AuditableEntity
     {
-        [Required]
-        public Guid Id { get; set; }
 
         [Required(ErrorMessage = "Organization name is required")]
         [StringLength(100, MinimumLength = 2, ErrorMessage = "Organization name must be between 2 and 100 characters")]
@@ -39,17 +37,5 @@ namespace UserManagement.Domain.Models.Entity
         [Required]
         public string Settings { get; set; } = "{}";
 
-        [Required]
-        public DateTime CreatedAt { get; set; }
-
-        [Required]
-        public DateTime UpdatedAt { get; set; }
-
-        public Guid? CreatedBy { get; set; }
-        public Guid? UpdatedBy { get; set; }
-
-        public bool IsDeleted { get; set; }
-
-        public DateTime DeletedAt { get; set; }
     }
 }

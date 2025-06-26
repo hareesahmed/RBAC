@@ -43,7 +43,7 @@ namespace UserManagement.Application.Auth.CommandHandlers
             // Get user by username (for status checks)
             var user = await AuthRepository.GetUserByUsernameAsync(request.Username);
 
-            if (user == null || !BCrypt.Net.BCrypt.Verify(request.Password, user.password_hash))
+            if (user == null || !BCrypt.Net.BCrypt.Verify(request.Password, user.PasswordHash))
             {
                 return new ResponseEntity<LoginResponse>
                 {
@@ -54,7 +54,7 @@ namespace UserManagement.Application.Auth.CommandHandlers
             }
 
             // Check if the email is verified
-            if (!user.is_verified)
+            if (!user.IsVerified)
             {
                 return new ResponseEntity<LoginResponse>
                 {
@@ -65,17 +65,17 @@ namespace UserManagement.Application.Auth.CommandHandlers
             }
 
             // Validate credentials and role
-            var result = await AuthRepository.ValidateUserAsync(request.Username, user.password_hash, request.SelectedRole);
+            var result = await AuthRepository.ValidateUserAsync(request.Username, user.PasswordHash, request.SelectedRole);
 
             if (result == null)
             {
-                int newAttempts = user.failed_login_attempts + 1;
+                int newAttempts = user.FailedLoginAttempts + 1;
                 DateTime? lockUntil = null;
 
                 if (newAttempts >= 5)
                     lockUntil = DateTime.UtcNow.AddMinutes(5);
 
-                await AuthRepository.UpdateFailedLoginAsync(user.id, newAttempts, lockUntil);
+                await AuthRepository.UpdateFailedLoginAsync(user.ExtId, newAttempts, lockUntil);
 
                 return new ResponseEntity<LoginResponse>
                 {
@@ -107,7 +107,7 @@ namespace UserManagement.Application.Auth.CommandHandlers
 
             var refreshToken = JwtHelper.GenerateJwt(username!, roleClaim!, _config);
            Guid sessionId = await AuthRepository.CreateUserSessionAsync(result.user_id, jwt, refreshToken);
-            await AuthRepository.RbacAuditlog(user.organization_id, result.user_id, "NewSession", sessionId);
+            await AuthRepository.RbacAuditlog(user.OrganizationId, result.user_id, "NewSession", sessionId);
 
             return new ResponseEntity<LoginResponse>
             {

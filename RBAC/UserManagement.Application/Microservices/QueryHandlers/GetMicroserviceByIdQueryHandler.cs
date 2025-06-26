@@ -21,7 +21,7 @@ namespace UserManagement.Application.Microservices.QueryHandlers
 
         public async Task<Microservice?> Handle(GetMicroserviceByIdQuery request, CancellationToken cancellationToken)
         {
-            return await _repository.GetByIdMicroserviceAsync(request.Id);
+            return await _repository.GetByIdMicroserviceAsync(request.ExtId);
         }
     }
 

@@ -10,7 +10,7 @@ namespace UserManagement.Application.Permissions.Queries
 {
     public record GetByIdPermissionQuery : IRequest<Permission?>
     {
-        public Guid Id { get; set; }
+        public Guid ExtId { get; set; }
     }
 
 }

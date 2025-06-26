@@ -9,7 +9,7 @@ namespace UserManagement.Application.Screens.Commands
 {
     public class DeleteScreenCommand : IRequest<bool>
     {
-        public Guid Id { get; set; }
+        public Guid ExtId { get; set; }
     }
 
 }

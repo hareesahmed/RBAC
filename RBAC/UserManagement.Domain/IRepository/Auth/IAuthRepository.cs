@@ -11,7 +11,7 @@ namespace UserManagement.Infrastructure.IRepository.Auth
 {
     public interface IAuthRepository
     {
-        Task<(Guid Id, string PasswordHash)?> GetUserByIdAsync(Guid userId);
+        Task<(Guid ExtId, string PasswordHash)?> GetUserByIdAsync(Guid userId);
         Task UpdatePasswordAsync(Guid userId, string newPasswordHash);
         Task<User> GetActiveUserByUsernameAsync(string username);
         Task<IEnumerable<string>> GetRolesByUserIdAsync(Guid userId);
@@ -23,7 +23,7 @@ namespace UserManagement.Infrastructure.IRepository.Auth
         Task ResetFailedLoginAsync(Guid userId);
         Task<Guid> CreateUserSessionAsync(Guid userId, string sessionToken, string? refreshToken);
         Task<bool> InvalidateSessionAsync(string sessionToken);
-        Task<bool> RbacAuditlog(Guid OrgainzationId, Guid UserId, string Action, Guid sessionId);
+        Task<bool> RbacAuditlog(int OrgainzationId, Guid UserId, string Action, Guid sessionId);
 
     }
 }

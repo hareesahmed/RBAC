@@ -11,8 +11,8 @@ namespace UserManagement.Application.NavigationMenus.Queries
 {
     public class GetNavigationMenuByIdQuery : IRequest<NavigationMenu>
     {
-        public Guid Id { get; set; }
+        public Guid ExtId { get; set; }
 
-        public GetNavigationMenuByIdQuery(Guid id) => Id = id;
+        public GetNavigationMenuByIdQuery(Guid ExtId) => ExtId = ExtId;
     }
 }

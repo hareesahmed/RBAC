@@ -29,20 +29,20 @@ namespace UserManagement.Infrastructure.Repository.Auth
             return Dappercontext.CreateConnection();
         }
 
-        public async Task<(Guid Id, string PasswordHash)?> GetUserByIdAsync(Guid userId)
+        public async Task<(Guid ExtId, string PasswordHash)?> GetUserByIdAsync(Guid userId)
         {
-            string sql = "SELECT id, password_hash FROM manage_users.users WHERE id = @Id";
+            string sql = "SELECT ext_id, password_hash FROM manage_users.users WHERE ext_id = @ExtId";
             var user = await _db.QueryFirstOrDefaultAsync<dynamic>(sql, new { Id = userId });
 
             if (user == null)
                 return null;
 
-            return (user.id, (string)user.password_hash);
+            return (user.Id, (string)user.PasswordHash);
         }
 
         public async Task UpdatePasswordAsync(Guid userId, string newPasswordHash)
         {
-            string sql = "UPDATE manage_users.users SET password_hash = @PasswordHash, updated_at = NOW(),password_changed_at=NOW() WHERE id = @Id";
+            string sql = "UPDATE manage_users.users SET PasswordHash = @PasswordHash, UpdatedAt = NOW(),password_changed_at=NOW() WHERE ext_id = @ExtId";
             await _db.ExecuteAsync(sql, new { PasswordHash = newPasswordHash, Id = userId });
         }
         public async Task<User> GetActiveUserByUsernameAsync(string username)
@@ -56,14 +56,14 @@ namespace UserManagement.Infrastructure.Repository.Auth
             string sql = @"
             SELECT r.code
             FROM manage_users.roles r
-            JOIN manage_users.user_roles ur ON r.id = ur.role_id
+            JOIN manage_users.user_roles ur ON r.Id = ur.role_id
             WHERE ur.user_id = @UserId AND ur.is_active = true";
 
             return await _db.QueryAsync<string>(sql, new { UserId = userId });
         }
         public async Task<Guid> RegisterUserAsync(User user)
         {
-            var hash = BCrypt.Net.BCrypt.HashPassword(user.password_hash);
+            var hash = BCrypt.Net.BCrypt.HashPassword(user.PasswordHash);
 
             const string sql = @"
             SELECT manage_users.register_user(
@@ -80,7 +80,7 @@ namespace UserManagement.Infrastructure.Repository.Auth
 
             return await _db.ExecuteScalarAsync<Guid>(sql, new
             {
-                user.organization_id,
+                user.OrganizationId,
                 user.Username,
                 user.Email,
                 PasswordHash = hash,
@@ -94,7 +94,7 @@ namespace UserManagement.Infrastructure.Repository.Auth
 
         public async Task UpdateUserVerificationStatusAsync(Guid userId)
         {
-            string sql = "UPDATE manage_users.users SET is_verified = true, updated_at = NOW() WHERE id = @Id";
+            string sql = "UPDATE manage_users.users SET IsVerified = true, UpdatedAt = NOW() WHERE ext_id = @ExtId";
             await _db.ExecuteAsync(sql, new { Id = userId });
         }
         public async Task<User> GetUserByUsernameAsync(string username)
@@ -118,7 +118,7 @@ namespace UserManagement.Infrastructure.Repository.Auth
             using var connection = CreateConnection();
             await connection.ExecuteAsync(
                 @"UPDATE manage_users.users 
-              SET failed_login_attempts = @Attempts, locked_until = @LockUntil, updated_at = @Now 
+              SET failed_login_attempts = @Attempts, locked_until = @LockUntil, UpdatedAt = @Now 
               WHERE id = @UserId",
                 new
                 {
@@ -135,7 +135,7 @@ namespace UserManagement.Infrastructure.Repository.Auth
             await connection.ExecuteAsync(
                 @"UPDATE manage_users.users 
               SET failed_login_attempts = 0, locked_until = NULL, 
-                  last_login_at = @Now, updated_at = @Now, updated_by = @UserId 
+                  last_login_at = @Now, UpdatedAt = @Now, UpdatedBy = @UserId 
               WHERE id = @UserId",
                 new
                 {
@@ -152,10 +152,10 @@ namespace UserManagement.Infrastructure.Repository.Auth
 
             var insertQuery = @"
         INSERT INTO manage_users.user_sessions (
-            id, user_id, session_token, refresh_token, ip_address,
+            ext_id, user_id, session_token, refresh_token, ip_address,
             user_agent, is_active, expires_at, created_at, last_accessed_at
         ) VALUES (
-            @Id, @UserId, @SessionToken, @RefreshToken, null,
+            @ExtId, @UserId, @SessionToken, @RefreshToken, null,
             @UserAgent, true, @ExpiresAt, @CreatedAt, @LastAccessedAt
         )";
 
@@ -191,7 +191,7 @@ namespace UserManagement.Infrastructure.Repository.Auth
             return rows > 0;
         }
 
-        public async Task<bool> RbacAuditlog(Guid OrgainzationId, Guid UserId, string Action, Guid sessionId)
+        public async Task<bool> RbacAuditlog(int OrgainzationId, Guid UserId, string Action, Guid sessionId)
         {
 
             using var connection = CreateConnection();

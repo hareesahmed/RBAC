@@ -19,7 +19,7 @@ namespace UserManagement.Application.Permissions.CommandHandlers
         {
             var entity = new Permission
             {
-                Id = Guid.NewGuid(),
+                ExtId = Guid.NewGuid(),
                 ResourceId = request.ResourceId,
                 Name = request.Name,
                 Code = request.Code,

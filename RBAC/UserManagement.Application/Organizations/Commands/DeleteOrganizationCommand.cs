@@ -9,7 +9,7 @@ namespace UserManagement.Application.Organizations.Commands
 {
     public class DeleteOrganizationCommand : IRequest<bool>
     {
-        public Guid Id { get; set; }
+        public Guid ExtId { get; set; }
     }
 
 }

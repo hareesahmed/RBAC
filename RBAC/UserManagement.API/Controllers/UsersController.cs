@@ -28,58 +28,58 @@ namespace UserManagement.API.Controllers
 
             return Ok(new
             {
-                message = "Customer created successfully.",
-                id = id
+                message = "User created successfully.",
+                Id = id
             });
         }
 
-        [HttpPut("{id}")]
-        public async Task<IActionResult> Update(Guid id, [FromBody] UpdateUsersCommand command)
+        [HttpPut("{ExtId}")]
+        public async Task<IActionResult> Update(Guid ExtId, [FromBody] UpdateUsersCommand command)
         {
-            _logger.LogInformation("Update user request received for ID: {UserId} with data: {@Command}", id, command);
+            _logger.LogInformation("Update user request received for ID: {UserId} with data: {@Command}", ExtId, command);
 
-            command.Id = id;
+            command.ExtId = ExtId;
             await _mediator.Send(command);
 
-            _logger.LogInformation("User updated successfully with ID: {UserId}", id);
+            _logger.LogInformation("User updated successfully with ID: {UserId}", ExtId);
 
             return Ok(new
             {
-                message = "Customer updated successfully.",
-                id = id
-            });
+                message = "User updated successfully.",
+               ExtId = ExtId
+			});
         }
 
-        [HttpDelete("{id}")]
-        public async Task<IActionResult> Delete(Guid id)
+        [HttpDelete("{ExtId}")]
+        public async Task<IActionResult> Delete(Guid ExtId)
         {
-            _logger.LogWarning("Delete user request received for ID: {UserId}", id);
+            _logger.LogWarning("Delete user request received for ID: {UserId}", ExtId);
 
-            await _mediator.Send(new DeleteUserCommand { Id = id });
+            await _mediator.Send(new DeleteUserCommand { ExtId = ExtId });
 
-            _logger.LogInformation("User deleted successfully with ID: {UserId}", id);
+            _logger.LogInformation("User deleted successfully with ID: {UserId}", ExtId);
 
             return Ok(new
             {
-                message = "Customer deleted successfully.",
-                id = id
+                message = "User deleted successfully.",
+               ExtId = ExtId
             });
         }
 
-        [HttpGet("{id}")]
-        public async Task<IActionResult> GetById(Guid id)
+        [HttpGet("{ExtId}")]
+        public async Task<IActionResult> GetById(Guid ExtId)
         {
-            _logger.LogInformation("Get user by ID request received: {UserId}", id);
+            _logger.LogInformation("Get user by ID request received: {UserId}", ExtId);
 
-            var user = await _mediator.Send(new GetUsersByIdQuery { Id = id });
+            var user = await _mediator.Send(new GetUsersByIdQuery { ExtId = ExtId });
 
             if (user == null)
             {
-                _logger.LogWarning("User not found for ID: {UserId}", id);
-                return NotFound(new { message = "Customer not found." });
+                _logger.LogWarning("User not found for ID: {UserId}", ExtId);
+                return NotFound(new { message = "User not found." });
             }
 
-            _logger.LogInformation("User retrieved successfully: {UserId}", id);
+            _logger.LogInformation("User retrieved successfully: {UserId}", ExtId);
             return Ok(user);
         }
 

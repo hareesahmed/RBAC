@@ -26,10 +26,10 @@ namespace UserManagement.API.Controllers
             return Ok(roleList);
         }
 
-        [HttpGet("{id}")]
-        public async Task<IActionResult> GetRoleById(Guid id)
+        [HttpGet("{ExtId}")]
+        public async Task<IActionResult> GetRoleById(Guid ExtId)
         {
-            var result = await _mediator.Send(new GetRoleByIdQuery(id));
+            var result = await _mediator.Send(new GetRoleByIdQuery(ExtId));
 
             if (result == null)
                 return NotFound();
@@ -51,10 +51,10 @@ namespace UserManagement.API.Controllers
             return Ok(new { Message = "Role updated successfully", Id = updatedId });
         }
 
-        [HttpDelete("{id}")]
-        public async Task<IActionResult> DeleteRole(Guid id)
+        [HttpDelete("{ExtId}")]
+        public async Task<IActionResult> DeleteRole(Guid ExtId)
         {
-            var result = await _mediator.Send(new DeleteRoleCommand(id));
+            var result = await _mediator.Send(new DeleteRoleCommand(ExtId));
             if (!result)
                 return NotFound("Role not found or already deleted.");
 

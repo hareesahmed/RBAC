@@ -1,8 +1,10 @@
 ﻿using MediatR;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using UserManagement.Application.MenuItems.Commands;
 using UserManagement.Application.MenuItems.Queries;
+using UserManagement.Domain.Models.Common;
 using UserManagement.Domain.Models.Entity;
 
 namespace UserManagement.API.Controllers
@@ -12,53 +14,49 @@ namespace UserManagement.API.Controllers
     public class MenuItemsController : ControllerBase
     {
         private readonly IMediator _mediator;
-        private readonly ILogger<UsersController> _logger;
-        public MenuItemsController(IMediator mediator, ILogger<UsersController> logger)
+
+        public MenuItemsController(IMediator mediator)
         {
             _mediator = mediator;
-            _logger = logger;
         }
-
         [HttpGet]
-        public async Task<IActionResult> GetAll()
-            => Ok(await _mediator.Send(new GetAllMenuItemsQuery()));
-
-        [HttpGet("{id}")]
-        public async Task<IActionResult> GetById(Guid id)
-            => Ok(await _mediator.Send(new GetMenuItemByIdQuery { Id = id }));
-
+        public async Task<ActionResult<ResponseEntity<IEnumerable<MenuItem>>>> GetAll()
+        {
+            var result = await _mediator.Send(new GetAllMenuItemsQuery());
+            return StatusCode(result.StatusCode, result);
+        }
+        [HttpGet("{ExtId}")]
+        public async Task<ActionResult<ResponseEntity<MenuItem>>> GetById(Guid ExtId)
+        {
+            var result = await _mediator.Send(new GetMenuItemByIdQuery(ExtId));
+            return StatusCode(result.StatusCode, result);
+        }
         [HttpPost]
-        public async Task<IActionResult> Create([FromBody] MenuItem item)
+        public async Task<ActionResult<ResponseEntity<Guid>>> Create([FromBody] CreateMenuItemCommand command)
         {
-            var id = await _mediator.Send(new CreateMenuItemCommand { MenuItem = item });
-
-            return Ok(new
-            {
-                message = "Menu item created successfully.",
-                id = id
-            });
+            var result = await _mediator.Send(command);
+            return StatusCode(result.StatusCode, result);
         }
-
-        [HttpPut]
-        public async Task<IActionResult> Update([FromBody] MenuItem item)
+        [HttpPut("{ExtId}")]
+        public async Task<ActionResult<ResponseEntity<bool>>> Update(Guid ExtId, [FromBody] UpdateMenuItemCommand command)
         {
-            var result = await _mediator.Send(new UpdateMenuItemCommand { MenuItem = item });
+            if (ExtId != command.ExtId)
+                return BadRequest(new ResponseEntity<bool>
+                {
+                    Result = false,
+                    StatusCode = 400,
+                    Success = false,
+                    Message = "ext_id in route does not match request body."
+                });
 
-            if (result)
-                return Ok(new { message = "Menu item updated successfully." });
-
-            return NotFound(new { message = "Menu item not found or update failed." });
+            var result = await _mediator.Send(command);
+            return StatusCode(result.StatusCode, result);
         }
-
-        [HttpDelete("{id}")]
-        public async Task<IActionResult> Delete(Guid id)
+        [HttpDelete("{ExtId}")]
+        public async Task<ActionResult<ResponseEntity<bool>>> Delete(Guid ExtId)
         {
-            var result = await _mediator.Send(new DeleteMenuItemCommand { Id = id });
-
-            if (result)
-                return Ok(new { message = "Menu item deleted successfully." });
-
-            return NotFound(new { message = "Menu item not found or delete failed." });
+            var result = await _mediator.Send(new DeleteMenuItemCommand { ExtId = ExtId });
+            return StatusCode(result.StatusCode, result);
         }
     }
 }

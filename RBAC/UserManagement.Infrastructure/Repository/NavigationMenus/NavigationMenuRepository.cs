@@ -22,8 +22,8 @@ namespace UserManagement.Infrastructure.Repository.NavigationMenus
         {
             var sql = @"
                 SELECT 
-                    id, organization_id, name, code, description, 
-                    menu_type, is_active, created_at, updated_at
+                   id, ext_id, organization_id as OrganizationId, name, code, description, 
+                    menu_type, is_active, created_at as CreatedAt, updated_at as UpdatedAt
                 FROM manage_users.navigation_menus
                 WHERE is_active = true and is_deleted=false
                 ORDER BY created_at DESC;
@@ -31,29 +31,30 @@ namespace UserManagement.Infrastructure.Repository.NavigationMenus
             return await _db.QueryAsync<NavigationMenu>(sql);
         }
 
-        public async Task<NavigationMenu> GetByIdAsync(Guid id)
+        public async Task<NavigationMenu> GetByIdAsync(Guid ExtId)
         {
             var sql = @"
                 SELECT 
-                    id, organization_id, name, code, description, 
-                    menu_type, is_active, created_at, updated_at
+                    ext_id, organization_id as OrganizationId, name, code, description, 
+                    menu_type, is_active, created_at as CreatedAt, updated_at as UpdatedAt
                 FROM manage_users.navigation_menus
-                WHERE id = @Id AND is_active = true;
+                WHERE ext_id = @ExtId AND is_active = true;
             ";
-            return await _db.QueryFirstOrDefaultAsync<NavigationMenu>(sql, new { Id = id });
+            return await _db.QueryFirstOrDefaultAsync<NavigationMenu>(sql, new {ExtId = ExtId });
         }
 
         public async Task<Guid> CreateAsync(NavigationMenu menu)
         {
             var sql = @"
                 INSERT INTO manage_users.navigation_menus 
-                (id, organization_id, name, code, description, menu_type, is_active, is_deleted, created_at, updated_at) VALUES (@Id, @OrganizationId, @Name, @Code, @Description, @MenuType, true, false, @CreatedAt, @UpdatedAt);
+                (ext_id, organization_id, name, code, description, menu_type, is_active, is_deleted, created_at, updated_at) VALUES (@ExtId, @OrganizationId, @Name, @Code, @Description, @MenuType, true, false, @CreatedAt, @UpdatedAt);
             ";
-            menu.Id = Guid.NewGuid();
-            menu.CreatedAt = menu.UpdatedAt = DateTimeOffset.UtcNow;
-
+            menu.ExtId = Guid.NewGuid();
+            DateTime utcNow = DateTime.UtcNow;
+            menu.CreatedAt = utcNow;
+            menu.UpdatedAt = utcNow;
             await _db.ExecuteAsync(sql, menu);
-            return menu.Id;
+            return menu.ExtId;
         }
 
         public async Task<bool> UpdateAsync(NavigationMenu menu)
@@ -64,30 +65,28 @@ namespace UserManagement.Infrastructure.Repository.NavigationMenus
                     code = @Code,
                     description = @Description,
                     menu_type = @MenuType,
-                    updated_at = @UpdatedAt
-                WHERE id = @Id AND is_active = true;
+                    UpdatedAt = @UpdatedAt
+                WHERE ext_id = @ExtId AND is_active = true;
             ";
 
-            menu.UpdatedAt = DateTimeOffset.UtcNow;
+            menu.UpdatedAt = DateTime.UtcNow;
 
             var rows = await _db.ExecuteAsync(sql, menu);
             return rows > 0;
         }
 
-        public async Task<bool> DeleteAsync(Guid id)
+        public async Task<bool> DeleteAsync(Guid ExtId)
         {
             var sql = @"
         UPDATE manage_users.navigation_menus SET 
             is_active = false, 
-            is_deleted = true,
-            updated_at = @UpdatedAt,
-            deleted_at = @DeletedAt
-        WHERE id = @Id;
+            is_deleted = true
+        WHERE ext_id = @ExtId;
             ";
 
             var result = await _db.ExecuteAsync(sql, new
             {
-                Id = id,
+               ExtId = ExtId,
                 UpdatedAt = DateTimeOffset.UtcNow,
                 DeletedAt = DateTimeOffset.UtcNow
             });

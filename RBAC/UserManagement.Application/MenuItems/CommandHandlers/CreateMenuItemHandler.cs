@@ -6,10 +6,12 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using UserManagement.Domain.Models.Common;
+using UserManagement.Domain.Models.Entity;
 
 namespace UserManagement.Application.MenuItems.CommandHandlers
 {
-    public class CreateMenuItemHandler : IRequestHandler<CreateMenuItemCommand, Guid>
+    public class CreateMenuItemHandler : IRequestHandler<CreateMenuItemCommand, ResponseEntity<Guid>>
     {
         private readonly IMenuItemRepository _repo;
 
@@ -18,9 +20,52 @@ namespace UserManagement.Application.MenuItems.CommandHandlers
             _repo = repo;
         }
 
-        public async Task<Guid> Handle(CreateMenuItemCommand request, CancellationToken cancellationToken)
+        public async Task<ResponseEntity<Guid>> Handle(CreateMenuItemCommand request, CancellationToken cancellationToken)
         {
-            return await _repo.CreateAsync(request.MenuItem);
+            try
+            {
+                var menuItem = new MenuItem
+                {
+                    ExtId = Guid.NewGuid(),
+                    MenuId = request.MenuId,
+                    ScreenId = request.ScreenId,
+                    ParentItemId = request.ParentItemId,
+                    Title = request.Title,
+                    Icon = request.Icon,
+                    SortOrder = request.SortOrder,
+                    IsSeparator = request.IsSeparator,
+                    ExternalUrl = request.ExternalUrl,
+                    BadgeText = request.BadgeText,
+                    Metadata = request.Metadata ?? "{}",
+                    IsActive = request.IsActive,
+                    IsDeleted = false,
+                    CreatedBy = request.CreatedBy,
+                    UpdatedBy = request.CreatedBy,
+                    CreatedAt = DateTime.UtcNow,
+                    UpdatedAt = DateTime.UtcNow
+                };
+
+                var id = await _repo.CreateAsync(menuItem);
+
+                return new ResponseEntity<Guid>
+                {
+                    Result = id,
+                    StatusCode = 201,
+                    Success = true,
+                    Message = "Menu item created successfully"
+                };
+            }
+            catch (Exception ex)
+            {
+                return new ResponseEntity<Guid>
+                {
+                    Result = Guid.Empty,
+                    StatusCode = 500,
+                    Success = false,
+                    Message = $"Error creating menu item: {ex.Message}"
+                };
+            }
         }
     }
 }
+

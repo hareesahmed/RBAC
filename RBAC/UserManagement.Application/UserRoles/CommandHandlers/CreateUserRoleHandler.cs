@@ -24,7 +24,7 @@ namespace UserManagement.Application.UserRoles.CommandHandlers
         {
             var userRole = new UserRole
             {
-                Id = Guid.NewGuid(),
+                ExtId = Guid.NewGuid(),
                 UserId = request.UserId,
                 RoleId = request.RoleId,
                 IsActive = request.IsActive,
@@ -37,7 +37,7 @@ namespace UserManagement.Application.UserRoles.CommandHandlers
             };
 
             await _repository.InsertUserRoleAsync(userRole);
-            return userRole.Id;
+            return userRole.ExtId;
         }
     }
 

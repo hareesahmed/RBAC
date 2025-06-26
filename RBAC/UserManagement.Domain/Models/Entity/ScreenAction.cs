@@ -8,10 +8,8 @@ using UserManagement.Domain.Models.Entity;
 
 namespace UserManagement.Domain.Models.Entity
 {
-    public class ScreenAction
+    public class ScreenAction : AuditableEntity
     {
-        public Guid Id { get; set; }
-        public Guid ScreenId { get; set; }
         public string Name { get; set; }
         public string Code { get; set; }
         public string? Description { get; set; }
@@ -22,10 +20,6 @@ namespace UserManagement.Domain.Models.Entity
         public bool RequiresConfirmation { get; set; } = false;
         public int SortOrder { get; set; } = 0;
         public bool IsActive { get; set; } = true;
-        public bool IsDeleted { get; set; }
-        public DateTime DeletedAt { get; set; }
-        public DateTime CreatedAt { get; set; }
-        public DateTime UpdatedAt { get; set; }
         [JsonIgnore]
         public  Screen? Screen { get; set; }
     }

@@ -9,9 +9,9 @@ namespace UserManagement.Application.RolesPermissions.Commands
 {
     public class CreateRolePermissionCommand : IRequest<Guid>
     {
-        public Guid RoleId { get; set; }
-        public Guid PermissionId { get; set; }
-        public Guid? GrantedBy { get; set; }
+        public int RoleId { get; set; }
+        public int PermissionId { get; set; }
+        public int? GrantedBy { get; set; }
     }
 
 }

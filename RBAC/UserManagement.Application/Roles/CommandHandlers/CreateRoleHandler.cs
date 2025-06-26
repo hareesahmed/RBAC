@@ -23,7 +23,7 @@ namespace UserManagement.Application.Roles.CommandHandlers
         {
             var role = new Role
             {
-                Id = Guid.NewGuid(),
+                ExtId = Guid.NewGuid(),
                 OrganizationId = request.OrganizationId,
                 Name = request.Name,
                 Code = request.Code,
@@ -37,11 +37,11 @@ namespace UserManagement.Application.Roles.CommandHandlers
                 CreatedBy = request.CreatedBy,
                 UpdatedBy = request.CreatedBy,
                 IsDeleted = false,
-                Deleted_At = DateTime.UtcNow,
+                DeletedAt = DateTime.UtcNow,
             };
 
             await _repository.InsertRoleAsync(role);
-            return role.Id;
+            return role.ExtId;
         }
     }
 }

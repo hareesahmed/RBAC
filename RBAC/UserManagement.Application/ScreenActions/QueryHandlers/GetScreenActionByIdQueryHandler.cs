@@ -16,7 +16,7 @@ namespace UserManagement.Application.ScreenActions.QueryHandlers
         public GetScreenActionByIdQueryHandler(IScreenActionRepository repository) => _repository = repository;
 
         public async Task<ScreenAction?> Handle(GetScreenActionByIdQuery request, CancellationToken cancellationToken) =>
-            await _repository.GetByIdScreenActionsAsync(request.Id);
+            await _repository.GetByIdScreenActionsAsync(request.ExtId);
 
         
     }

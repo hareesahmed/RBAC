@@ -15,7 +15,7 @@ namespace UserManagement.Application.Organizations.CommandHandlers
         public DeleteOrganizationCommandHandler(IOrganizationRepository repository) => _repository = repository;
 
         public async Task<bool> Handle(DeleteOrganizationCommand request, CancellationToken cancellationToken) =>
-            await _repository.DeleteOrganizationAsync(request.Id);
+            await _repository.DeleteOrganizationAsync(request.ExtId);
     }
 
 }

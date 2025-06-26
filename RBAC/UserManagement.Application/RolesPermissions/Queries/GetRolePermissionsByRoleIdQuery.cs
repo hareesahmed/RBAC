@@ -10,9 +10,9 @@ namespace UserManagement.Application.RolesPermissions.Queries
 {
     public class GetRolePermissionsByRoleIdQuery : IRequest<IEnumerable<RolePermission>>
     {
-        public Guid RoleId { get; set; }
+        public int RoleId { get; set; }
 
-        public GetRolePermissionsByRoleIdQuery(Guid roleId)
+        public GetRolePermissionsByRoleIdQuery(int roleId)
         {
             RoleId = roleId;
         }

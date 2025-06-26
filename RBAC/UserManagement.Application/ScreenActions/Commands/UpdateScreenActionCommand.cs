@@ -10,8 +10,8 @@ namespace UserManagement.Application.ScreenActions.Commands
 {
     public class UpdateScreenActionCommand : IRequest<bool>
     {
-        public Guid Id { get; set; }
-        public Guid ScreenId { get; set; }
+        public Guid ExtId { get; set; }
+        public int ScreenId { get; set; }
         public string Name { get; set; }
         public string Code { get; set; }
         public string? Description { get; set; }

@@ -10,6 +10,6 @@ namespace UserManagement.Application.Resources.Queries
 {
     public record GetByIdResourcesQuery:IRequest<Resource?>
     {
-        public Guid Id { get; set; }
+        public Guid ExtId { get; set; }
     }
 }

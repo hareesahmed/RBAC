@@ -9,14 +9,14 @@ namespace UserManagement.Application.Screens.Commands
 {
     public class CreateScreenCommand : IRequest<Guid>
     {
-        public Guid MicroserviceId { get; set; }
+        public int MicroserviceId { get; set; }
         public string Name { get; set; }
         public string Code { get; set; }
         public string DisplayName { get; set; }
         public string? Description { get; set; }
         public string ScreenType { get; set; } = "page";
         public string? RoutePath { get; set; }
-        public Guid? ParentScreenId { get; set; }
+        public int? ParentScreenId { get; set; }
         public string? Icon { get; set; }
         public int SortOrder { get; set; } = 0;
         public bool IsMenuItem { get; set; } = true;

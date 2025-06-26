@@ -5,11 +5,22 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using UserManagement.Domain.Models.Common;
 
 namespace UserManagement.Application.MenuItems.Commands
 {
-    public class UpdateMenuItemCommand : IRequest<bool>
+    public class UpdateMenuItemCommand : IRequest<ResponseEntity<bool>>
     {
-        public MenuItem MenuItem { get; set; }
+        public Guid ExtId { get; set; }
+        public int? ParentItemId { get; set; }
+        public string Title { get; set; }
+        public string Icon { get; set; }
+        public int SortOrder { get; set; }
+        public bool IsSeparator { get; set; }
+        public string ExternalUrl { get; set; }
+        public string BadgeText { get; set; }
+        public string Metadata { get; set; }
+        public bool IsActive { get; set; }
+        public int UpdatedBy { get; set; }
     }
 }

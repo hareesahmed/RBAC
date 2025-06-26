@@ -9,9 +9,9 @@ namespace UserManagement.Application.Resources.Commands
 {
     public  class UpdateResourcesCommand:IRequest<bool>
     {
-        public Guid Id { get; set; }
-        public Guid MicroserviceId { get; set; }
-        public Guid ScreenId { get; set; }
+        public Guid ExtId { get; set; }
+        public int MicroserviceId { get; set; }
+        public int? ScreenId { get; set; }
         public string? Name { get; set; }
         public string? Code { get; set; }
         public string? ResourceType { get; set; }
@@ -19,7 +19,7 @@ namespace UserManagement.Application.Resources.Commands
         public string? HttpMethod { get; set; }
         public string? Description { get; set; }
         public bool IsProtected { get; set; }
-        public Guid? ParentResourceId { get; set; }
+        public int? ParentResourceId { get; set; }
         public string? Metadata { get; set; } = "{}";
         public DateTime CreatedAt {  get; set; }
 

@@ -15,7 +15,7 @@ namespace UserManagement.Application.ScreenActions.CommandHandlers
         public DeleteScreenActionCommandHandler(IScreenActionRepository repository) => _repository = repository;
 
         public async Task<bool> Handle(DeleteScreenActionCommand request, CancellationToken cancellationToken) =>
-            await _repository.DeleteScreenActionsAsync(request.Id);
+            await _repository.DeleteScreenActionsAsync(request.ExtId);
     }
 
 }

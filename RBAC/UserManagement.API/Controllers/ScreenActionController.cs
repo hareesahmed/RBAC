@@ -24,32 +24,32 @@ namespace UserManagement.API.Controllers
             return Ok(list);
         }
 
-        [HttpGet("{id}")]
-        public async Task<IActionResult> GetByIdScreenAction(Guid id)
+        [HttpGet("{ExtId}")]
+        public async Task<IActionResult> GetByIdScreenAction(Guid ExtId)
         {
-            var screenAction = await _mediator.Send(new GetScreenActionByIdQuery { Id = id });
-            return screenAction == null ? NotFound($"ScreenAction with ID '{id}' not found.") : Ok(screenAction);
+            var screenAction = await _mediator.Send(new GetScreenActionByIdQuery { ExtId = ExtId });
+            return screenAction == null ? NotFound($"ScreenAction with ID '{ExtId}' not found.") : Ok(screenAction);
         }
 
         [HttpPost]
         public async Task<IActionResult> CreateScreenAction([FromBody] CreateScreenActionCommand command)
         {
             var id = await _mediator.Send(command);
-            return CreatedAtAction(nameof(GetByIdScreenAction), new { id }, new { Message = "ScreenAction Created Successfully.", Id = id });
+            return CreatedAtAction(nameof(GetByIdScreenAction), (id), new { Message = "ScreenAction Created Successfully.", Id = id });
         }
 
-        [HttpPut("{id}")]
-        public async Task<IActionResult> UpdateScreenAction(Guid id, [FromBody] UpdateScreenActionCommand command)
+        [HttpPut("{ExtId}")]
+        public async Task<IActionResult> UpdateScreenAction(Guid ExtId, [FromBody] UpdateScreenActionCommand command)
         {
-            if (id != command.Id) return BadRequest("Mismatched ID");
+            if (ExtId != command.ExtId) return BadRequest("Mismatched ID");
             var result = await _mediator.Send(command);
             return result ? Ok("ScreenAction Updated Successfully") : NotFound("ScreenAction not Found");
         }
 
-        [HttpDelete("{id}")]
-        public async Task<IActionResult> DeleteScreenAction(Guid id)
+        [HttpDelete("{ExtId}")]
+        public async Task<IActionResult> DeleteScreenAction(Guid ExtId)
         {
-            var result = await _mediator.Send(new DeleteScreenActionCommand { Id = id });
+            var result = await _mediator.Send(new DeleteScreenActionCommand { ExtId = ExtId });
             return result ? Ok("ScreenAction Deleted Successfully") : NotFound("ScreenAction not Found");
         }
     }

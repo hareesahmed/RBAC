@@ -9,11 +9,11 @@ namespace UserManagement.Application.Microservices.Commands
 {
     public class DeleteMicroserviceCommand : IRequest<bool>
     {
-        public Guid Id { get; }
+        public Guid ExtId { get; }
 
-        public DeleteMicroserviceCommand(Guid id)
+        public DeleteMicroserviceCommand(Guid ExtId)
         {
-            Id = id;
+            ExtId = ExtId;
         }
     }
 

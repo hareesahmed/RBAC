@@ -26,3 +26,9 @@
 /RBAC/UserManagement.Application/bin/Debug/net6.0
 /RBAC/UserManagement.Domain/bin/Debug/net6.0
 /RBAC/UserManagement.Infrastructure/bin/Debug/net6.0
+/RBAC/ExceptionMiddleware/bin/Debug/net6.0
+/RBAC/ExceptionMiddleware/obj
+/RBAC/GlobalExceptionMiddleware/obj
+/RBAC/UserManagement.Infrastructure/bin/Debug/net8.0
+/RBAC/UserManagement.API/bin/Debug/net8.0
+/RBAC/UserManagement.Domain/bin/Debug/net8.0

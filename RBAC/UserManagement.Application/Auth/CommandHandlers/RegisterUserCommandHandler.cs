@@ -35,10 +35,10 @@ namespace UserManagement.Application.Auth.CommandHandlers
         {
             var user = new User
             {
-                organization_id = request.OrganizationId,
+                OrganizationId = request.OrganizationId,
                 Username = request.Username,
                 Email = request.Email,
-                password_hash = request.Password,
+                PasswordHash = request.Password,
                 FirstName = request.FirstName,
                 LastName = request.LastName,
                 Phone = request.Phone,
@@ -49,9 +49,9 @@ namespace UserManagement.Application.Auth.CommandHandlers
             var userId = await _repo.RegisterUserAsync(user);
             var userRole = new UserRole
             {
-                Id = Guid.NewGuid(),
-                UserId = userId,
-                RoleId = Guid.Parse("22222222-2222-2222-2222-222222222222"), // user role
+                ExtId = Guid.NewGuid(),
+                UserId = user.Id,
+                RoleId = 1, // user role
                 AssignedAt = DateTime.UtcNow,
                 AssignedBy = null,
                 ExpiresAt = null,

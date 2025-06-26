@@ -11,7 +11,7 @@ namespace UserManagement.Application.Screens.Queries
 {
     public class GetScreenByIdQuery : IRequest<Screen>
     {
-        public Guid Id { get; set; }
+        public Guid ExtId { get; set; }
     }
 
 }

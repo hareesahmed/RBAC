@@ -22,31 +22,36 @@ namespace UserManagement.API.Controllers
             var list = await _mediator.Send(new GetAllResourcesQuery());
             return Ok( list);
         }
-        [HttpGet("{id}")]
-        public async Task<IActionResult> GetByIdResource(Guid id)
+        [HttpGet("{ExtId}")]
+        public async Task<IActionResult> GetByIdResource(Guid ExtId)
         {
-            var resource = await _mediator.Send(new GetByIdResourcesQuery { Id = id });
-            return resource == null ? NotFound($"Resource with ID '{id}' not found.") : Ok( resource);
+            var resource = await _mediator.Send(new GetByIdResourcesQuery { ExtId = ExtId });
+            return resource == null ? NotFound($"Resource with ID '{ExtId}' not found.") : Ok( resource);
         }
         [HttpPost]
         public async Task<IActionResult> CreateResource([FromBody]CreateResourcesCommand command)
         {
             var id = await _mediator.Send(command);
-            return CreatedAtAction(nameof(GetByIdResource), new { id }, new { Message = "Resource created successfully.", Id = id });
+            //return CreatedAtAction(nameof(GetByIdResource), new { id = id }, new { Message = "Resource created successfully.", Id = id });
+            return Ok(new
+            {
+                message = "Resource created successfully.",
+                Id = id
+            });
         }
 
-        [HttpPut("{id}")]
-        public async Task<IActionResult> UpdateResource(Guid id, [FromBody] UpdateResourcesCommand command)
+        [HttpPut("{ExtId}")]
+        public async Task<IActionResult> UpdateResource(Guid ExtId, [FromBody] UpdateResourcesCommand command)
         {
-            if (id != command.Id) return BadRequest("Mismatched ID");
+            if (ExtId != command.ExtId) return BadRequest("Mismatched ID");
             var result = await _mediator.Send(command);
             return result ? Ok("Resource updatad successfully") : NotFound("Resource not found");
         }
 
-        [HttpDelete("{id}")]
-        public async Task<IActionResult> DeleteResource(Guid id)
+        [HttpDelete("{ExtId}")]
+        public async Task<IActionResult> DeleteResource(Guid ExtId)
         {
-            var result = await _mediator.Send(new DeleteResourcesCommand { Id = id });
+            var result = await _mediator.Send(new DeleteResourcesCommand { ExtId = ExtId });
             return result ? Ok("Resource deleted successfully") : NotFound("Resource not found");
         }
     }

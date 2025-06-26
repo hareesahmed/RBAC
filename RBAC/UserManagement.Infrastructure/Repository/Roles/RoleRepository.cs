@@ -24,58 +24,58 @@ namespace UserManagement.Infrastructure.Repository.Roles
         public async Task<IEnumerable<Role>> GetRole()
         {
             var sql = @"SELECT 
-                    id, 
+                    ext_id, 
                     organization_id As OrganizationId, 
-                    name, 
-                    code, 
+                    role_name as Name, 
+                    role_code as Code, 
                     description, 
                     role_type, 
                     is_active, 
                     is_system_role, 
                     parent_role_id, 
-                    created_at AS CreatedAt, 
-                    updated_at AS UpdatedAt, 
-                    created_by AS CreatedBy, 
-                    updated_by AS UpdatedBy
+                    created_at AS created_at, 
+                    updated_at AS updated_at, 
+                    created_by AS created_by, 
+                    updated_by AS updated_by
                 FROM manage_users.roles
                 WHERE is_active = true AND is_deleted = false";
 
             return await _dbConnection.QueryAsync<Role>(sql);
         }
 
-        public async Task<Role> GetRoleById(Guid id)
+        public async Task<Role> GetRoleById(Guid ExtId)
         {
             var sql = @"SELECT 
-                    id AS Id, 
+                    ext_id As ext_id, 
                     organization_id As OrganizationId, 
-                    name, 
-                    code, 
+                    role_name as Role, 
+                    role_code as Code, 
                     description, 
                     role_type, 
                     is_active, 
                     is_system_role, 
                     parent_role_id, 
-                    created_at AS CreatedAt, 
-                    updated_at AS UpdatedAt, 
-                    created_by AS CreatedBy, 
-                    updated_by AS UpdatedBy
-                FROM manage_users.roles WHERE id= @Id";
+                    created_at AS created_at, 
+                    updated_at AS updated_at, 
+                    created_by AS created_by, 
+                    updated_by AS updated_by
+                FROM manage_users.roles WHERE ExtId= @ExtId";
 
-            return await _dbConnection.QueryFirstOrDefaultAsync<Role>(sql, new { Id = id });
+            return await _dbConnection.QueryFirstOrDefaultAsync<Role>(sql, new {ExtId = ExtId });
         }
 
         public async Task InsertRoleAsync(Role role)
         {
             var sql = @"
                      INSERT INTO manage_users.roles (
-                         id, organization_id, name, code, description, role_type,
+                         ext_id, organization_id, role_name, role_code, description, role_type,
                          is_active, is_system_role, parent_role_id,
-                         created_at, updated_at, created_by, updated_by,is_deleted,deleted_at
+                         created_at, updated_at, created_by, updated_by,is_deleted
                      )
                      VALUES (
-                         @Id, @OrganizationId, @Name, @Code, @Description, @RoleType,
+                         @ExtId, @OrganizationId, @Name, @Code, @Description, @RoleType,
                          @IsActive, @IsSystemRole, @ParentRoleId,
-                         @CreatedAt, @UpdatedAt, @CreatedBy, @UpdatedBy,@IsDeleted,@Deleted_At
+                         @CreatedAt, @UpdatedAt, @CreatedBy, @UpdatedBy,@IsDeleted
                      )";
 
             await _dbConnection.ExecuteAsync(sql, role);
@@ -85,25 +85,25 @@ namespace UserManagement.Infrastructure.Repository.Roles
         {
             var sql = @"
                      UPDATE manage_users.roles SET
-                         organization_id = @OrganizationId,
-                         name = @Name,
-                         code = @Code,
+                         OrganizationId = @OrganizationId,
+                         role_name = @Name,
+                         role_code = @Code,
                          description = @Description,
                          role_type = @RoleType,
                          is_active = @IsActive,
                          is_system_role = @IsSystemRole,
                          parent_role_id = @ParentRoleId,
-                         updated_at = @UpdatedAt,
-                         updated_by = @UpdatedBy
-                     WHERE id = @Id";
+                         UpdatedAt = @UpdatedAt,
+                         UpdatedBy = @UpdatedBy
+                     WHERE ext_id = @ExtId";
 
             await _dbConnection.ExecuteAsync(sql, role);
         }
 
-        public async Task<bool> DeleteRole(Guid Id)
+        public async Task<bool> DeleteRole(Guid ExtId)
         {
-            var sql = @"update manage_users.roles set is_deleted=true,deleted_at= NOW() WHERE id = @Id";
-            var affectedRows = await _dbConnection.ExecuteAsync(sql, new { Id });
+            var sql = @"update manage_users.roles set is_deleted=true WHERE ext_id = @ExtId";
+            var affectedRows = await _dbConnection.ExecuteAsync(sql, new { ExtId });
             return affectedRows > 0;
         }
     }

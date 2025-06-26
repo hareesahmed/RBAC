@@ -20,7 +20,7 @@ namespace UserManagement.Application.Resources.CommandHandlers
         {
             var entity = new Resource
             {
-                Id =request.Id,
+                ExtId =request.ExtId,
                 MicroserviceId = request.MicroserviceId,
                 ScreenId = request.ScreenId,
                 Name = request.Name,
@@ -32,7 +32,7 @@ namespace UserManagement.Application.Resources.CommandHandlers
                 IsProtected = request.IsProtected,
                 ParentResourceId = request.ParentResourceId,
                 Metadata = request.Metadata,
-                CreatedAt=request.CreatedAt,
+                CreatedAt = request.CreatedAt,
                 UpdatedAt = DateTime.UtcNow
             };
             return await _resourcesRepository.UpdateResourcesAsync(entity);

@@ -20,7 +20,7 @@ namespace UserManagement.Application.ScreenActions.CommandHandlers
             var entity = new ScreenAction
             {
 
-                Id = request.Id,
+                ExtId = request.ExtId,
                 ScreenId = request.ScreenId,
                 Name = request.Name,
                 Code = request.Code,

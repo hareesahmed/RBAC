@@ -9,6 +9,6 @@ namespace UserManagement.Application.Resources.Commands
 {
     public class DeleteResourcesCommand:IRequest<bool>
     {
-        public Guid Id { get; set; }
+        public Guid ExtId { get; set; }
     }
 }

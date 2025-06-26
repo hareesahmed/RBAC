@@ -25,7 +25,7 @@ namespace UserManagement.Application.NavigationMenus.CommandHandlers
         {
             var entity = new NavigationMenu
             {
-                Id = Guid.NewGuid(),
+                ExtId = Guid.NewGuid(),
                 OrganizationId = request.OrganizationId,
                 Name = request.Name,
                 Code = request.Code,
@@ -33,8 +33,8 @@ namespace UserManagement.Application.NavigationMenus.CommandHandlers
                 MenuType = request.MenuType,
                 IsActive = true,
                 IsDeleted = false,
-                CreatedAt = DateTimeOffset.UtcNow,
-                UpdatedAt = DateTimeOffset.UtcNow
+                CreatedAt = DateTime.UtcNow,
+                UpdatedAt = DateTime.UtcNow
             };
 
             return await _repository.CreateAsync(entity);

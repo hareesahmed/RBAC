@@ -11,7 +11,7 @@ namespace UserManagement.Application.Users.Queries
 {
     public record GetUsersByIdQuery : IRequest<User>
     {
-        public Guid Id { get; set; }
+        public Guid ExtId { get; set; }
     }
 
 }

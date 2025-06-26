@@ -22,8 +22,8 @@ namespace UserManagement.Application.ScreenActions.CommandHandlers
         {
             var screen = new ScreenAction
             {
-                Id = Guid.NewGuid(),
-                ScreenId= request.ScreenId,
+                ExtId = Guid.NewGuid(),
+                ScreenId = request.ScreenId,
                 Name = request.Name,
                 Code = request.Code,
                 Description = request.Description,

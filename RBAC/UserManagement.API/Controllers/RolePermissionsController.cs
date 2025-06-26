@@ -30,17 +30,17 @@ namespace UserManagement.API.Controllers
 
         // GET: api/RolePermissions/role/{roleId}
         [HttpGet("role/{roleId}")]
-        public async Task<IActionResult> GetByRoleId(Guid roleId)
+        public async Task<IActionResult> GetByRoleId(int roleId)
         {
             var result = await _mediator.Send(new GetRolePermissionsByRoleIdQuery(roleId));
             return Ok(result);
         }
 
         // Optional: DELETE - if needed
-        // [HttpDelete("{id}")]
-        // public async Task<IActionResult> Delete(Guid id)
+        // [HttpDelete("{ExtId}")]
+        // public async Task<IActionResult> Delete(Guid ExtId)
         // {
-        //     await _mediator.Send(new DeleteRolePermissionCommand(id));
+        //     await _mediator.Send(new DeleteRolePermissionCommand(ExtId));
         //     return NoContent();
         // }
     }

@@ -32,12 +32,12 @@ namespace UserManagement.Application.Auth.CommandHandlers
         public async Task<string> Handle(LoginCommand request, CancellationToken cancellationToken)
         {
             var user = await _authRepository.GetActiveUserByUsernameAsync(request.Username);
-            if (user == null || !BCrypt.Net.BCrypt.Verify(request.Password, user.password_hash))
+            if (user == null || !BCrypt.Net.BCrypt.Verify(request.Password, user.PasswordHash))
                 throw new UnauthorizedAccessException("Invalid credentials");
-            if (!user.is_verified)
+            if (!user.IsVerified)
                 throw new UnauthorizedAccessException("Email is not verified. Please verify your email first.");
 
-            var roles = await _authRepository.GetRolesByUserIdAsync(user.id);
+            var roles = await _authRepository.GetRolesByUserIdAsync(user.ExtId);
 
             return _jwtService.GenerateLoginToken(user, roles);
         }

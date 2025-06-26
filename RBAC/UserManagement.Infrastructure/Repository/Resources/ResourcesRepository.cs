@@ -24,11 +24,11 @@ namespace UserManagement.Infrastructure.Repository.Resources
         {
             using var connection = _dbconnection.CreateConnection();
             var resource = @"select 
-                                    id as Id,
+                                    ext_id as ext_id,
                                     microservice_id as MicroserviceId,
-                                    screen_id as ScreenId,
-                                    name as Name,
-                                    code as Code,
+                                    screen_id as screen_id,
+                                    resource_name as Name,
+                                    resource_code as Code,
                                     resource_type as ResourceType,
                                     resource_path as ResourcePath,
                                     http_method as HttpMethod,
@@ -36,20 +36,20 @@ namespace UserManagement.Infrastructure.Repository.Resources
                                     is_protected as IsProtected,
                                     parent_resource_id as ParentResourceId,
                                     metadata as Metadata,
-                                    created_at as CreatedAt,
-                                    updated_at as UpdatedAt
+                                    created_at as created_at,
+                                    updated_at as updated_at
                                     from manage_users.resources where is_deleted =false order by created_at desc";
             return await connection.QueryAsync<Resource>(resource);
         }
-        public async Task<Resource?> GetByIdResourcesAsync(Guid id)
+        public async Task<Resource?> GetByIdResourcesAsync(Guid ExtId)
         {
             using var connection = _dbconnection.CreateConnection();
             var resource = @"select 
-                                    id as Id,
+                                    ext_id as ext_id,
                                     microservice_id as MicroserviceId,
-                                    screen_id as ScreenId,
-                                    name as Name,
-                                    code as Code,
+                                    screen_id as screen_id,
+                                    resource_name as Name,
+                                    resource_code as Code,
                                     resource_type as ResourceType,
                                     resource_path as ResourcePath,
                                     http_method as HttpMethod,
@@ -57,24 +57,24 @@ namespace UserManagement.Infrastructure.Repository.Resources
                                     is_protected as IsProtected,
                                     parent_resource_id as ParentResourceId,
                                     metadata as Metadata,
-                                    created_at as CreatedAt,
-                                    updated_at as UpdatedAt
-                                    from manage_users.resources where id = @Id and is_deleted =false ";
-            return await connection.QueryFirstOrDefaultAsync<Resource>(resource, new { Id = id });
+                                    created_at as created_at,
+                                    updated_at as updated_at
+                                    from manage_users.resources WHERE ext_id = @ExtId and is_deleted = false ";
+            return await connection.QueryFirstOrDefaultAsync<Resource>(resource, new {ExtId = ExtId });
         }
         public async Task<Guid> CreateResourcesAsync(Resource resource)
         {
             using var connection = _dbconnection.CreateConnection();
-            var sql = @"Insert into manage_users.resources(id,microservice_id,screen_id,name,code,resource_type,
+            var sql = @"Insert into manage_users.resources(ext_id, microservice_id,screen_id,resource_name,resource_code,resource_type,
                 resource_path,http_method,description,is_protected,
                 parent_resource_id,metadata,created_at,updated_at) 
-                values(@Id,@MicroserviceId,@ScreenId,
+                values(@ExtId, @MicroserviceId,@ScreenId,
                 @Name,@Code,@ResourceType,@ResourcePath,@HttpMethod,
                 @Description,@IsProtected,@ParentResourceId,
                 @Metadata::jsonb,@CreatedAt,@UpdatedAt)";
-            resource.Id = Guid.NewGuid();
+            resource.ExtId = Guid.NewGuid();
             var result = await connection.ExecuteAsync(sql, resource);
-            return result > 0 ? resource.Id : Guid.Empty;
+            return result > 0 ? resource.ExtId : Guid.Empty;
         }
         public async Task<bool> UpdateResourcesAsync(Resource resource)
         {
@@ -83,8 +83,8 @@ namespace UserManagement.Infrastructure.Repository.Resources
             UPDATE manage_users.resources
             SET microservice_id = @MicroserviceId,
                 screen_id=@ScreenId,
-                name = @Name,
-                code = @Code,
+                resource_name = @Name,
+                resource_code = @Code,
                 resource_type = @ResourceType,
                 resource_path = @ResourceType,
                 http_method = @HttpMethod,
@@ -92,18 +92,18 @@ namespace UserManagement.Infrastructure.Repository.Resources
                 is_protected= @IsProtected,
                 parent_resource_id=@ParentResourceId,
                 metadata=@Metadata::jsonb,
-                created_at=@CreatedAt,
-               updated_at=@UpdatedAt
-            WHERE id = @Id";
+                CreatedAt= @CreatedAt,
+               UpdatedAt=@UpdatedAt
+            WHERE ext_id = @ExtId";
 
             var result = await connection.ExecuteAsync(sql, resource);
             return result > 0;
         }
-        public async Task<bool> DeleteResourcesAsync(Guid id)
+        public async Task<bool> DeleteResourcesAsync(Guid ExtId)
         {
             using var connection = _dbconnection.CreateConnection();
-            const string sql = @"Update manage_users.resources Set is_deleted =true,deleted_at=NOW() WHERE id = @Id";
-            var result = await connection.ExecuteAsync(sql, new { Id = id });
+            const string sql = @"Update manage_users.resources Set is_deleted =true WHERE ext_id = @ExtId";
+            var result = await connection.ExecuteAsync(sql, new {ExtId = ExtId });
             return result > 0;
         }
     }

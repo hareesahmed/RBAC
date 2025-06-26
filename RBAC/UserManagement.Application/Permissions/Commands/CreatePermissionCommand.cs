@@ -10,7 +10,7 @@ namespace UserManagement.Application.Permissions.Commands
 
     public class CreatePermissionCommand : IRequest<Guid>
     {
-        public Guid ResourceId { get; set; }
+        public int ResourceId { get; set; }
         public string Name { get; set; } = string.Empty;
         public string Code { get; set; } = string.Empty;
         public string Action { get; set; } = string.Empty;

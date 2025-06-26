@@ -23,7 +23,7 @@ namespace UserManagement.Application.Screens.CommandHandlers
         {
             var screen = new Screen
             {
-                Id = Guid.NewGuid(),
+                ExtId = Guid.NewGuid(),
                 MicroserviceId=request.MicroserviceId,
                 Name = request.Name,
                 Code = request.Code,

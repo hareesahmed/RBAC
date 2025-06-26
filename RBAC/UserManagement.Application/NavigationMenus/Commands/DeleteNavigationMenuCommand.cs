@@ -9,8 +9,8 @@ namespace UserManagement.Application.NavigationMenus.Commands
 {
     public class DeleteNavigationMenuCommand : IRequest<bool>
     {
-        public Guid Id { get; set; }
+        public Guid ExtId { get; set; }
 
-        public DeleteNavigationMenuCommand(Guid id) => Id = id;
+        public DeleteNavigationMenuCommand(Guid ExtId) => ExtId = ExtId;
     }
 }

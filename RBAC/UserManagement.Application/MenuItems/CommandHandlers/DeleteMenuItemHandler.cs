@@ -6,10 +6,11 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using UserManagement.Domain.Models.Common;
 
 namespace UserManagement.Application.MenuItems.CommandHandlers
 {
-    public class DeleteMenuItemHandler : IRequestHandler<DeleteMenuItemCommand, bool>
+    public class DeleteMenuItemHandler : IRequestHandler<DeleteMenuItemCommand, ResponseEntity<bool>>
     {
         private readonly IMenuItemRepository _repo;
 
@@ -18,9 +19,30 @@ namespace UserManagement.Application.MenuItems.CommandHandlers
             _repo = repo;
         }
 
-        public async Task<bool> Handle(DeleteMenuItemCommand request, CancellationToken cancellationToken)
+        public async Task<ResponseEntity<bool>> Handle(DeleteMenuItemCommand request, CancellationToken cancellationToken)
         {
-            return await _repo.DeleteAsync(request.Id);
+            try
+            {
+                var result = await _repo.DeleteAsync(request.ExtId);
+
+                return new ResponseEntity<bool>
+                {
+                    Result = result,
+                    Success = result,
+                    StatusCode = result ? 200 : 404,
+                    Message = result ? "Menu item deleted successfully" : "Menu item not found"
+                };
+            }
+            catch (Exception ex)
+            {
+                return new ResponseEntity<bool>
+                {
+                    Result = false,
+                    StatusCode = 500,
+                    Success = false,
+                    Message = $"Error deleting menu item: {ex.Message}"
+                };
+            }
         }
     }
 }

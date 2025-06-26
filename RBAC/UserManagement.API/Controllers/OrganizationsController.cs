@@ -30,31 +30,31 @@ namespace UserManagement.API.Controllers
             return Ok(list);
         }
 
-        [HttpGet("{id}")]
-        public async Task<IActionResult> GetByIdOrganizations(Guid id)
+        [HttpGet("{ExtId}")]
+        public async Task<IActionResult> GetByIdOrganizations(Guid ExtId)
         {
-            var organization = await _mediator.Send(new GetOrganizationByIdQuery { Id = id });
-            return organization == null ? NotFound($"Organization with ID '{id}' not found.") : Ok(organization);
+            var organization = await _mediator.Send(new GetOrganizationByIdQuery { ExtId = ExtId });
+            return organization == null ? NotFound($"Organization with ID '{ExtId}' not found.") : Ok(organization);
         }
         [HttpPost]
         public async Task<IActionResult> CreateOrganizations([FromBody] CreateOrganizationCommand command)
         {
             var id = await _mediator.Send(command);
-            return CreatedAtAction(nameof(GetByIdOrganizations), new { id }, new { Message = "Organizations Created Successfully.", Id = id });
+            return CreatedAtAction(nameof(GetByIdOrganizations), (id), new { Message = "Organizations Created Successfully.", Id = id });
         }
 
-        [HttpPut("{id}")]
-        public async Task<IActionResult> UpdateOrganizations(Guid id, [FromBody] UpdateOrganizationCommand command)
+        [HttpPut("{ExtId}")]
+        public async Task<IActionResult> UpdateOrganizations(Guid ExtId, [FromBody] UpdateOrganizationCommand command)
         {
-            if (id != command.Id) return BadRequest("Mismatched ID");
+            if (ExtId != command.ExtId) return BadRequest("Mismatched ID");
             var result = await _mediator.Send(command);
             return result ? Ok("Organizations Updated Successfully") : NotFound("Organizations not Found");
         }
 
-        [HttpDelete("{id}")]
-        public async Task<IActionResult> DeleteOrganizations(Guid id)
+        [HttpDelete("{ExtId}")]
+        public async Task<IActionResult> DeleteOrganizations(Guid ExtId)
         {
-            var result = await _mediator.Send(new DeleteOrganizationCommand { Id = id });
+            var result = await _mediator.Send(new DeleteOrganizationCommand { ExtId = ExtId });
             return result ? Ok("Organizations Deleted Successfully") : NotFound("Organizations not Found");
         }
 

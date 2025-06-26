@@ -9,10 +9,10 @@ namespace UserManagement.Application.Roles.Commands
 {
     public class DeleteRoleCommand : IRequest<bool>
     {
-        public Guid Id { get; set; }
-        public DeleteRoleCommand(Guid id)
+        public Guid ExtId { get; set; }
+        public DeleteRoleCommand(Guid ExtId)
         {
-            Id = id;
+            ExtId = ExtId;
         }
     }
 }

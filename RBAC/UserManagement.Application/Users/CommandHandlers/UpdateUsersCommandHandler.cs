@@ -23,8 +23,8 @@ namespace UserManagement.Application.Users.Handlers
         {
             var user = new User
             {
-                id = request.Id,
-                organization_id = request.OrganizationId,
+                ExtId = request.ExtId,
+                OrganizationId = request.OrganizationId,
                 Username = request.Username,
                 Email = request.Email,
                 FirstName = request.FirstName,

@@ -28,10 +28,10 @@ namespace UserManagement.API.Controllers
             return Ok(new { Id = id });
         }
 
-        [HttpPut("{id}")]
-        public async Task<IActionResult> Update(Guid id, [FromBody] UpdateMicroserviceCommand command)
+        [HttpPut("{ExtId}")]
+        public async Task<IActionResult> Update(Guid ExtId, [FromBody] UpdateMicroserviceCommand command)
         {
-            if (id != command.Id)
+            if (ExtId != command.ExtId)
                 return BadRequest("Mismatched Microservice ID");
 
             var result = await _mediator.Send(command);
@@ -45,20 +45,20 @@ namespace UserManagement.API.Controllers
             return Ok(result);
         }
 
-        [HttpGet("{id}")]
-        public async Task<IActionResult> GetById(Guid id)
+        [HttpGet("{ExtId}")]
+        public async Task<IActionResult> GetById(Guid ExtId)
         {
-            var result = await _mediator.Send(new GetMicroserviceByIdQuery(id));
+            var result = await _mediator.Send(new GetMicroserviceByIdQuery(ExtId));
             if (result == null)
                 return NotFound();
 
             return Ok(result);
         }
 
-        [HttpDelete("{id}")]
-        public async Task<IActionResult> Delete(Guid id)
+        [HttpDelete("{ExtId}")]
+        public async Task<IActionResult> Delete(Guid ExtId)
         {
-            var result = await _mediator.Send(new DeleteMicroserviceCommand(id));
+            var result = await _mediator.Send(new DeleteMicroserviceCommand(ExtId));
             return Ok(new { Success = result });
         }
 

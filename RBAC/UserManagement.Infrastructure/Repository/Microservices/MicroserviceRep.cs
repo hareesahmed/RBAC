@@ -23,10 +23,10 @@ namespace UserManagement.Infrastructure.Repository.Microservices
         {
             const string sql = @"
         INSERT INTO manage_users.microservices (
-            id, name, code, description, base_url, version, is_active,
+            ext_id, microservice_name, microservice_code, description, base_url, version, is_active,
             health_check_endpoint, documentation_url, created_at, updated_at
         ) VALUES (
-            @Id, @Name, @Code, @Description, @BaseUrl, @Version, @IsActive,
+            @ExtId, @Name, @Code, @Description, @BaseUrl, @Version, @IsActive,
             @HealthCheckEndpoint, @DocumentationUrl, @CreatedAt, @UpdatedAt
         );";
 
@@ -36,46 +36,51 @@ namespace UserManagement.Infrastructure.Repository.Microservices
 
         public async Task<List<Microservice>> GetAllMicroserviceAsync()
         {
-            const string sql = @"SELECT * FROM manage_users.microservices ORDER BY created_at DESC";
+            const string sql = @"SELECT ext_id AS ExtId, microservice_name AS Name, microservice_code AS Code, description AS Description, base_url AS BaseUrl, version AS Version,
+                                is_active AS IsActive, health_check_endpoint AS HealthCheckEndpoint, documentation_url AS DocumentationUrl, created_at AS CreatedAt,
+                                updated_at AS UpdatedAt FROM manage_users.microservices ORDER BY created_at DESC";
 
             using var connection = await _dbConnectionFactory.GetOpenConnectionAsync();
             var result = await connection.QueryAsync<Microservice>(sql);
             return result.ToList();
         }
-        public async Task<Microservice?> GetByIdMicroserviceAsync(Guid id)
+        public async Task<Microservice?> GetByIdMicroserviceAsync(Guid ExtId)
         {
-            const string sql = @"SELECT * FROM manage_users.microservices WHERE id = @Id";
+            const string sql = @"SELECT ext_id AS ExtId, microservice_name AS Name, microservice_code AS Code, description AS Description, base_url AS BaseUrl, 
+                                 version AS Version, is_active AS IsActive, health_check_endpoint AS HealthCheckEndpoint, documentation_url AS DocumentationUrl,
+                                 created_at AS CreatedAt, updated_at AS UpdatedAt FROM manage_users.microservices WHERE ext_id = @ExtId";
+                
 
             using var connection = await _dbConnectionFactory.GetOpenConnectionAsync();
-            return await connection.QueryFirstOrDefaultAsync<Microservice>(sql, new { Id = id });
+            return await connection.QueryFirstOrDefaultAsync<Microservice>(sql, new {ExtId = ExtId });
         }
 
         public async Task<bool> UpdateMicroserviceAsync(Microservice microservice)
         {
             const string sql = @"
                 UPDATE manage_users.microservices SET
-                    name = @Name,
-                    code = @Code,
+                    microservice_name = @Name,
+                    microservice_code = @Code,
                     description = @Description,
                     base_url = @BaseUrl,
                     version = @Version,
                     is_active = @IsActive,
                     health_check_endpoint = @HealthCheckEndpoint,
                     documentation_url = @DocumentationUrl,
-                    updated_at = @UpdatedAt
-                WHERE id = @Id";
+                    UpdatedAt = @UpdatedAt
+                WHERE ext_id = @ExtId";
 
             using var connection = await _dbConnectionFactory.GetOpenConnectionAsync();
             var rowsAffected = await connection.ExecuteAsync(sql, microservice);
             return rowsAffected > 0;
         }
 
-        public async Task<bool> DeleteMicroserviceAsync(Guid id)
+        public async Task<bool> DeleteMicroserviceAsync(Guid ExtId)
         {
-            const string sql = @"DELETE FROM manage_users.microservices WHERE id = @Id";
+            const string sql = @"DELETE FROM manage_users.microservices WHERE ext_id = @ExtId";
 
             using var connection = await _dbConnectionFactory.GetOpenConnectionAsync();
-            var rowsAffected = await connection.ExecuteAsync(sql, new { Id = id });
+            var rowsAffected = await connection.ExecuteAsync(sql, new {ExtId = ExtId });
             return rowsAffected > 0;
         }
 

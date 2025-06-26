@@ -19,14 +19,14 @@ namespace UserManagement.Application.Permissions.CommandHandlers
         {
             var entity = new Permission
             {
-                Id = request.Id,
+                ExtId = request.ExtId,
                 ResourceId = request.ResourceId,
                 Name = request.Name,
                 Code = request.Code,
                 Action = request.Action,
                 Description = request.Description,
                 IsSystemPermission = request.IsSystemPermission,
-                CreatedAt=request.CreatedAt,
+                CreatedAt= request.CreatedAt,
                 UpdatedAt = DateTime.UtcNow
             };
             return await _repository.UpdatePermissionAsync(entity);

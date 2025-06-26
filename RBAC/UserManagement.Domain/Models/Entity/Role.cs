@@ -7,12 +7,11 @@ using System.Threading.Tasks;
 
 namespace UserManagement.Domain.Models.Entity
 {
-    public class Role
+    public class Role : AuditableEntity
     {
-        public Guid Id { get; set; } = Guid.NewGuid();
 
         [Required(ErrorMessage = "Organization ID is required")]
-        public Guid OrganizationId { get; set; }
+        public int OrganizationId { get; set; }
 
         [Required(ErrorMessage = "Role name is required")]
         [StringLength(100, MinimumLength = 2, ErrorMessage = "Role name must be between 2 and 100 characters")]
@@ -33,18 +32,8 @@ namespace UserManagement.Domain.Models.Entity
 
         public bool IsActive { get; set; } = true;
         public bool IsSystemRole { get; set; } = false;
-        public Guid? ParentRoleId { get; set; }
+        public int? ParentRoleId { get; set; }
 
-        [Required]
-        public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
-
-        [Required]
-        public DateTime UpdatedAt { get; set; } = DateTime.UtcNow;
-
-        public Guid? CreatedBy { get; set; }
-        public Guid? UpdatedBy { get; set; }
-        public bool IsDeleted { get; set; }
-        public DateTime? Deleted_At { get; set; }
         //// Navigation properties
         //public List<RolePermission> RolePermissions { get; set; } = new();
         //public List<UserRole> UserRoles { get; set; } = new();

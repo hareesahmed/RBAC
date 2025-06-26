@@ -7,10 +7,8 @@ using System.Threading.Tasks;
 
 namespace UserManagement.Domain.Models.Entity
 {
-    public class Microservice
+    public class Microservice : AuditableEntity
     {
-        [Required]
-        public Guid Id { get; set; }
 
         [Required(ErrorMessage = "Microservice name is required")]
         [StringLength(100, MinimumLength = 2, ErrorMessage = "Microservice name must be between 2 and 100 characters")]
@@ -40,12 +38,6 @@ namespace UserManagement.Domain.Models.Entity
         [Url(ErrorMessage = "Invalid documentation URL format")]
         [StringLength(500, ErrorMessage = "Documentation URL cannot exceed 500 characters")]
         public string? DocumentationUrl { get; set; }
-
-        [Required]
-        public DateTime CreatedAt { get; set; }
-
-        [Required]
-        public DateTime UpdatedAt { get; set; }
 
         // Navigation properties
         public List<Resource> Resources { get; set; } = new();

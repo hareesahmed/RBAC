@@ -18,7 +18,7 @@ namespace UserManagement.Application.Organizations.CommandHandlers
         {
             var entity = new Organization
             {
-                Id = request.Id,
+                ExtId = request.ExtId,
                 Name = request.Name,
                 Code = request.Code,
                 Domain = request.Domain,

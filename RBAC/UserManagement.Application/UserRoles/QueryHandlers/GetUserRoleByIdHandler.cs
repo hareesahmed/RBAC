@@ -16,7 +16,7 @@ namespace UserManagement.Application.UserRoles.QueryHandlers
 
         public async Task<UserRole> Handle(GetUserRoleByIdQuery request, CancellationToken cancellationToken)
         {
-            return await _repository.GetUserRoleById(request.Id);
+            return await _repository.GetUserRoleById(request.ExtId);
         }
     }
 }

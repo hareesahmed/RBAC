@@ -27,10 +27,10 @@ namespace UserManagement.API.Controllers
             return Ok(result);
         }
 
-        [HttpGet("{id}")]
-        public async Task<ActionResult<NavigationMenu>> GetById(Guid id)
+        [HttpGet("{ExtId}")]
+        public async Task<ActionResult<NavigationMenu>> GetById(Guid ExtId)
         {
-            var result = await _mediator.Send(new GetNavigationMenuByIdQuery(id));
+            var result = await _mediator.Send(new GetNavigationMenuByIdQuery(ExtId));
             if (result == null)
                 return NotFound();
 
@@ -41,13 +41,13 @@ namespace UserManagement.API.Controllers
         public async Task<ActionResult<Guid>> Create(CreateNavigationMenuCommand command)
         {
             var id = await _mediator.Send(command);
-            return CreatedAtAction(nameof(GetById), new { id }, id);
+            return CreatedAtAction(nameof(GetById), (id), id);
         }
 
-        [HttpPut("{id}")]
-        public async Task<ActionResult> Update(Guid id, UpdateNavigationMenuCommand command)
+        [HttpPut("{ExtId}")]
+        public async Task<ActionResult> Update(Guid ExtId, UpdateNavigationMenuCommand command)
         {
-            if (id != command.Id)
+            if (ExtId != command.ExtId)
                 return BadRequest("ID mismatch");
 
             var success = await _mediator.Send(command);
@@ -57,10 +57,10 @@ namespace UserManagement.API.Controllers
             return Ok("Updated Successfully");
         }
 
-        [HttpDelete("{id}")]
-        public async Task<ActionResult> Delete(Guid id)
+        [HttpDelete("{ExtId}")]
+        public async Task<ActionResult> Delete(Guid ExtId)
         {
-            var success = await _mediator.Send(new DeleteNavigationMenuCommand(id));
+            var success = await _mediator.Send(new DeleteNavigationMenuCommand(ExtId));
             if (!success)
                 return NotFound();
 

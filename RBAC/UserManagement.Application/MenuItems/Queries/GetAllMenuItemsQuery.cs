@@ -5,8 +5,11 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using UserManagement.Domain.Models.Common;
 
 namespace UserManagement.Application.MenuItems.Queries
 {
-    public record GetAllMenuItemsQuery : IRequest<IEnumerable<MenuItem>> { }
+    public class GetAllMenuItemsQuery : IRequest<ResponseEntity<IEnumerable<MenuItem>>>
+    {
+    }
 }

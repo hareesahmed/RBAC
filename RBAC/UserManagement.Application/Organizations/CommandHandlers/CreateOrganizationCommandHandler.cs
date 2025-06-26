@@ -22,7 +22,7 @@ namespace UserManagement.Application.Organizations.CommandHandlers
         {
             var organization = new Organization
             {
-                Id = Guid.NewGuid(),
+                ExtId = Guid.NewGuid(),
                 Name = request.Name,
                 Code = request.Code,
                 Domain = request.Domain,

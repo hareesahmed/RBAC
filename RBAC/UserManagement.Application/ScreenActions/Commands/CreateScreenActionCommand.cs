@@ -10,7 +10,7 @@ namespace UserManagement.Application.ScreenActions.Commands
 {
     public class CreateScreenActionCommand : IRequest<Guid>
     {
-        public Guid ScreenId { get; set; }
+        public int ScreenId { get; set; }
         public string Name { get; set; }
         public string Code { get; set; }
         public string? Description { get; set; }

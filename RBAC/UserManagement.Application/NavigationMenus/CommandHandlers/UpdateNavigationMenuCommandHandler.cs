@@ -20,14 +20,14 @@ namespace UserManagement.Application.NavigationMenus.CommandHandlers
 
         public async Task<bool> Handle(UpdateNavigationMenuCommand request, CancellationToken cancellationToken)
         {
-            var entity = await _repository.GetByIdAsync(request.Id);
+            var entity = await _repository.GetByIdAsync(request.ExtId);
             if (entity == null || entity.IsDeleted) return false;
 
             entity.Name = request.Name;
             entity.Code = request.Code;
             entity.Description = request.Description;
             entity.MenuType = request.MenuType;
-            entity.UpdatedAt = DateTimeOffset.UtcNow;
+            entity.UpdatedAt = DateTime.UtcNow;
 
             return await _repository.UpdateAsync(entity);
         }

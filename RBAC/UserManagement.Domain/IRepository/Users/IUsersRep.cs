@@ -11,8 +11,8 @@ namespace UserManagement.Domain.IRepository.Users
     {
         Task<Guid> CreateUsersAsync(User user);
         Task UpdateUsersAsync(User user);
-        Task<User> GetByIdUsersAsync(Guid id);
+        Task<User> GetByIdUsersAsync(Guid ExtId);
         Task<IEnumerable<User>> GetAllUsersAsync();
-        Task DeleteUsersAsync(Guid id);
+        Task DeleteUsersAsync(Guid ExtId);
     }
 }

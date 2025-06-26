@@ -24,7 +24,7 @@ namespace UserManagement.Application.NavigationMenus.QueryHandlers
 
         public async Task<NavigationMenu> Handle(GetNavigationMenuByIdQuery request, CancellationToken cancellationToken)
         {
-            return await _repository.GetByIdAsync(request.Id);
+            return await _repository.GetByIdAsync(request.ExtId);
         }
     }
 }

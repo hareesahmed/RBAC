@@ -20,7 +20,7 @@ namespace UserManagement.Application.Screens.CommandHandlers
             var entity = new Screen
             {
 
-                Id = request.Id,
+                ExtId = request.ExtId,
                 MicroserviceId = request.MicroserviceId,
                 Name = request.Name,
                 Code = request.Code,

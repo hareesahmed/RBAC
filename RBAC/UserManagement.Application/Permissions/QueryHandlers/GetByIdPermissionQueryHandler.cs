@@ -16,6 +16,6 @@ namespace UserManagement.Application.Permissions.QueryHandlers
         public GetByIdPermissionQueryHandler(IPermissionRepository repository) => _repository = repository;
 
         public async Task<Permission?> Handle(GetByIdPermissionQuery request, CancellationToken cancellationToken) =>
-            await _repository.GetPermissionByIdAsync(request.Id);
+            await _repository.GetPermissionByIdAsync(request.ExtId);
     }
 }

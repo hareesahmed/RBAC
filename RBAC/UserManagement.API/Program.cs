@@ -14,6 +14,8 @@ using UserManagement.Infrastructure;
 using UserManagement.Infrastructure.IRepository.Auth;
 using UserManagement.Infrastructure.Repository.Auth;
 using UserManagement.Infrastructure.Repository.MenuItems;
+using Shared.Middleware.ExceptionMiddleware.GlobalExceptionMiddleware;
+
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -72,10 +74,11 @@ builder.Services.AddAuthorization(options =>
     options.AddPolicy("Admin", policy =>
         policy.RequireRole("Admin"));
 });
-
-builder.Services.AddMediatR(typeof(RegisterUserCommand));
 builder.Services.AddScoped<IDbConnection>(sp =>
     new NpgsqlConnection(builder.Configuration.GetConnectionString("PostgresConnection")));
+
+builder.Services.AddMediatR(typeof(RegisterUserCommand));
+
 builder.Services.AddInfrastructureServices();
 builder.Services.AddHttpContextAccessor();
 
@@ -96,6 +99,7 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+app.UseGlobalExceptionMiddleware();
 app.UseRouting();
 app.UseAuthentication();
 app.UseAuthorization();

@@ -23,7 +23,7 @@ namespace UserManagement.Application.Roles.CommandHandlers
         {
             var updatedRole = new Role
             {
-                Id = request.Id,
+                ExtId = request.ExtId,
                 OrganizationId = request.OrganizationId,
                 Name = request.Name,
                 Code = request.Code,
@@ -33,11 +33,11 @@ namespace UserManagement.Application.Roles.CommandHandlers
                 IsSystemRole = request.IsSystemRole,
                 ParentRoleId = request.ParentRoleId,
                 UpdatedAt = DateTime.UtcNow,
-                UpdatedBy = request.CreatedBy // or UpdatedBy, if preferred
+                UpdatedBy = request.CreatedBy // or updated_by, if preferred
             };
 
             await _roleRepository.UpdateRoleAsync(updatedRole);
-            return updatedRole.Id;
+            return updatedRole.ExtId;
         }
     }
 

@@ -20,10 +20,10 @@ namespace UserManagement.API.Controllers
             _logger = logger;
         }
 
-        [HttpGet("{id}")]
-        public async Task<IActionResult> GetUserRoleById(Guid id)
+        [HttpGet("{ExtId}")]
+        public async Task<IActionResult> GetUserRoleById(Guid ExtId)
         {
-            var result = await _mediator.Send(new GetUserRoleByIdQuery(id));
+            var result = await _mediator.Send(new GetUserRoleByIdQuery(ExtId));
 
             if (result == null)
                 return NotFound();
@@ -39,14 +39,14 @@ namespace UserManagement.API.Controllers
             return CreatedAtAction(nameof(CreateUserRole), new { id = userRoleId }, new { id = userRoleId });
         }
 
-        [HttpDelete("{id}")]
-        public async Task<IActionResult> DeleteUserRole(Guid id)
+        [HttpDelete("{ExtId}")]
+        public async Task<IActionResult> DeleteUserRole(Guid ExtId)
         {
-            var result = await _mediator.Send(new DeleteUserRoleCommand(id));
+            var result = await _mediator.Send(new DeleteUserRoleCommand(ExtId));
             if (!result)
                 return NotFound("UserRole not found or already deleted.");
 
-            _logger.LogInformation("UserRole deleted successfully for ID: {UserRoleId}", id);
+            _logger.LogInformation("UserRole deleted successfully for ID: {UserRoleId}", ExtId);
 
             return Ok("UserRole deleted successfully.");
         }

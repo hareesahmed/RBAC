@@ -8,5 +8,5 @@ using UserManagement.Domain.Models.Entity;
 
 namespace UserManagement.Application.UserRoles.Queries
 {
-    public record GetUserRoleByIdQuery(Guid Id) : IRequest<UserRole>;
+    public record GetUserRoleByIdQuery(Guid ExtId) : IRequest<UserRole>;
 }

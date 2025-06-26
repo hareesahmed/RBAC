@@ -15,7 +15,7 @@ namespace UserManagement.Application.Permissions.CommandHandlers
         public DeletePermissionCommandHandler(IPermissionRepository repository) => _repository = repository;
 
         public async Task<bool> Handle(DeletePermissionCommand request, CancellationToken cancellationToken) =>
-            await _repository.DeletePermissionAsync(request.Id);
+            await _repository.DeletePermissionAsync(request.ExtId);
     }
 
 }

@@ -10,10 +10,10 @@ namespace UserManagement.Domain.IRepository.NavigationMenus
     public interface INavigationMenuRepository
     {
         Task<IEnumerable<NavigationMenu>> GetAllAsync();
-        Task<NavigationMenu> GetByIdAsync(Guid id);
+        Task<NavigationMenu> GetByIdAsync(Guid ExtId);
         Task<Guid> CreateAsync(NavigationMenu menuItem);
         Task<bool> UpdateAsync(NavigationMenu menuItem);
-        Task<bool> DeleteAsync(Guid id);
+        Task<bool> DeleteAsync(Guid ExtId);
 
     }
 }

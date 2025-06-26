@@ -9,6 +9,6 @@ namespace UserManagement.Application.Permissions.Commands
 {
     public class DeletePermissionCommand : IRequest<bool>
     {
-        public Guid Id { get; set; }
+        public Guid ExtId { get; set; }
     }
 }

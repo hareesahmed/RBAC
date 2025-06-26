@@ -1,0 +1,633 @@
+2025-06-26 12:06:13.241 +05:30 [INF] User profile is available. Using 'C:\Users\NUFIAL AHMED\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2025-06-26 12:06:13.824 +05:30 [INF] Now listening on: https://localhost:7125
+2025-06-26 12:06:13.827 +05:30 [INF] Now listening on: http://localhost:5033
+2025-06-26 12:06:13.912 +05:30 [INF] Application started. Press Ctrl+C to shut down.
+2025-06-26 12:06:13.915 +05:30 [INF] Hosting environment: Development
+2025-06-26 12:06:13.917 +05:30 [INF] Content root path: C:\Users\NUFIAL AHMED\source\repos\user-management-7\RBAC\UserManagement.API
+2025-06-26 12:06:17.735 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7125/swagger/index.html - null null
+2025-06-26 12:06:18.386 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7125/swagger/index.html - 200 null text/html;charset=utf-8 657.863ms
+2025-06-26 12:06:18.426 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7125/swagger/index.css - null null
+2025-06-26 12:06:18.435 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7125/swagger/index.js - null null
+2025-06-26 12:06:18.441 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7125/_framework/aspnetcore-browser-refresh.js - null null
+2025-06-26 12:06:18.450 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7125/swagger/index.js - 200 null application/javascript;charset=utf-8 15.4949ms
+2025-06-26 12:06:18.452 +05:30 [INF] Sending file. Request path: '/index.css'. Physical path: 'N/A'
+2025-06-26 12:06:18.455 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7125/_vs/browserLink - null null
+2025-06-26 12:06:18.474 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7125/swagger/index.css - 200 202 text/css 48.7959ms
+2025-06-26 12:06:18.478 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7125/_framework/aspnetcore-browser-refresh.js - 200 16521 application/javascript; charset=utf-8 37.4234ms
+2025-06-26 12:06:18.666 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7125/_vs/browserLink - 200 null text/javascript; charset=UTF-8 211.2232ms
+2025-06-26 12:06:18.727 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7125/swagger/v1/swagger.json - null null
+2025-06-26 12:06:18.819 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7125/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 92.6852ms
+2025-06-26 12:06:48.179 +05:30 [INF] User profile is available. Using 'C:\Users\NUFIAL AHMED\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2025-06-26 12:06:48.646 +05:30 [INF] Now listening on: https://localhost:7125
+2025-06-26 12:06:48.648 +05:30 [INF] Now listening on: http://localhost:5033
+2025-06-26 12:06:48.746 +05:30 [INF] Application started. Press Ctrl+C to shut down.
+2025-06-26 12:06:48.749 +05:30 [INF] Hosting environment: Development
+2025-06-26 12:06:48.751 +05:30 [INF] Content root path: C:\Users\NUFIAL AHMED\source\repos\user-management-7\RBAC\UserManagement.API
+2025-06-26 12:06:50.408 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7125/_framework/aspnetcore-browser-refresh.js - null null
+2025-06-26 12:06:50.408 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7125/_vs/browserLink - null null
+2025-06-26 12:06:50.466 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7125/_framework/aspnetcore-browser-refresh.js - 200 16521 application/javascript; charset=utf-8 66.7994ms
+2025-06-26 12:06:50.585 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7125/_vs/browserLink - 200 null text/javascript; charset=UTF-8 190.325ms
+2025-06-26 12:06:50.641 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7125/swagger/v1/swagger.json - null null
+2025-06-26 12:06:50.762 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7125/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 120.7573ms
+2025-06-26 12:07:02.407 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7125/api/Users - null null
+2025-06-26 12:07:02.970 +05:30 [INF] Executing endpoint 'UserManagement.API.Controllers.UsersController.GetAll (UserManagement.API)'
+2025-06-26 12:07:03.046 +05:30 [INF] Route matched with {action = "GetAll", controller = "Users"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetAll() on controller UserManagement.API.Controllers.UsersController (UserManagement.API).
+2025-06-26 12:07:03.074 +05:30 [INF] Get all users request received
+2025-06-26 12:07:05.113 +05:30 [INF] Retrieved 3 users
+2025-06-26 12:07:05.156 +05:30 [INF] Executing OkObjectResult, writing value of type 'System.Collections.Generic.List`1[[UserManagement.Domain.Models.Entity.User, UserManagement.Domain, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2025-06-26 12:07:05.304 +05:30 [INF] Executed action UserManagement.API.Controllers.UsersController.GetAll (UserManagement.API) in 2228.1196ms
+2025-06-26 12:07:05.316 +05:30 [INF] Executed endpoint 'UserManagement.API.Controllers.UsersController.GetAll (UserManagement.API)'
+2025-06-26 12:07:05.330 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7125/api/Users - 200 null application/json; charset=utf-8 2923.3611ms
+2025-06-26 12:07:35.821 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7125/api/NavigationMenus - null null
+2025-06-26 12:07:35.868 +05:30 [INF] Executing endpoint 'UserManagement.API.Controllers.NavigationMenusController.GetAll (UserManagement.API)'
+2025-06-26 12:07:35.904 +05:30 [INF] Route matched with {action = "GetAll", controller = "NavigationMenus"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[System.Collections.Generic.IEnumerable`1[UserManagement.Domain.Models.Entity.NavigationMenu]]] GetAll() on controller UserManagement.API.Controllers.NavigationMenusController (UserManagement.API).
+2025-06-26 12:07:35.995 +05:30 [INF] Executing OkObjectResult, writing value of type 'System.Collections.Generic.List`1[[UserManagement.Domain.Models.Entity.NavigationMenu, UserManagement.Domain, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2025-06-26 12:07:36.010 +05:30 [INF] Executed action UserManagement.API.Controllers.NavigationMenusController.GetAll (UserManagement.API) in 76.7479ms
+2025-06-26 12:07:36.024 +05:30 [INF] Executed endpoint 'UserManagement.API.Controllers.NavigationMenusController.GetAll (UserManagement.API)'
+2025-06-26 12:07:36.037 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7125/api/NavigationMenus - 200 null application/json; charset=utf-8 216.9363ms
+2025-06-26 12:07:51.427 +05:30 [INF] Request starting HTTP/2 POST https://localhost:7125/api/NavigationMenus - application/json 114
+2025-06-26 12:07:51.440 +05:30 [INF] Executing endpoint 'UserManagement.API.Controllers.NavigationMenusController.Create (UserManagement.API)'
+2025-06-26 12:07:51.468 +05:30 [INF] Route matched with {action = "Create", controller = "NavigationMenus"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[System.Guid]] Create(UserManagement.Application.NavigationMenus.Commands.CreateNavigationMenuCommand) on controller UserManagement.API.Controllers.NavigationMenusController (UserManagement.API).
+2025-06-26 12:07:52.394 +05:30 [INF] Executed action UserManagement.API.Controllers.NavigationMenusController.Create (UserManagement.API) in 890.5705ms
+2025-06-26 12:07:52.408 +05:30 [INF] Executed endpoint 'UserManagement.API.Controllers.NavigationMenusController.Create (UserManagement.API)'
+2025-06-26 12:07:52.874 +05:30 [ERR] An unhandled exception occurred.
+Npgsql.PostgresException (0x80004005): 23514: new row for relation "navigation_menus" violates check constraint "navigation_menus_menu_type_check"
+
+DETAIL: Detail redacted as it may contain sensitive data. Specify 'Include Error Detail' in the connection string to include this information.
+   at Npgsql.Internal.NpgsqlConnector.ReadMessageLong(Boolean async, DataRowLoadingMode dataRowLoadingMode, Boolean readingNotifications, Boolean isReadingPrependedMessage)
+   at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource<TResult>.GetResult(Int16 token)
+   at Npgsql.NpgsqlDataReader.NextResult(Boolean async, Boolean isConsuming, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlDataReader.NextResult(Boolean async, Boolean isConsuming, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlCommand.ExecuteReader(Boolean async, CommandBehavior behavior, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlCommand.ExecuteReader(Boolean async, CommandBehavior behavior, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlCommand.ExecuteNonQuery(Boolean async, CancellationToken cancellationToken)
+   at Dapper.SqlMapper.ExecuteImplAsync(IDbConnection cnn, CommandDefinition command, Object param) in /_/Dapper/SqlMapper.Async.cs:line 662
+   at UserManagement.Infrastructure.Repository.NavigationMenus.NavigationMenuRepository.CreateAsync(NavigationMenu menu) in C:\Users\NUFIAL AHMED\source\repos\user-management-7\RBAC\UserManagement.Infrastructure\Repository\NavigationMenus\NavigationMenuRepository.cs:line 56
+   at UserManagement.Application.NavigationMenus.CommandHandlers.CreateNavigationMenuCommandHandler.Handle(CreateNavigationMenuCommand request, CancellationToken cancellationToken) in C:\Users\NUFIAL AHMED\source\repos\user-management-7\RBAC\UserManagement.Application\NavigationMenus\CommandHandlers\CreateNavigationMenuCommandHandler.cs:line 40
+   at MediatR.Pipeline.RequestExceptionProcessorBehavior`2.Handle(TRequest request, CancellationToken cancellationToken, RequestHandlerDelegate`1 next)
+   at MediatR.Pipeline.RequestExceptionProcessorBehavior`2.Handle(TRequest request, CancellationToken cancellationToken, RequestHandlerDelegate`1 next)
+   at MediatR.Pipeline.RequestExceptionActionProcessorBehavior`2.Handle(TRequest request, CancellationToken cancellationToken, RequestHandlerDelegate`1 next)
+   at MediatR.Pipeline.RequestExceptionActionProcessorBehavior`2.Handle(TRequest request, CancellationToken cancellationToken, RequestHandlerDelegate`1 next)
+   at MediatR.Pipeline.RequestPostProcessorBehavior`2.Handle(TRequest request, CancellationToken cancellationToken, RequestHandlerDelegate`1 next)
+   at MediatR.Pipeline.RequestPreProcessorBehavior`2.Handle(TRequest request, CancellationToken cancellationToken, RequestHandlerDelegate`1 next)
+   at UserManagement.API.Controllers.NavigationMenusController.Create(CreateNavigationMenuCommand command) in C:\Users\NUFIAL AHMED\source\repos\user-management-7\RBAC\UserManagement.API\Controllers\NavigationMenusController.cs:line 43
+   at lambda_method21(Closure, Object)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.AwaitableObjectResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Routing.EndpointMiddleware.<Invoke>g__AwaitRequestTask|7_0(Endpoint endpoint, Task requestTask, ILogger logger)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Shared.Middleware.ExceptionMiddleware.GlobalExceptionMiddleware.GlobalExceptionMiddleware.InvokeAsync(HttpContext context) in C:\Users\NUFIAL AHMED\source\repos\user-management-7\RBAC\ExceptionMiddleware\GlobalExceptionMiddleware.cs:line 27
+  Exception data:
+    Severity: ERROR
+    SqlState: 23514
+    MessageText: new row for relation "navigation_menus" violates check constraint "navigation_menus_menu_type_check"
+    Detail: Detail redacted as it may contain sensitive data. Specify 'Include Error Detail' in the connection string to include this information.
+    SchemaName: manage_users
+    TableName: navigation_menus
+    ConstraintName: navigation_menus_menu_type_check
+    File: execMain.c
+    Line: 2039
+    Routine: ExecConstraints
+2025-06-26 12:07:53.319 +05:30 [INF] Request finished HTTP/2 POST https://localhost:7125/api/NavigationMenus - 500 null application/json 1892.4643ms
+2025-06-26 12:08:24.724 +05:30 [INF] Request starting HTTP/2 POST https://localhost:7125/api/NavigationMenus - application/json 114
+2025-06-26 12:08:24.764 +05:30 [INF] Executing endpoint 'UserManagement.API.Controllers.NavigationMenusController.Create (UserManagement.API)'
+2025-06-26 12:08:24.771 +05:30 [INF] Route matched with {action = "Create", controller = "NavigationMenus"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[System.Guid]] Create(UserManagement.Application.NavigationMenus.Commands.CreateNavigationMenuCommand) on controller UserManagement.API.Controllers.NavigationMenusController (UserManagement.API).
+2025-06-26 12:08:25.211 +05:30 [INF] Executed action UserManagement.API.Controllers.NavigationMenusController.Create (UserManagement.API) in 417.6202ms
+2025-06-26 12:08:25.223 +05:30 [INF] Executed endpoint 'UserManagement.API.Controllers.NavigationMenusController.Create (UserManagement.API)'
+2025-06-26 12:08:25.599 +05:30 [ERR] An unhandled exception occurred.
+Npgsql.PostgresException (0x80004005): 23503: insert or update on table "navigation_menus" violates foreign key constraint "navigation_menus_organization_id_fkey"
+
+DETAIL: Detail redacted as it may contain sensitive data. Specify 'Include Error Detail' in the connection string to include this information.
+   at Npgsql.Internal.NpgsqlConnector.ReadMessageLong(Boolean async, DataRowLoadingMode dataRowLoadingMode, Boolean readingNotifications, Boolean isReadingPrependedMessage)
+   at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource<TResult>.GetResult(Int16 token)
+   at Npgsql.NpgsqlDataReader.NextResult(Boolean async, Boolean isConsuming, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlDataReader.NextResult(Boolean async, Boolean isConsuming, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlCommand.ExecuteReader(Boolean async, CommandBehavior behavior, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlCommand.ExecuteReader(Boolean async, CommandBehavior behavior, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlCommand.ExecuteNonQuery(Boolean async, CancellationToken cancellationToken)
+   at Dapper.SqlMapper.ExecuteImplAsync(IDbConnection cnn, CommandDefinition command, Object param) in /_/Dapper/SqlMapper.Async.cs:line 662
+   at UserManagement.Infrastructure.Repository.NavigationMenus.NavigationMenuRepository.CreateAsync(NavigationMenu menu) in C:\Users\NUFIAL AHMED\source\repos\user-management-7\RBAC\UserManagement.Infrastructure\Repository\NavigationMenus\NavigationMenuRepository.cs:line 56
+   at UserManagement.Application.NavigationMenus.CommandHandlers.CreateNavigationMenuCommandHandler.Handle(CreateNavigationMenuCommand request, CancellationToken cancellationToken) in C:\Users\NUFIAL AHMED\source\repos\user-management-7\RBAC\UserManagement.Application\NavigationMenus\CommandHandlers\CreateNavigationMenuCommandHandler.cs:line 40
+   at MediatR.Pipeline.RequestExceptionProcessorBehavior`2.Handle(TRequest request, CancellationToken cancellationToken, RequestHandlerDelegate`1 next)
+   at MediatR.Pipeline.RequestExceptionProcessorBehavior`2.Handle(TRequest request, CancellationToken cancellationToken, RequestHandlerDelegate`1 next)
+   at MediatR.Pipeline.RequestExceptionActionProcessorBehavior`2.Handle(TRequest request, CancellationToken cancellationToken, RequestHandlerDelegate`1 next)
+   at MediatR.Pipeline.RequestExceptionActionProcessorBehavior`2.Handle(TRequest request, CancellationToken cancellationToken, RequestHandlerDelegate`1 next)
+   at MediatR.Pipeline.RequestPostProcessorBehavior`2.Handle(TRequest request, CancellationToken cancellationToken, RequestHandlerDelegate`1 next)
+   at MediatR.Pipeline.RequestPreProcessorBehavior`2.Handle(TRequest request, CancellationToken cancellationToken, RequestHandlerDelegate`1 next)
+   at UserManagement.API.Controllers.NavigationMenusController.Create(CreateNavigationMenuCommand command) in C:\Users\NUFIAL AHMED\source\repos\user-management-7\RBAC\UserManagement.API\Controllers\NavigationMenusController.cs:line 43
+   at lambda_method21(Closure, Object)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.AwaitableObjectResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Routing.EndpointMiddleware.<Invoke>g__AwaitRequestTask|7_0(Endpoint endpoint, Task requestTask, ILogger logger)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Shared.Middleware.ExceptionMiddleware.GlobalExceptionMiddleware.GlobalExceptionMiddleware.InvokeAsync(HttpContext context) in C:\Users\NUFIAL AHMED\source\repos\user-management-7\RBAC\ExceptionMiddleware\GlobalExceptionMiddleware.cs:line 27
+  Exception data:
+    Severity: ERROR
+    SqlState: 23503
+    MessageText: insert or update on table "navigation_menus" violates foreign key constraint "navigation_menus_organization_id_fkey"
+    Detail: Detail redacted as it may contain sensitive data. Specify 'Include Error Detail' in the connection string to include this information.
+    SchemaName: manage_users
+    TableName: navigation_menus
+    ConstraintName: navigation_menus_organization_id_fkey
+    File: ri_triggers.c
+    Line: 2610
+    Routine: ri_ReportViolation
+2025-06-26 12:08:25.809 +05:30 [INF] Request finished HTTP/2 POST https://localhost:7125/api/NavigationMenus - 500 null application/json 1084.7815ms
+2025-06-26 12:08:39.214 +05:30 [INF] Request starting HTTP/2 POST https://localhost:7125/api/NavigationMenus - application/json 114
+2025-06-26 12:08:39.232 +05:30 [INF] Executing endpoint 'UserManagement.API.Controllers.NavigationMenusController.Create (UserManagement.API)'
+2025-06-26 12:08:39.259 +05:30 [INF] Route matched with {action = "Create", controller = "NavigationMenus"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[System.Guid]] Create(UserManagement.Application.NavigationMenus.Commands.CreateNavigationMenuCommand) on controller UserManagement.API.Controllers.NavigationMenusController (UserManagement.API).
+2025-06-26 12:08:39.284 +05:30 [INF] Executing CreatedAtActionResult, writing value of type 'System.Guid'.
+2025-06-26 12:08:39.323 +05:30 [INF] Executed action UserManagement.API.Controllers.NavigationMenusController.Create (UserManagement.API) in 57.6403ms
+2025-06-26 12:08:39.329 +05:30 [INF] Executed endpoint 'UserManagement.API.Controllers.NavigationMenusController.Create (UserManagement.API)'
+2025-06-26 12:08:39.565 +05:30 [ERR] An unhandled exception occurred.
+System.InvalidOperationException: No route matches the supplied values.
+   at Microsoft.AspNetCore.Mvc.CreatedAtActionResult.OnFormatting(ActionContext context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor.ExecuteAsyncCore(ActionContext context, ObjectResult result, Type objectType, Object value)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor.ExecuteAsync(ActionContext context, ObjectResult result)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.ResultNext[TFilter,TFilterAsync](State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.InvokeNextResultFilterAsync[TFilter,TFilterAsync]()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Rethrow(ResultExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.ResultNext[TFilter,TFilterAsync](State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.InvokeResultFilters()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Routing.EndpointMiddleware.<Invoke>g__AwaitRequestTask|7_0(Endpoint endpoint, Task requestTask, ILogger logger)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Shared.Middleware.ExceptionMiddleware.GlobalExceptionMiddleware.GlobalExceptionMiddleware.InvokeAsync(HttpContext context) in C:\Users\NUFIAL AHMED\source\repos\user-management-7\RBAC\ExceptionMiddleware\GlobalExceptionMiddleware.cs:line 27
+2025-06-26 12:08:39.655 +05:30 [INF] Request finished HTTP/2 POST https://localhost:7125/api/NavigationMenus - 500 null application/json 442.7165ms
+2025-06-26 12:09:06.285 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7125/api/NavigationMenus - null null
+2025-06-26 12:09:06.329 +05:30 [INF] Executing endpoint 'UserManagement.API.Controllers.NavigationMenusController.GetAll (UserManagement.API)'
+2025-06-26 12:09:06.336 +05:30 [INF] Route matched with {action = "GetAll", controller = "NavigationMenus"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[System.Collections.Generic.IEnumerable`1[UserManagement.Domain.Models.Entity.NavigationMenu]]] GetAll() on controller UserManagement.API.Controllers.NavigationMenusController (UserManagement.API).
+2025-06-26 12:09:06.361 +05:30 [INF] Executing OkObjectResult, writing value of type 'System.Collections.Generic.List`1[[UserManagement.Domain.Models.Entity.NavigationMenu, UserManagement.Domain, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2025-06-26 12:09:06.375 +05:30 [INF] Executed action UserManagement.API.Controllers.NavigationMenusController.GetAll (UserManagement.API) in 23.6115ms
+2025-06-26 12:09:06.381 +05:30 [INF] Executed endpoint 'UserManagement.API.Controllers.NavigationMenusController.GetAll (UserManagement.API)'
+2025-06-26 12:09:06.385 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7125/api/NavigationMenus - 200 null application/json; charset=utf-8 108.5219ms
+2025-06-26 12:09:35.259 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7125/swagger/index.html - null null
+2025-06-26 12:09:35.714 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7125/swagger/index.html - 200 null text/html;charset=utf-8 455.8613ms
+2025-06-26 12:09:35.838 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7125/_vs/browserLink - null null
+2025-06-26 12:09:35.838 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7125/_framework/aspnetcore-browser-refresh.js - null null
+2025-06-26 12:09:35.854 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7125/_framework/aspnetcore-browser-refresh.js - 200 16521 application/javascript; charset=utf-8 15.8978ms
+2025-06-26 12:09:35.879 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7125/_vs/browserLink - 200 null text/javascript; charset=UTF-8 40.9041ms
+2025-06-26 12:09:36.059 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7125/swagger/v1/swagger.json - null null
+2025-06-26 12:09:36.124 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7125/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 65.9237ms
+2025-06-26 12:11:33.883 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7125/swagger/index.html - null null
+2025-06-26 12:11:33.901 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7125/swagger/index.html - 200 null text/html;charset=utf-8 19.0163ms
+2025-06-26 12:11:33.961 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7125/_framework/aspnetcore-browser-refresh.js - null null
+2025-06-26 12:11:33.964 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7125/_vs/browserLink - null null
+2025-06-26 12:11:33.970 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7125/_framework/aspnetcore-browser-refresh.js - 200 16521 application/javascript; charset=utf-8 9.3953ms
+2025-06-26 12:11:34.003 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7125/_vs/browserLink - 200 null text/javascript; charset=UTF-8 38.9501ms
+2025-06-26 12:11:34.194 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7125/swagger/v1/swagger.json - null null
+2025-06-26 12:11:34.246 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7125/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 52.0945ms
+2025-06-26 12:11:51.223 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7125/api/NavigationMenus - null null
+2025-06-26 12:11:51.236 +05:30 [INF] Executing endpoint 'UserManagement.API.Controllers.NavigationMenusController.GetAll (UserManagement.API)'
+2025-06-26 12:11:51.246 +05:30 [INF] Route matched with {action = "GetAll", controller = "NavigationMenus"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[System.Collections.Generic.IEnumerable`1[UserManagement.Domain.Models.Entity.NavigationMenu]]] GetAll() on controller UserManagement.API.Controllers.NavigationMenusController (UserManagement.API).
+2025-06-26 12:11:51.263 +05:30 [INF] Executing OkObjectResult, writing value of type 'System.Collections.Generic.List`1[[UserManagement.Domain.Models.Entity.NavigationMenu, UserManagement.Domain, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2025-06-26 12:11:51.275 +05:30 [INF] Executed action UserManagement.API.Controllers.NavigationMenusController.GetAll (UserManagement.API) in 19.3709ms
+2025-06-26 12:11:51.290 +05:30 [INF] Executed endpoint 'UserManagement.API.Controllers.NavigationMenusController.GetAll (UserManagement.API)'
+2025-06-26 12:11:51.297 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7125/api/NavigationMenus - 200 null application/json; charset=utf-8 73.9502ms
+2025-06-26 12:13:08.685 +05:30 [INF] Request starting HTTP/2 POST https://localhost:7125/api/menu-items - application/json 250
+2025-06-26 12:13:08.752 +05:30 [INF] Executing endpoint 'UserManagement.API.Controllers.MenuItemsController.Create (UserManagement.API)'
+2025-06-26 12:13:08.762 +05:30 [INF] Route matched with {action = "Create", controller = "MenuItems"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[UserManagement.Domain.Models.Common.ResponseEntity`1[System.Guid]]] Create(UserManagement.Application.MenuItems.Commands.CreateMenuItemCommand) on controller UserManagement.API.Controllers.MenuItemsController (UserManagement.API).
+2025-06-26 12:13:09.268 +05:30 [INF] Executing ObjectResult, writing value of type 'UserManagement.Domain.Models.Common.ResponseEntity`1[[System.Guid, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
+2025-06-26 12:13:09.286 +05:30 [INF] Executed action UserManagement.API.Controllers.MenuItemsController.Create (UserManagement.API) in 512.4243ms
+2025-06-26 12:13:09.305 +05:30 [INF] Executed endpoint 'UserManagement.API.Controllers.MenuItemsController.Create (UserManagement.API)'
+2025-06-26 12:13:09.316 +05:30 [INF] Request finished HTTP/2 POST https://localhost:7125/api/menu-items - 500 null application/json; charset=utf-8 632.4207ms
+2025-06-26 12:14:14.722 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7125/swagger/index.html - null null
+2025-06-26 12:14:14.771 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7125/swagger/index.html - 200 null text/html;charset=utf-8 49.0658ms
+2025-06-26 12:14:14.857 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7125/_vs/browserLink - null null
+2025-06-26 12:14:14.860 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7125/_framework/aspnetcore-browser-refresh.js - null null
+2025-06-26 12:14:14.924 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7125/_vs/browserLink - 200 null text/javascript; charset=UTF-8 67.1035ms
+2025-06-26 12:14:14.920 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7125/_framework/aspnetcore-browser-refresh.js - 200 16521 application/javascript; charset=utf-8 60.0761ms
+2025-06-26 12:14:15.134 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7125/swagger/v1/swagger.json - null null
+2025-06-26 12:14:15.178 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7125/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 44.4314ms
+2025-06-26 12:15:17.520 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7125/swagger/index.html - null null
+2025-06-26 12:15:17.533 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7125/swagger/index.html - 200 null text/html;charset=utf-8 13.9136ms
+2025-06-26 12:15:17.583 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7125/_framework/aspnetcore-browser-refresh.js - null null
+2025-06-26 12:15:17.584 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7125/_vs/browserLink - null null
+2025-06-26 12:15:17.593 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7125/_framework/aspnetcore-browser-refresh.js - 200 16521 application/javascript; charset=utf-8 10.4139ms
+2025-06-26 12:15:17.620 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7125/_vs/browserLink - 200 null text/javascript; charset=UTF-8 35.3648ms
+2025-06-26 12:15:17.735 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7125/swagger/v1/swagger.json - null null
+2025-06-26 12:15:17.774 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7125/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 39.7434ms
+2025-06-26 12:16:16.608 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7125/swagger/index.html - null null
+2025-06-26 12:16:16.632 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7125/swagger/index.html - 200 null text/html;charset=utf-8 24.7183ms
+2025-06-26 12:16:16.693 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7125/_framework/aspnetcore-browser-refresh.js - null null
+2025-06-26 12:16:16.697 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7125/_vs/browserLink - null null
+2025-06-26 12:16:16.709 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7125/_framework/aspnetcore-browser-refresh.js - 200 16521 application/javascript; charset=utf-8 16.8617ms
+2025-06-26 12:16:16.741 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7125/_vs/browserLink - 200 null text/javascript; charset=UTF-8 44.0483ms
+2025-06-26 12:16:16.854 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7125/swagger/v1/swagger.json - null null
+2025-06-26 12:16:16.909 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7125/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 54.9002ms
+2025-06-26 12:16:46.267 +05:30 [INF] Request starting HTTP/2 POST https://localhost:7125/api/menu-items - application/json 250
+2025-06-26 12:16:46.343 +05:30 [INF] Executing endpoint 'UserManagement.API.Controllers.MenuItemsController.Create (UserManagement.API)'
+2025-06-26 12:16:46.364 +05:30 [INF] Route matched with {action = "Create", controller = "MenuItems"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[UserManagement.Domain.Models.Common.ResponseEntity`1[System.Guid]]] Create(UserManagement.Application.MenuItems.Commands.CreateMenuItemCommand) on controller UserManagement.API.Controllers.MenuItemsController (UserManagement.API).
+2025-06-26 12:16:46.652 +05:30 [INF] Executing ObjectResult, writing value of type 'UserManagement.Domain.Models.Common.ResponseEntity`1[[System.Guid, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
+2025-06-26 12:16:46.670 +05:30 [INF] Executed action UserManagement.API.Controllers.MenuItemsController.Create (UserManagement.API) in 288.2135ms
+2025-06-26 12:16:46.682 +05:30 [INF] Executed endpoint 'UserManagement.API.Controllers.MenuItemsController.Create (UserManagement.API)'
+2025-06-26 12:16:46.689 +05:30 [INF] Request finished HTTP/2 POST https://localhost:7125/api/menu-items - 500 null application/json; charset=utf-8 423.6767ms
+2025-06-26 12:17:28.174 +05:30 [INF] Request starting HTTP/2 POST https://localhost:7125/api/menu-items - application/json 250
+2025-06-26 12:17:28.207 +05:30 [INF] Executing endpoint 'UserManagement.API.Controllers.MenuItemsController.Create (UserManagement.API)'
+2025-06-26 12:17:28.211 +05:30 [INF] Route matched with {action = "Create", controller = "MenuItems"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[UserManagement.Domain.Models.Common.ResponseEntity`1[System.Guid]]] Create(UserManagement.Application.MenuItems.Commands.CreateMenuItemCommand) on controller UserManagement.API.Controllers.MenuItemsController (UserManagement.API).
+2025-06-26 12:19:41.065 +05:30 [INF] Executing ObjectResult, writing value of type 'UserManagement.Domain.Models.Common.ResponseEntity`1[[System.Guid, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
+2025-06-26 12:19:41.075 +05:30 [INF] Executed action UserManagement.API.Controllers.MenuItemsController.Create (UserManagement.API) in 132858.7408ms
+2025-06-26 12:19:41.090 +05:30 [INF] Executed endpoint 'UserManagement.API.Controllers.MenuItemsController.Create (UserManagement.API)'
+2025-06-26 12:19:41.112 +05:30 [INF] Request finished HTTP/2 POST https://localhost:7125/api/menu-items - 500 null application/json; charset=utf-8 132937.2934ms
+2025-06-26 12:20:03.212 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7125/swagger/index.html - null null
+2025-06-26 12:20:03.229 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7125/swagger/index.html - 200 null text/html;charset=utf-8 17.9928ms
+2025-06-26 12:20:03.286 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7125/_framework/aspnetcore-browser-refresh.js - null null
+2025-06-26 12:20:03.289 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7125/_vs/browserLink - null null
+2025-06-26 12:20:03.295 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7125/_framework/aspnetcore-browser-refresh.js - 200 16521 application/javascript; charset=utf-8 8.5869ms
+2025-06-26 12:20:03.350 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7125/_vs/browserLink - 200 null text/javascript; charset=UTF-8 61.6488ms
+2025-06-26 12:20:03.583 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7125/swagger/v1/swagger.json - null null
+2025-06-26 12:20:03.633 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7125/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 50.0074ms
+2025-06-26 12:20:23.962 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7125/swagger/index.html - null null
+2025-06-26 12:20:23.973 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7125/swagger/index.html - 200 null text/html;charset=utf-8 10.6579ms
+2025-06-26 12:20:24.035 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7125/_framework/aspnetcore-browser-refresh.js - null null
+2025-06-26 12:20:24.038 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7125/_vs/browserLink - null null
+2025-06-26 12:20:24.044 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7125/_framework/aspnetcore-browser-refresh.js - 200 16521 application/javascript; charset=utf-8 8.6814ms
+2025-06-26 12:20:24.087 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7125/_vs/browserLink - 200 null text/javascript; charset=UTF-8 48.983ms
+2025-06-26 12:20:24.158 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7125/swagger/v1/swagger.json - null null
+2025-06-26 12:20:24.214 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7125/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 55.7523ms
+2025-06-26 12:20:44.909 +05:30 [INF] Request starting HTTP/2 POST https://localhost:7125/api/menu-items - application/json 250
+2025-06-26 12:20:44.914 +05:30 [INF] Executing endpoint 'UserManagement.API.Controllers.MenuItemsController.Create (UserManagement.API)'
+2025-06-26 12:20:44.922 +05:30 [INF] Route matched with {action = "Create", controller = "MenuItems"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[UserManagement.Domain.Models.Common.ResponseEntity`1[System.Guid]]] Create(UserManagement.Application.MenuItems.Commands.CreateMenuItemCommand) on controller UserManagement.API.Controllers.MenuItemsController (UserManagement.API).
+2025-06-26 12:20:51.178 +05:30 [INF] Executing ObjectResult, writing value of type 'UserManagement.Domain.Models.Common.ResponseEntity`1[[System.Guid, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
+2025-06-26 12:20:51.188 +05:30 [INF] Executed action UserManagement.API.Controllers.MenuItemsController.Create (UserManagement.API) in 6259.0936ms
+2025-06-26 12:20:51.195 +05:30 [INF] Executed endpoint 'UserManagement.API.Controllers.MenuItemsController.Create (UserManagement.API)'
+2025-06-26 12:20:51.199 +05:30 [INF] Request finished HTTP/2 POST https://localhost:7125/api/menu-items - 201 null application/json; charset=utf-8 6289.6495ms
+2025-06-26 12:22:07.396 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7125/swagger/index.html - null null
+2025-06-26 12:22:07.411 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7125/swagger/index.html - 200 null text/html;charset=utf-8 15.0484ms
+2025-06-26 12:22:07.465 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7125/_vs/browserLink - null null
+2025-06-26 12:22:07.466 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7125/_framework/aspnetcore-browser-refresh.js - null null
+2025-06-26 12:22:07.489 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7125/_framework/aspnetcore-browser-refresh.js - 200 16521 application/javascript; charset=utf-8 22.6143ms
+2025-06-26 12:22:07.524 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7125/_vs/browserLink - 200 null text/javascript; charset=UTF-8 59.7658ms
+2025-06-26 12:22:07.611 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7125/swagger/v1/swagger.json - null null
+2025-06-26 12:22:07.706 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7125/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 95.2394ms
+2025-06-26 16:35:26.212 +05:30 [INF] User profile is available. Using 'C:\Users\NUFIAL AHMED\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2025-06-26 16:35:26.524 +05:30 [INF] Now listening on: https://localhost:7125
+2025-06-26 16:35:26.526 +05:30 [INF] Now listening on: http://localhost:5033
+2025-06-26 16:35:26.581 +05:30 [INF] Application started. Press Ctrl+C to shut down.
+2025-06-26 16:35:26.584 +05:30 [INF] Hosting environment: Development
+2025-06-26 16:35:26.585 +05:30 [INF] Content root path: C:\Users\NUFIAL AHMED\source\repos\user-management-7\RBAC\UserManagement.API
+2025-06-26 16:35:27.285 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7125/_framework/aspnetcore-browser-refresh.js - null null
+2025-06-26 16:35:27.285 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7125/_vs/browserLink - null null
+2025-06-26 16:35:27.316 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7125/_framework/aspnetcore-browser-refresh.js - 200 16521 application/javascript; charset=utf-8 37.6126ms
+2025-06-26 16:35:27.443 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7125/_vs/browserLink - 200 null text/javascript; charset=UTF-8 165.2873ms
+2025-06-26 16:35:27.477 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7125/swagger/v1/swagger.json - null null
+2025-06-26 16:35:27.527 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7125/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 49.8508ms
+2025-06-26 16:48:28.856 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7125/api/NavigationMenus - null null
+2025-06-26 16:48:29.253 +05:30 [INF] Executing endpoint 'UserManagement.API.Controllers.NavigationMenusController.GetAll (UserManagement.API)'
+2025-06-26 16:48:29.311 +05:30 [INF] Route matched with {action = "GetAll", controller = "NavigationMenus"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[System.Collections.Generic.IEnumerable`1[UserManagement.Domain.Models.Entity.NavigationMenu]]] GetAll() on controller UserManagement.API.Controllers.NavigationMenusController (UserManagement.API).
+2025-06-26 16:48:30.373 +05:30 [INF] Executing OkObjectResult, writing value of type 'System.Collections.Generic.List`1[[UserManagement.Domain.Models.Entity.NavigationMenu, UserManagement.Domain, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2025-06-26 16:48:30.414 +05:30 [INF] Executed action UserManagement.API.Controllers.NavigationMenusController.GetAll (UserManagement.API) in 1063.2575ms
+2025-06-26 16:48:30.419 +05:30 [INF] Executed endpoint 'UserManagement.API.Controllers.NavigationMenusController.GetAll (UserManagement.API)'
+2025-06-26 16:48:30.424 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7125/api/NavigationMenus - 200 null application/json; charset=utf-8 1569.6352ms
+2025-06-26 16:58:45.692 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7125/api/Permissions - null null
+2025-06-26 16:58:45.775 +05:30 [INF] Executing endpoint 'UserManagement.API.Controllers.PermissionsController.GetAllPermissions (UserManagement.API)'
+2025-06-26 16:58:45.841 +05:30 [INF] Route matched with {action = "GetAllPermissions", controller = "Permissions"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetAllPermissions() on controller UserManagement.API.Controllers.PermissionsController (UserManagement.API).
+2025-06-26 16:58:46.065 +05:30 [INF] Executing OkObjectResult, writing value of type 'System.Collections.Generic.List`1[[UserManagement.Domain.Models.Entity.Permission, UserManagement.Domain, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2025-06-26 16:58:46.083 +05:30 [INF] Executed action UserManagement.API.Controllers.PermissionsController.GetAllPermissions (UserManagement.API) in 226.0613ms
+2025-06-26 16:58:46.090 +05:30 [INF] Executed endpoint 'UserManagement.API.Controllers.PermissionsController.GetAllPermissions (UserManagement.API)'
+2025-06-26 16:58:46.093 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7125/api/Permissions - 200 null application/json; charset=utf-8 410.7517ms
+2025-06-26 21:08:43.240 +05:30 [INF] User profile is available. Using 'C:\Users\NUFIAL AHMED\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2025-06-26 21:08:43.537 +05:30 [INF] Now listening on: https://localhost:7125
+2025-06-26 21:08:43.539 +05:30 [INF] Now listening on: http://localhost:5033
+2025-06-26 21:08:43.602 +05:30 [INF] Application started. Press Ctrl+C to shut down.
+2025-06-26 21:08:43.605 +05:30 [INF] Hosting environment: Development
+2025-06-26 21:08:43.605 +05:30 [INF] Content root path: C:\Users\NUFIAL AHMED\source\repos\user-management-7\RBAC\UserManagement.API
+2025-06-26 21:08:44.749 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7125/_vs/browserLink - null null
+2025-06-26 21:08:44.749 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7125/_framework/aspnetcore-browser-refresh.js - null null
+2025-06-26 21:08:44.791 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7125/_framework/aspnetcore-browser-refresh.js - 200 16521 application/javascript; charset=utf-8 38.7388ms
+2025-06-26 21:08:44.881 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7125/_vs/browserLink - 200 null text/javascript; charset=UTF-8 137.8994ms
+2025-06-26 21:08:44.912 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7125/swagger/v1/swagger.json - null null
+2025-06-26 21:08:44.961 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7125/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 49.7621ms
+2025-06-26 21:09:02.747 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7125/api/NavigationMenus - null null
+2025-06-26 21:09:02.846 +05:30 [INF] Executing endpoint 'UserManagement.API.Controllers.NavigationMenusController.GetAll (UserManagement.API)'
+2025-06-26 21:09:02.862 +05:30 [INF] Route matched with {action = "GetAll", controller = "NavigationMenus"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[System.Collections.Generic.IEnumerable`1[UserManagement.Domain.Models.Entity.NavigationMenu]]] GetAll() on controller UserManagement.API.Controllers.NavigationMenusController (UserManagement.API).
+2025-06-26 21:09:03.163 +05:30 [INF] Executing OkObjectResult, writing value of type 'System.Collections.Generic.List`1[[UserManagement.Domain.Models.Entity.NavigationMenu, UserManagement.Domain, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2025-06-26 21:09:03.191 +05:30 [INF] Executed action UserManagement.API.Controllers.NavigationMenusController.GetAll (UserManagement.API) in 322.1485ms
+2025-06-26 21:09:03.195 +05:30 [INF] Executed endpoint 'UserManagement.API.Controllers.NavigationMenusController.GetAll (UserManagement.API)'
+2025-06-26 21:09:03.198 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7125/api/NavigationMenus - 200 null application/json; charset=utf-8 451.3932ms
+2025-06-26 21:09:27.843 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7125/api/Organizations - null null
+2025-06-26 21:09:27.857 +05:30 [INF] Executing endpoint 'UserManagement.API.Controllers.OrganizationsController.GetAllOrganizations (UserManagement.API)'
+2025-06-26 21:09:27.867 +05:30 [INF] Route matched with {action = "GetAllOrganizations", controller = "Organizations"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetAllOrganizations() on controller UserManagement.API.Controllers.OrganizationsController (UserManagement.API).
+2025-06-26 21:09:27.887 +05:30 [INF] Executing OkObjectResult, writing value of type 'System.Collections.Generic.List`1[[UserManagement.Domain.Models.Entity.Organization, UserManagement.Domain, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2025-06-26 21:09:27.892 +05:30 [INF] Executed action UserManagement.API.Controllers.OrganizationsController.GetAllOrganizations (UserManagement.API) in 21.1837ms
+2025-06-26 21:09:27.896 +05:30 [INF] Executed endpoint 'UserManagement.API.Controllers.OrganizationsController.GetAllOrganizations (UserManagement.API)'
+2025-06-26 21:09:27.899 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7125/api/Organizations - 200 null application/json; charset=utf-8 56.3721ms
+2025-06-26 21:14:41.902 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7125/swagger/index.html - null null
+2025-06-26 21:14:42.016 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7125/swagger/index.html - 200 null text/html;charset=utf-8 115.345ms
+2025-06-26 21:14:42.053 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7125/_framework/aspnetcore-browser-refresh.js - null null
+2025-06-26 21:14:42.057 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7125/_vs/browserLink - null null
+2025-06-26 21:14:42.060 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7125/_framework/aspnetcore-browser-refresh.js - 200 16521 application/javascript; charset=utf-8 6.4495ms
+2025-06-26 21:14:42.076 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7125/_vs/browserLink - 200 null text/javascript; charset=UTF-8 19.3239ms
+2025-06-26 21:14:42.198 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7125/swagger/v1/swagger.json - null null
+2025-06-26 21:14:42.224 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7125/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 26.4125ms
+2025-06-26 21:14:56.778 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7125/swagger/index.html - null null
+2025-06-26 21:14:56.792 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7125/swagger/index.html - 200 null text/html;charset=utf-8 15.252ms
+2025-06-26 21:14:56.840 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7125/_vs/browserLink - null null
+2025-06-26 21:14:56.847 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7125/_framework/aspnetcore-browser-refresh.js - null null
+2025-06-26 21:14:56.859 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7125/_framework/aspnetcore-browser-refresh.js - 200 16521 application/javascript; charset=utf-8 12.3927ms
+2025-06-26 21:14:56.877 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7125/_vs/browserLink - 200 null text/javascript; charset=UTF-8 38.274ms
+2025-06-26 21:14:56.915 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7125/swagger/v1/swagger.json - null null
+2025-06-26 21:14:56.941 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7125/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 26.8202ms
+2025-06-26 21:15:02.071 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7125/api/Organizations - null null
+2025-06-26 21:15:02.077 +05:30 [INF] Executing endpoint 'UserManagement.API.Controllers.OrganizationsController.GetAllOrganizations (UserManagement.API)'
+2025-06-26 21:15:02.081 +05:30 [INF] Route matched with {action = "GetAllOrganizations", controller = "Organizations"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetAllOrganizations() on controller UserManagement.API.Controllers.OrganizationsController (UserManagement.API).
+2025-06-26 21:15:02.144 +05:30 [INF] Executing OkObjectResult, writing value of type 'System.Collections.Generic.List`1[[UserManagement.Domain.Models.Entity.Organization, UserManagement.Domain, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2025-06-26 21:15:02.150 +05:30 [INF] Executed action UserManagement.API.Controllers.OrganizationsController.GetAllOrganizations (UserManagement.API) in 62.5176ms
+2025-06-26 21:15:02.153 +05:30 [INF] Executed endpoint 'UserManagement.API.Controllers.OrganizationsController.GetAllOrganizations (UserManagement.API)'
+2025-06-26 21:15:02.154 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7125/api/Organizations - 200 null application/json; charset=utf-8 83.0873ms
+2025-06-26 21:15:28.365 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7125/swagger/index.html - null null
+2025-06-26 21:15:28.374 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7125/swagger/index.html - 200 null text/html;charset=utf-8 8.9369ms
+2025-06-26 21:15:28.404 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7125/_vs/browserLink - null null
+2025-06-26 21:15:28.405 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7125/_framework/aspnetcore-browser-refresh.js - null null
+2025-06-26 21:15:28.417 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7125/_framework/aspnetcore-browser-refresh.js - 200 16521 application/javascript; charset=utf-8 12.1784ms
+2025-06-26 21:15:28.435 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7125/_vs/browserLink - 200 null text/javascript; charset=UTF-8 31.4596ms
+2025-06-26 21:15:28.464 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7125/swagger/v1/swagger.json - null null
+2025-06-26 21:15:28.493 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7125/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 29.761ms
+2025-06-26 21:15:43.710 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7125/api/Organizations - null null
+2025-06-26 21:15:43.714 +05:30 [INF] Executing endpoint 'UserManagement.API.Controllers.OrganizationsController.GetAllOrganizations (UserManagement.API)'
+2025-06-26 21:15:43.722 +05:30 [INF] Route matched with {action = "GetAllOrganizations", controller = "Organizations"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetAllOrganizations() on controller UserManagement.API.Controllers.OrganizationsController (UserManagement.API).
+2025-06-26 21:15:43.735 +05:30 [INF] Executing OkObjectResult, writing value of type 'System.Collections.Generic.List`1[[UserManagement.Domain.Models.Entity.Organization, UserManagement.Domain, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2025-06-26 21:15:43.740 +05:30 [INF] Executed action UserManagement.API.Controllers.OrganizationsController.GetAllOrganizations (UserManagement.API) in 10.6902ms
+2025-06-26 21:15:43.743 +05:30 [INF] Executed endpoint 'UserManagement.API.Controllers.OrganizationsController.GetAllOrganizations (UserManagement.API)'
+2025-06-26 21:15:43.746 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7125/api/Organizations - 200 null application/json; charset=utf-8 36.3813ms
+2025-06-26 21:15:51.108 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7125/api/menu-items - null null
+2025-06-26 21:15:51.114 +05:30 [INF] Executing endpoint 'UserManagement.API.Controllers.MenuItemsController.GetAll (UserManagement.API)'
+2025-06-26 21:15:51.118 +05:30 [INF] Route matched with {action = "GetAll", controller = "MenuItems"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[UserManagement.Domain.Models.Common.ResponseEntity`1[System.Collections.Generic.IEnumerable`1[UserManagement.Domain.Models.Entity.MenuItem]]]] GetAll() on controller UserManagement.API.Controllers.MenuItemsController (UserManagement.API).
+2025-06-26 21:15:51.134 +05:30 [INF] Executing ObjectResult, writing value of type 'UserManagement.Domain.Models.Common.ResponseEntity`1[[System.Collections.Generic.IEnumerable`1[[UserManagement.Domain.Models.Entity.MenuItem, UserManagement.Domain, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
+2025-06-26 21:15:51.142 +05:30 [INF] Executed action UserManagement.API.Controllers.MenuItemsController.GetAll (UserManagement.API) in 19.7264ms
+2025-06-26 21:15:51.146 +05:30 [INF] Executed endpoint 'UserManagement.API.Controllers.MenuItemsController.GetAll (UserManagement.API)'
+2025-06-26 21:15:51.148 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7125/api/menu-items - 200 null application/json; charset=utf-8 40.6704ms
+2025-06-26 21:16:13.206 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7125/api/NavigationMenus - null null
+2025-06-26 21:16:13.210 +05:30 [INF] Executing endpoint 'UserManagement.API.Controllers.NavigationMenusController.GetAll (UserManagement.API)'
+2025-06-26 21:16:13.214 +05:30 [INF] Route matched with {action = "GetAll", controller = "NavigationMenus"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[System.Collections.Generic.IEnumerable`1[UserManagement.Domain.Models.Entity.NavigationMenu]]] GetAll() on controller UserManagement.API.Controllers.NavigationMenusController (UserManagement.API).
+2025-06-26 21:16:13.221 +05:30 [INF] Executing OkObjectResult, writing value of type 'System.Collections.Generic.List`1[[UserManagement.Domain.Models.Entity.NavigationMenu, UserManagement.Domain, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2025-06-26 21:16:13.225 +05:30 [INF] Executed action UserManagement.API.Controllers.NavigationMenusController.GetAll (UserManagement.API) in 7.8339ms
+2025-06-26 21:16:13.227 +05:30 [INF] Executed endpoint 'UserManagement.API.Controllers.NavigationMenusController.GetAll (UserManagement.API)'
+2025-06-26 21:16:13.228 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7125/api/NavigationMenus - 200 null application/json; charset=utf-8 22.693ms
+2025-06-26 21:17:28.238 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7125/swagger/index.html - null null
+2025-06-26 21:17:28.249 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7125/swagger/index.html - 200 null text/html;charset=utf-8 12.1339ms
+2025-06-26 21:17:28.308 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7125/_framework/aspnetcore-browser-refresh.js - null null
+2025-06-26 21:17:28.313 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7125/_vs/browserLink - null null
+2025-06-26 21:17:28.317 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7125/_framework/aspnetcore-browser-refresh.js - 200 16521 application/javascript; charset=utf-8 8.6264ms
+2025-06-26 21:17:28.347 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7125/_vs/browserLink - 200 null text/javascript; charset=UTF-8 34.3419ms
+2025-06-26 21:17:28.499 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7125/swagger/v1/swagger.json - null null
+2025-06-26 21:17:28.521 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7125/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 22.3843ms
+2025-06-26 21:17:39.157 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7125/swagger/index.html - null null
+2025-06-26 21:17:39.165 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7125/swagger/index.html - 200 null text/html;charset=utf-8 8.509ms
+2025-06-26 21:17:39.186 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7125/_vs/browserLink - null null
+2025-06-26 21:17:39.188 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7125/_framework/aspnetcore-browser-refresh.js - null null
+2025-06-26 21:17:39.198 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7125/_framework/aspnetcore-browser-refresh.js - 200 16521 application/javascript; charset=utf-8 10.5186ms
+2025-06-26 21:17:39.209 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7125/_vs/browserLink - 200 null text/javascript; charset=UTF-8 23.053ms
+2025-06-26 21:17:39.245 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7125/swagger/v1/swagger.json - null null
+2025-06-26 21:17:39.264 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7125/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 19.8059ms
+2025-06-26 21:18:01.444 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7125/api/NavigationMenus - null null
+2025-06-26 21:18:01.450 +05:30 [INF] Executing endpoint 'UserManagement.API.Controllers.NavigationMenusController.GetAll (UserManagement.API)'
+2025-06-26 21:18:01.458 +05:30 [INF] Route matched with {action = "GetAll", controller = "NavigationMenus"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[System.Collections.Generic.IEnumerable`1[UserManagement.Domain.Models.Entity.NavigationMenu]]] GetAll() on controller UserManagement.API.Controllers.NavigationMenusController (UserManagement.API).
+2025-06-26 21:18:01.475 +05:30 [INF] Executing OkObjectResult, writing value of type 'System.Collections.Generic.List`1[[UserManagement.Domain.Models.Entity.NavigationMenu, UserManagement.Domain, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2025-06-26 21:18:01.482 +05:30 [INF] Executed action UserManagement.API.Controllers.NavigationMenusController.GetAll (UserManagement.API) in 16.9517ms
+2025-06-26 21:18:01.486 +05:30 [INF] Executed endpoint 'UserManagement.API.Controllers.NavigationMenusController.GetAll (UserManagement.API)'
+2025-06-26 21:18:01.491 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7125/api/NavigationMenus - 200 null application/json; charset=utf-8 46.6078ms
+2025-06-26 21:18:28.131 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7125/api/Permissions - null null
+2025-06-26 21:18:28.145 +05:30 [INF] Executing endpoint 'UserManagement.API.Controllers.PermissionsController.GetAllPermissions (UserManagement.API)'
+2025-06-26 21:18:28.151 +05:30 [INF] Route matched with {action = "GetAllPermissions", controller = "Permissions"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetAllPermissions() on controller UserManagement.API.Controllers.PermissionsController (UserManagement.API).
+2025-06-26 21:18:28.165 +05:30 [INF] Executing OkObjectResult, writing value of type 'System.Collections.Generic.List`1[[UserManagement.Domain.Models.Entity.Permission, UserManagement.Domain, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2025-06-26 21:18:28.171 +05:30 [INF] Executed action UserManagement.API.Controllers.PermissionsController.GetAllPermissions (UserManagement.API) in 14.17ms
+2025-06-26 21:18:28.175 +05:30 [INF] Executed endpoint 'UserManagement.API.Controllers.PermissionsController.GetAllPermissions (UserManagement.API)'
+2025-06-26 21:18:28.178 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7125/api/Permissions - 200 null application/json; charset=utf-8 46.548ms
+2025-06-26 21:18:44.753 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7125/api/Resources - null null
+2025-06-26 21:18:44.760 +05:30 [INF] Executing endpoint 'UserManagement.API.Controllers.ResourcesController.GetAllResource (UserManagement.API)'
+2025-06-26 21:18:44.767 +05:30 [INF] Route matched with {action = "GetAllResource", controller = "Resources"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetAllResource() on controller UserManagement.API.Controllers.ResourcesController (UserManagement.API).
+2025-06-26 21:18:44.779 +05:30 [INF] Executing OkObjectResult, writing value of type 'System.Collections.Generic.List`1[[UserManagement.Domain.Models.Entity.Resource, UserManagement.Domain, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2025-06-26 21:18:44.785 +05:30 [INF] Executed action UserManagement.API.Controllers.ResourcesController.GetAllResource (UserManagement.API) in 13.7348ms
+2025-06-26 21:18:44.789 +05:30 [INF] Executed endpoint 'UserManagement.API.Controllers.ResourcesController.GetAllResource (UserManagement.API)'
+2025-06-26 21:18:44.791 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7125/api/Resources - 200 null application/json; charset=utf-8 38.281ms
+2025-06-26 21:19:01.627 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7125/api/Role - null null
+2025-06-26 21:19:01.640 +05:30 [INF] Executing endpoint 'UserManagement.API.Controllers.RoleController.GetAllRole (UserManagement.API)'
+2025-06-26 21:19:01.645 +05:30 [INF] Route matched with {action = "GetAllRole", controller = "Role"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetAllRole() on controller UserManagement.API.Controllers.RoleController (UserManagement.API).
+2025-06-26 21:19:01.654 +05:30 [INF] Executing OkObjectResult, writing value of type 'System.Collections.Generic.List`1[[UserManagement.Domain.Models.Entity.Role, UserManagement.Domain, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2025-06-26 21:19:01.659 +05:30 [INF] Executed action UserManagement.API.Controllers.RoleController.GetAllRole (UserManagement.API) in 10.0564ms
+2025-06-26 21:19:01.661 +05:30 [INF] Executed endpoint 'UserManagement.API.Controllers.RoleController.GetAllRole (UserManagement.API)'
+2025-06-26 21:19:01.663 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7125/api/Role - 200 null application/json; charset=utf-8 36.1785ms
+2025-06-26 21:19:26.493 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7125/swagger/index.html - null null
+2025-06-26 21:19:26.503 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7125/swagger/index.html - 200 null text/html;charset=utf-8 11.2045ms
+2025-06-26 21:19:26.535 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7125/_vs/browserLink - null null
+2025-06-26 21:19:26.536 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7125/_framework/aspnetcore-browser-refresh.js - null null
+2025-06-26 21:19:26.548 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7125/_framework/aspnetcore-browser-refresh.js - 200 16521 application/javascript; charset=utf-8 12.5993ms
+2025-06-26 21:19:26.562 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7125/_vs/browserLink - 200 null text/javascript; charset=UTF-8 27.3833ms
+2025-06-26 21:19:26.697 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7125/swagger/v1/swagger.json - null null
+2025-06-26 21:19:26.724 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7125/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 27.7873ms
+2025-06-26 21:19:40.756 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7125/swagger/index.html - null null
+2025-06-26 21:19:40.795 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7125/swagger/index.html - 200 null text/html;charset=utf-8 39.0541ms
+2025-06-26 21:19:40.820 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7125/_vs/browserLink - null null
+2025-06-26 21:19:40.822 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7125/_framework/aspnetcore-browser-refresh.js - null null
+2025-06-26 21:19:40.830 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7125/_framework/aspnetcore-browser-refresh.js - 200 16521 application/javascript; charset=utf-8 8.1356ms
+2025-06-26 21:19:40.841 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7125/_vs/browserLink - 200 null text/javascript; charset=UTF-8 20.6504ms
+2025-06-26 21:19:40.873 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7125/swagger/v1/swagger.json - null null
+2025-06-26 21:19:40.893 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7125/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 20.2848ms
+2025-06-26 21:19:56.332 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7125/api/Role - null null
+2025-06-26 21:19:56.345 +05:30 [INF] Executing endpoint 'UserManagement.API.Controllers.RoleController.GetAllRole (UserManagement.API)'
+2025-06-26 21:19:56.354 +05:30 [INF] Route matched with {action = "GetAllRole", controller = "Role"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetAllRole() on controller UserManagement.API.Controllers.RoleController (UserManagement.API).
+2025-06-26 21:19:56.366 +05:30 [INF] Executing OkObjectResult, writing value of type 'System.Collections.Generic.List`1[[UserManagement.Domain.Models.Entity.Role, UserManagement.Domain, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2025-06-26 21:19:56.373 +05:30 [INF] Executed action UserManagement.API.Controllers.RoleController.GetAllRole (UserManagement.API) in 12.4508ms
+2025-06-26 21:19:56.377 +05:30 [INF] Executed endpoint 'UserManagement.API.Controllers.RoleController.GetAllRole (UserManagement.API)'
+2025-06-26 21:19:56.380 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7125/api/Role - 200 null application/json; charset=utf-8 47.421ms
+2025-06-26 21:20:24.029 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7125/api/RolePermissions/role/3 - null null
+2025-06-26 21:20:24.039 +05:30 [INF] Executing endpoint 'UserManagement.API.Controllers.RolePermissionsController.GetByRoleId (UserManagement.API)'
+2025-06-26 21:20:24.049 +05:30 [INF] Route matched with {action = "GetByRoleId", controller = "RolePermissions"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetByRoleId(Int32) on controller UserManagement.API.Controllers.RolePermissionsController (UserManagement.API).
+2025-06-26 21:20:24.139 +05:30 [INF] Executing OkObjectResult, writing value of type 'System.Collections.Generic.List`1[[UserManagement.Domain.Models.Entity.RolePermission, UserManagement.Domain, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2025-06-26 21:20:24.143 +05:30 [INF] Executed action UserManagement.API.Controllers.RolePermissionsController.GetByRoleId (UserManagement.API) in 89.4351ms
+2025-06-26 21:20:24.147 +05:30 [INF] Executed endpoint 'UserManagement.API.Controllers.RolePermissionsController.GetByRoleId (UserManagement.API)'
+2025-06-26 21:20:24.148 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7125/api/RolePermissions/role/3 - 200 null application/json; charset=utf-8 119.203ms
+2025-06-26 21:20:28.324 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7125/api/RolePermissions/role/1 - null null
+2025-06-26 21:20:28.331 +05:30 [INF] Executing endpoint 'UserManagement.API.Controllers.RolePermissionsController.GetByRoleId (UserManagement.API)'
+2025-06-26 21:20:28.335 +05:30 [INF] Route matched with {action = "GetByRoleId", controller = "RolePermissions"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetByRoleId(Int32) on controller UserManagement.API.Controllers.RolePermissionsController (UserManagement.API).
+2025-06-26 21:20:28.340 +05:30 [INF] Executing OkObjectResult, writing value of type 'System.Collections.Generic.List`1[[UserManagement.Domain.Models.Entity.RolePermission, UserManagement.Domain, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2025-06-26 21:20:28.342 +05:30 [INF] Executed action UserManagement.API.Controllers.RolePermissionsController.GetByRoleId (UserManagement.API) in 4.6348ms
+2025-06-26 21:20:28.344 +05:30 [INF] Executed endpoint 'UserManagement.API.Controllers.RolePermissionsController.GetByRoleId (UserManagement.API)'
+2025-06-26 21:20:28.346 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7125/api/RolePermissions/role/1 - 200 null application/json; charset=utf-8 21.5754ms
+2025-06-26 21:20:31.906 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7125/api/RolePermissions/role/7 - null null
+2025-06-26 21:20:31.913 +05:30 [INF] Executing endpoint 'UserManagement.API.Controllers.RolePermissionsController.GetByRoleId (UserManagement.API)'
+2025-06-26 21:20:31.917 +05:30 [INF] Route matched with {action = "GetByRoleId", controller = "RolePermissions"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetByRoleId(Int32) on controller UserManagement.API.Controllers.RolePermissionsController (UserManagement.API).
+2025-06-26 21:20:31.926 +05:30 [INF] Executing OkObjectResult, writing value of type 'System.Collections.Generic.List`1[[UserManagement.Domain.Models.Entity.RolePermission, UserManagement.Domain, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2025-06-26 21:20:31.928 +05:30 [INF] Executed action UserManagement.API.Controllers.RolePermissionsController.GetByRoleId (UserManagement.API) in 6.8331ms
+2025-06-26 21:20:31.929 +05:30 [INF] Executed endpoint 'UserManagement.API.Controllers.RolePermissionsController.GetByRoleId (UserManagement.API)'
+2025-06-26 21:20:31.931 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7125/api/RolePermissions/role/7 - 200 null application/json; charset=utf-8 25.5241ms
+2025-06-26 21:21:01.187 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7125/api/RolePermissions/role/2 - null null
+2025-06-26 21:21:01.196 +05:30 [INF] Executing endpoint 'UserManagement.API.Controllers.RolePermissionsController.GetByRoleId (UserManagement.API)'
+2025-06-26 21:21:01.201 +05:30 [INF] Route matched with {action = "GetByRoleId", controller = "RolePermissions"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetByRoleId(Int32) on controller UserManagement.API.Controllers.RolePermissionsController (UserManagement.API).
+2025-06-26 21:21:01.208 +05:30 [INF] Executing OkObjectResult, writing value of type 'System.Collections.Generic.List`1[[UserManagement.Domain.Models.Entity.RolePermission, UserManagement.Domain, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2025-06-26 21:21:01.209 +05:30 [INF] Executed action UserManagement.API.Controllers.RolePermissionsController.GetByRoleId (UserManagement.API) in 3.9246ms
+2025-06-26 21:21:01.211 +05:30 [INF] Executed endpoint 'UserManagement.API.Controllers.RolePermissionsController.GetByRoleId (UserManagement.API)'
+2025-06-26 21:21:01.212 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7125/api/RolePermissions/role/2 - 200 null application/json; charset=utf-8 25.5514ms
+2025-06-26 21:21:03.488 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7125/api/RolePermissions/role/2 - null null
+2025-06-26 21:21:03.501 +05:30 [INF] Executing endpoint 'UserManagement.API.Controllers.RolePermissionsController.GetByRoleId (UserManagement.API)'
+2025-06-26 21:21:03.503 +05:30 [INF] Route matched with {action = "GetByRoleId", controller = "RolePermissions"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetByRoleId(Int32) on controller UserManagement.API.Controllers.RolePermissionsController (UserManagement.API).
+2025-06-26 21:21:03.509 +05:30 [INF] Executing OkObjectResult, writing value of type 'System.Collections.Generic.List`1[[UserManagement.Domain.Models.Entity.RolePermission, UserManagement.Domain, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2025-06-26 21:21:03.512 +05:30 [INF] Executed action UserManagement.API.Controllers.RolePermissionsController.GetByRoleId (UserManagement.API) in 4.4629ms
+2025-06-26 21:21:03.515 +05:30 [INF] Executed endpoint 'UserManagement.API.Controllers.RolePermissionsController.GetByRoleId (UserManagement.API)'
+2025-06-26 21:21:03.519 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7125/api/RolePermissions/role/2 - 200 null application/json; charset=utf-8 30.4541ms
+2025-06-26 21:21:14.570 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7125/api/RolePermissions/role/5 - null null
+2025-06-26 21:21:14.577 +05:30 [INF] Executing endpoint 'UserManagement.API.Controllers.RolePermissionsController.GetByRoleId (UserManagement.API)'
+2025-06-26 21:21:14.581 +05:30 [INF] Route matched with {action = "GetByRoleId", controller = "RolePermissions"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetByRoleId(Int32) on controller UserManagement.API.Controllers.RolePermissionsController (UserManagement.API).
+2025-06-26 21:21:14.586 +05:30 [INF] Executing OkObjectResult, writing value of type 'System.Collections.Generic.List`1[[UserManagement.Domain.Models.Entity.RolePermission, UserManagement.Domain, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2025-06-26 21:21:14.589 +05:30 [INF] Executed action UserManagement.API.Controllers.RolePermissionsController.GetByRoleId (UserManagement.API) in 5.4043ms
+2025-06-26 21:21:14.593 +05:30 [INF] Executed endpoint 'UserManagement.API.Controllers.RolePermissionsController.GetByRoleId (UserManagement.API)'
+2025-06-26 21:21:14.594 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7125/api/RolePermissions/role/5 - 200 null application/json; charset=utf-8 24.7212ms
+2025-06-26 21:22:27.107 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7125/swagger/index.html - null null
+2025-06-26 21:22:27.116 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7125/swagger/index.html - 200 null text/html;charset=utf-8 9.1829ms
+2025-06-26 21:22:27.187 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7125/_framework/aspnetcore-browser-refresh.js - null null
+2025-06-26 21:22:27.190 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7125/_vs/browserLink - null null
+2025-06-26 21:22:27.198 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7125/_framework/aspnetcore-browser-refresh.js - 200 16521 application/javascript; charset=utf-8 10.9106ms
+2025-06-26 21:22:27.240 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7125/_vs/browserLink - 200 null text/javascript; charset=UTF-8 50.0343ms
+2025-06-26 21:22:27.367 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7125/swagger/v1/swagger.json - null null
+2025-06-26 21:22:27.392 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7125/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 24.9588ms
+2025-06-26 21:22:33.799 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7125/api/RolePermissions/role/5 - null null
+2025-06-26 21:22:33.804 +05:30 [INF] Executing endpoint 'UserManagement.API.Controllers.RolePermissionsController.GetByRoleId (UserManagement.API)'
+2025-06-26 21:22:33.808 +05:30 [INF] Route matched with {action = "GetByRoleId", controller = "RolePermissions"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetByRoleId(Int32) on controller UserManagement.API.Controllers.RolePermissionsController (UserManagement.API).
+2025-06-26 21:22:33.816 +05:30 [INF] Executing OkObjectResult, writing value of type 'System.Collections.Generic.List`1[[UserManagement.Domain.Models.Entity.RolePermission, UserManagement.Domain, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2025-06-26 21:22:33.820 +05:30 [INF] Executed action UserManagement.API.Controllers.RolePermissionsController.GetByRoleId (UserManagement.API) in 9.2269ms
+2025-06-26 21:22:33.824 +05:30 [INF] Executed endpoint 'UserManagement.API.Controllers.RolePermissionsController.GetByRoleId (UserManagement.API)'
+2025-06-26 21:22:33.825 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7125/api/RolePermissions/role/5 - 200 null application/json; charset=utf-8 26.9728ms
+2025-06-26 21:23:07.852 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7125/api/Screen - null null
+2025-06-26 21:23:07.870 +05:30 [INF] Executing endpoint 'UserManagement.API.Controllers.ScreenController.GetAllScreen (UserManagement.API)'
+2025-06-26 21:23:07.875 +05:30 [INF] Route matched with {action = "GetAllScreen", controller = "Screen"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetAllScreen() on controller UserManagement.API.Controllers.ScreenController (UserManagement.API).
+2025-06-26 21:23:07.888 +05:30 [INF] Executing OkObjectResult, writing value of type 'System.Collections.Generic.List`1[[UserManagement.Domain.Models.Entity.Screen, UserManagement.Domain, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2025-06-26 21:23:07.894 +05:30 [INF] Executed action UserManagement.API.Controllers.ScreenController.GetAllScreen (UserManagement.API) in 15.5893ms
+2025-06-26 21:23:07.898 +05:30 [INF] Executed endpoint 'UserManagement.API.Controllers.ScreenController.GetAllScreen (UserManagement.API)'
+2025-06-26 21:23:07.899 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7125/api/Screen - 200 null application/json; charset=utf-8 47.5897ms
+2025-06-26 21:23:14.053 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7125/api/ScreenAction - null null
+2025-06-26 21:23:14.058 +05:30 [INF] Executing endpoint 'UserManagement.API.Controllers.ScreenActionController.GetAllScreenAction (UserManagement.API)'
+2025-06-26 21:23:14.064 +05:30 [INF] Route matched with {action = "GetAllScreenAction", controller = "ScreenAction"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetAllScreenAction() on controller UserManagement.API.Controllers.ScreenActionController (UserManagement.API).
+2025-06-26 21:23:14.250 +05:30 [INF] Executed action UserManagement.API.Controllers.ScreenActionController.GetAllScreenAction (UserManagement.API) in 181.3703ms
+2025-06-26 21:23:14.254 +05:30 [INF] Executed endpoint 'UserManagement.API.Controllers.ScreenActionController.GetAllScreenAction (UserManagement.API)'
+2025-06-26 21:23:14.374 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7125/api/ScreenAction - 500 null application/json 321.3563ms
+2025-06-26 21:24:14.281 +05:30 [INF] Request starting HTTP/2 POST https://localhost:7125/api/ScreenAction - application/json 294
+2025-06-26 21:24:14.295 +05:30 [INF] Executing endpoint 'UserManagement.API.Controllers.ScreenActionController.CreateScreenAction (UserManagement.API)'
+2025-06-26 21:24:14.300 +05:30 [INF] Route matched with {action = "CreateScreenAction", controller = "ScreenAction"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] CreateScreenAction(UserManagement.Application.ScreenActions.Commands.CreateScreenActionCommand) on controller UserManagement.API.Controllers.ScreenActionController (UserManagement.API).
+2025-06-26 21:24:14.460 +05:30 [INF] Executed action UserManagement.API.Controllers.ScreenActionController.CreateScreenAction (UserManagement.API) in 155.9761ms
+2025-06-26 21:24:14.463 +05:30 [INF] Executed endpoint 'UserManagement.API.Controllers.ScreenActionController.CreateScreenAction (UserManagement.API)'
+2025-06-26 21:24:14.552 +05:30 [INF] Request finished HTTP/2 POST https://localhost:7125/api/ScreenAction - 500 null application/json 271.21ms
+2025-06-26 21:25:35.313 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7125/swagger/index.html - null null
+2025-06-26 21:25:35.323 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7125/swagger/index.html - 200 null text/html;charset=utf-8 9.8941ms
+2025-06-26 21:25:35.395 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7125/_framework/aspnetcore-browser-refresh.js - null null
+2025-06-26 21:25:35.401 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7125/_framework/aspnetcore-browser-refresh.js - 200 16521 application/javascript; charset=utf-8 5.5223ms
+2025-06-26 21:25:35.515 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7125/_vs/browserLink - null null
+2025-06-26 21:25:35.533 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7125/_vs/browserLink - 200 null text/javascript; charset=UTF-8 18.0884ms
+2025-06-26 21:25:35.576 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7125/swagger/v1/swagger.json - null null
+2025-06-26 21:25:35.594 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7125/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 18.1292ms
+2025-06-26 21:25:42.452 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7125/swagger/index.html - null null
+2025-06-26 21:25:42.461 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7125/swagger/index.html - 200 null text/html;charset=utf-8 9.2187ms
+2025-06-26 21:25:42.494 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7125/_vs/browserLink - null null
+2025-06-26 21:25:42.497 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7125/_framework/aspnetcore-browser-refresh.js - null null
+2025-06-26 21:25:42.507 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7125/_framework/aspnetcore-browser-refresh.js - 200 16521 application/javascript; charset=utf-8 10.4659ms
+2025-06-26 21:25:42.525 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7125/_vs/browserLink - 200 null text/javascript; charset=UTF-8 30.6243ms
+2025-06-26 21:25:42.584 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7125/swagger/v1/swagger.json - null null
+2025-06-26 21:25:42.614 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7125/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 29.6079ms
+2025-06-26 21:25:53.573 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7125/api/ScreenAction - null null
+2025-06-26 21:25:53.578 +05:30 [INF] Executing endpoint 'UserManagement.API.Controllers.ScreenActionController.GetAllScreenAction (UserManagement.API)'
+2025-06-26 21:25:53.588 +05:30 [INF] Route matched with {action = "GetAllScreenAction", controller = "ScreenAction"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetAllScreenAction() on controller UserManagement.API.Controllers.ScreenActionController (UserManagement.API).
+2025-06-26 21:25:53.659 +05:30 [INF] Executing OkObjectResult, writing value of type 'System.Collections.Generic.List`1[[UserManagement.Domain.Models.Entity.ScreenAction, UserManagement.Domain, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2025-06-26 21:25:53.666 +05:30 [INF] Executed action UserManagement.API.Controllers.ScreenActionController.GetAllScreenAction (UserManagement.API) in 72.0407ms
+2025-06-26 21:25:53.669 +05:30 [INF] Executed endpoint 'UserManagement.API.Controllers.ScreenActionController.GetAllScreenAction (UserManagement.API)'
+2025-06-26 21:25:53.671 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7125/api/ScreenAction - 200 null application/json; charset=utf-8 98.2506ms
+2025-06-26 21:26:01.060 +05:30 [INF] Request starting HTTP/2 POST https://localhost:7125/api/ScreenAction - application/json 294
+2025-06-26 21:26:01.074 +05:30 [INF] Executing endpoint 'UserManagement.API.Controllers.ScreenActionController.CreateScreenAction (UserManagement.API)'
+2025-06-26 21:26:01.082 +05:30 [INF] Route matched with {action = "CreateScreenAction", controller = "ScreenAction"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] CreateScreenAction(UserManagement.Application.ScreenActions.Commands.CreateScreenActionCommand) on controller UserManagement.API.Controllers.ScreenActionController (UserManagement.API).
+2025-06-26 21:26:01.310 +05:30 [INF] Executed action UserManagement.API.Controllers.ScreenActionController.CreateScreenAction (UserManagement.API) in 220.1178ms
+2025-06-26 21:26:01.314 +05:30 [INF] Executed endpoint 'UserManagement.API.Controllers.ScreenActionController.CreateScreenAction (UserManagement.API)'
+2025-06-26 21:26:01.475 +05:30 [INF] Request finished HTTP/2 POST https://localhost:7125/api/ScreenAction - 500 null application/json 414.7046ms
+2025-06-26 21:26:25.753 +05:30 [INF] Request starting HTTP/2 POST https://localhost:7125/api/ScreenAction - application/json 294
+2025-06-26 21:26:25.761 +05:30 [INF] Executing endpoint 'UserManagement.API.Controllers.ScreenActionController.CreateScreenAction (UserManagement.API)'
+2025-06-26 21:26:25.764 +05:30 [INF] Route matched with {action = "CreateScreenAction", controller = "ScreenAction"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] CreateScreenAction(UserManagement.Application.ScreenActions.Commands.CreateScreenActionCommand) on controller UserManagement.API.Controllers.ScreenActionController (UserManagement.API).
+2025-06-26 21:31:36.018 +05:30 [INF] Executed action UserManagement.API.Controllers.ScreenActionController.CreateScreenAction (UserManagement.API) in 310239.2217ms
+2025-06-26 21:31:36.021 +05:30 [INF] Executed endpoint 'UserManagement.API.Controllers.ScreenActionController.CreateScreenAction (UserManagement.API)'
+2025-06-26 21:31:36.045 +05:30 [INF] Request finished HTTP/2 POST https://localhost:7125/api/ScreenAction - 500 null application/json 310280.776ms
+2025-06-26 21:33:24.255 +05:30 [INF] Request starting HTTP/2 POST https://localhost:7125/api/ScreenAction - application/json 294
+2025-06-26 21:33:24.263 +05:30 [INF] Executing endpoint 'UserManagement.API.Controllers.ScreenActionController.CreateScreenAction (UserManagement.API)'
+2025-06-26 21:33:24.264 +05:30 [INF] Route matched with {action = "CreateScreenAction", controller = "ScreenAction"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] CreateScreenAction(UserManagement.Application.ScreenActions.Commands.CreateScreenActionCommand) on controller UserManagement.API.Controllers.ScreenActionController (UserManagement.API).
+2025-06-26 21:34:36.586 +05:30 [INF] Executed action UserManagement.API.Controllers.ScreenActionController.CreateScreenAction (UserManagement.API) in 72316.1648ms
+2025-06-26 21:34:36.615 +05:30 [INF] Executed endpoint 'UserManagement.API.Controllers.ScreenActionController.CreateScreenAction (UserManagement.API)'
+2025-06-26 21:34:57.472 +05:30 [INF] User profile is available. Using 'C:\Users\NUFIAL AHMED\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2025-06-26 21:34:57.713 +05:30 [INF] Now listening on: https://localhost:7125
+2025-06-26 21:34:57.716 +05:30 [INF] Now listening on: http://localhost:5033
+2025-06-26 21:34:57.774 +05:30 [INF] Application started. Press Ctrl+C to shut down.
+2025-06-26 21:34:57.776 +05:30 [INF] Hosting environment: Development
+2025-06-26 21:34:57.777 +05:30 [INF] Content root path: C:\Users\NUFIAL AHMED\source\repos\user-management-7\RBAC\UserManagement.API
+2025-06-26 21:34:58.508 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7125/_vs/browserLink - null null
+2025-06-26 21:34:58.508 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7125/_framework/aspnetcore-browser-refresh.js - null null
+2025-06-26 21:34:58.548 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7125/_framework/aspnetcore-browser-refresh.js - 200 16521 application/javascript; charset=utf-8 42.9886ms
+2025-06-26 21:34:58.587 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7125/_vs/browserLink - 200 null text/javascript; charset=UTF-8 84.136ms
+2025-06-26 21:34:58.620 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7125/swagger/v1/swagger.json - null null
+2025-06-26 21:34:58.673 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7125/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 52.608ms
+2025-06-26 21:35:09.428 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7125/api/Microservice - null null
+2025-06-26 21:35:09.551 +05:30 [INF] Executing endpoint 'UserManagement.API.Controllers.MicroserviceController.GetAll (UserManagement.API)'
+2025-06-26 21:35:09.574 +05:30 [INF] Route matched with {action = "GetAll", controller = "Microservice"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetAll() on controller UserManagement.API.Controllers.MicroserviceController (UserManagement.API).
+2025-06-26 21:35:10.206 +05:30 [INF] Executing OkObjectResult, writing value of type 'System.Collections.Generic.List`1[[UserManagement.Domain.Models.Entity.Microservice, UserManagement.Domain, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2025-06-26 21:35:10.248 +05:30 [INF] Executed action UserManagement.API.Controllers.MicroserviceController.GetAll (UserManagement.API) in 664.8115ms
+2025-06-26 21:35:10.252 +05:30 [INF] Executed endpoint 'UserManagement.API.Controllers.MicroserviceController.GetAll (UserManagement.API)'
+2025-06-26 21:35:10.256 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7125/api/Microservice - 200 null application/json; charset=utf-8 828.0265ms
+2025-06-26 21:35:43.969 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7125/api/Users - null null
+2025-06-26 21:35:43.978 +05:30 [INF] Executing endpoint 'UserManagement.API.Controllers.UsersController.GetAll (UserManagement.API)'
+2025-06-26 21:35:43.985 +05:30 [INF] Route matched with {action = "GetAll", controller = "Users"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetAll() on controller UserManagement.API.Controllers.UsersController (UserManagement.API).
+2025-06-26 21:35:43.992 +05:30 [INF] Get all users request received
+2025-06-26 21:35:44.011 +05:30 [INF] Retrieved 3 users
+2025-06-26 21:35:44.014 +05:30 [INF] Executing OkObjectResult, writing value of type 'System.Collections.Generic.List`1[[UserManagement.Domain.Models.Entity.User, UserManagement.Domain, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2025-06-26 21:35:44.023 +05:30 [INF] Executed action UserManagement.API.Controllers.UsersController.GetAll (UserManagement.API) in 32.3944ms
+2025-06-26 21:35:44.026 +05:30 [INF] Executed endpoint 'UserManagement.API.Controllers.UsersController.GetAll (UserManagement.API)'
+2025-06-26 21:35:44.029 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7125/api/Users - 200 null application/json; charset=utf-8 60.3863ms
+2025-06-26 21:36:00.810 +05:30 [INF] Request starting HTTP/2 POST https://localhost:7125/api/ScreenAction - application/json 294
+2025-06-26 21:36:00.818 +05:30 [INF] Executing endpoint 'UserManagement.API.Controllers.ScreenActionController.CreateScreenAction (UserManagement.API)'
+2025-06-26 21:36:00.827 +05:30 [INF] Route matched with {action = "CreateScreenAction", controller = "ScreenAction"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] CreateScreenAction(UserManagement.Application.ScreenActions.Commands.CreateScreenActionCommand) on controller UserManagement.API.Controllers.ScreenActionController (UserManagement.API).
+2025-06-26 21:36:02.573 +05:30 [INF] Executed action UserManagement.API.Controllers.ScreenActionController.CreateScreenAction (UserManagement.API) in 1740.2819ms
+2025-06-26 21:36:02.576 +05:30 [INF] Executed endpoint 'UserManagement.API.Controllers.ScreenActionController.CreateScreenAction (UserManagement.API)'
+2025-06-26 21:36:02.652 +05:30 [INF] Request finished HTTP/2 POST https://localhost:7125/api/ScreenAction - 500 null application/json 1842.0232ms
+2025-06-26 21:36:36.646 +05:30 [INF] Request starting HTTP/2 POST https://localhost:7125/api/ScreenAction - application/json 292
+2025-06-26 21:36:36.651 +05:30 [INF] Executing endpoint 'UserManagement.API.Controllers.ScreenActionController.CreateScreenAction (UserManagement.API)'
+2025-06-26 21:36:36.653 +05:30 [INF] Route matched with {action = "CreateScreenAction", controller = "ScreenAction"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] CreateScreenAction(UserManagement.Application.ScreenActions.Commands.CreateScreenActionCommand) on controller UserManagement.API.Controllers.ScreenActionController (UserManagement.API).
+2025-06-26 21:36:38.179 +05:30 [INF] Executing CreatedAtActionResult, writing value of type '<>f__AnonymousType4`2[[System.String, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.Guid, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
+2025-06-26 21:36:38.199 +05:30 [INF] Executed action UserManagement.API.Controllers.ScreenActionController.CreateScreenAction (UserManagement.API) in 1541.5075ms
+2025-06-26 21:36:38.204 +05:30 [INF] Executed endpoint 'UserManagement.API.Controllers.ScreenActionController.CreateScreenAction (UserManagement.API)'
+2025-06-26 21:36:38.264 +05:30 [INF] Request finished HTTP/2 POST https://localhost:7125/api/ScreenAction - 500 null application/json 1618.0652ms
+2025-06-26 21:36:56.670 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7125/api/ScreenAction - null null
+2025-06-26 21:36:56.675 +05:30 [INF] Executing endpoint 'UserManagement.API.Controllers.ScreenActionController.GetAllScreenAction (UserManagement.API)'
+2025-06-26 21:36:56.681 +05:30 [INF] Route matched with {action = "GetAllScreenAction", controller = "ScreenAction"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetAllScreenAction() on controller UserManagement.API.Controllers.ScreenActionController (UserManagement.API).
+2025-06-26 21:36:56.692 +05:30 [INF] Executing OkObjectResult, writing value of type 'System.Collections.Generic.List`1[[UserManagement.Domain.Models.Entity.ScreenAction, UserManagement.Domain, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2025-06-26 21:36:56.696 +05:30 [INF] Executed action UserManagement.API.Controllers.ScreenActionController.GetAllScreenAction (UserManagement.API) in 9.0889ms
+2025-06-26 21:36:56.699 +05:30 [INF] Executed endpoint 'UserManagement.API.Controllers.ScreenActionController.GetAllScreenAction (UserManagement.API)'
+2025-06-26 21:36:56.701 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7125/api/ScreenAction - 200 null application/json; charset=utf-8 30.9466ms
+2025-06-26 21:39:20.786 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7125/swagger/index.html - null null
+2025-06-26 21:39:20.919 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7125/swagger/index.html - 200 null text/html;charset=utf-8 133.1561ms
+2025-06-26 21:39:20.961 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7125/_framework/aspnetcore-browser-refresh.js - null null
+2025-06-26 21:39:20.963 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7125/_vs/browserLink - null null
+2025-06-26 21:39:20.965 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7125/_framework/aspnetcore-browser-refresh.js - 200 16521 application/javascript; charset=utf-8 4.5514ms
+2025-06-26 21:39:20.988 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7125/_vs/browserLink - 200 null text/javascript; charset=UTF-8 25.611ms
+2025-06-26 21:39:21.127 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7125/swagger/v1/swagger.json - null null
+2025-06-26 21:39:21.164 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7125/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 36.4787ms
+2025-06-26 21:39:32.609 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7125/api/Microservice - null null
+2025-06-26 21:39:32.625 +05:30 [INF] Executing endpoint 'UserManagement.API.Controllers.MicroserviceController.GetAll (UserManagement.API)'
+2025-06-26 21:39:32.629 +05:30 [INF] Route matched with {action = "GetAll", controller = "Microservice"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetAll() on controller UserManagement.API.Controllers.MicroserviceController (UserManagement.API).
+2025-06-26 21:39:32.641 +05:30 [INF] Executing OkObjectResult, writing value of type 'System.Collections.Generic.List`1[[UserManagement.Domain.Models.Entity.Microservice, UserManagement.Domain, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2025-06-26 21:39:32.650 +05:30 [INF] Executed action UserManagement.API.Controllers.MicroserviceController.GetAll (UserManagement.API) in 15.9993ms
+2025-06-26 21:39:32.655 +05:30 [INF] Executed endpoint 'UserManagement.API.Controllers.MicroserviceController.GetAll (UserManagement.API)'
+2025-06-26 21:39:32.657 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7125/api/Microservice - 200 null application/json; charset=utf-8 48.1639ms

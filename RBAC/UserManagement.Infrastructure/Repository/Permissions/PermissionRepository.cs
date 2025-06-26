@@ -23,46 +23,46 @@ namespace UserManagement.Infrastructure.Repository.Permissions
         {
             using var connection = _connectionFactory.CreateConnection();
             const string sql = @" SELECT 
-                                    id AS Id,
+                                    ext_id As ext_id,
                                     resource_id AS ResourceId,
-                                    name AS Name,
-                                    code AS Code,
+                                    permission_name AS Name,
+                                    permission_code AS Code,
                                     action AS Action,
                                     description AS Description,
                                     is_system_permission AS IsSystemPermission,
-                                    created_at AS CreatedAt,
-                                    updated_at AS UpdatedAt
+                                    created_at AS created_at,
+                                    updated_at AS updated_at
                                 FROM manage_users.permissions where is_deleted =false ORDER BY created_at DESC";
             return await connection.QueryAsync<Permission>(sql);
         }
-        public async Task<Permission?> GetPermissionByIdAsync(Guid id)
+        public async Task<Permission?> GetPermissionByIdAsync(Guid ExtId)
         {
             using var connection = _connectionFactory.CreateConnection();
             const string sql = @"SELECT 
-                                    id AS Id,
+                                    ext_id As ext_id,
                                     resource_id AS ResourceId,
-                                    name AS Name,
-                                    code AS Code,
+                                    permission_name AS Name,
+                                    permission_code AS Code,
                                     action AS Action,
                                     description AS Description,
                                     is_system_permission AS IsSystemPermission,
-                                    created_at AS CreatedAt,
-                                    updated_at AS UpdatedAt
-                                FROM manage_users.permissions WHERE id = @Id and is_deleted =false";
-            return await connection.QueryFirstOrDefaultAsync<Permission>(sql, new { Id = id });
+                                    created_at AS created_at,
+                                    updated_at AS updated_at
+                                FROM manage_users.permissions WHERE ext_id = @ExtId and is_deleted =false";
+            return await connection.QueryFirstOrDefaultAsync<Permission>(sql, new {ExtId = ExtId });
         }
         public async Task<Guid> CreatePermissionAsync(Permission permission)
         {
             using var connection = _connectionFactory.CreateConnection();
             const string sql = @"
             INSERT INTO manage_users.permissions
-            (id, resource_id, name, code, action, description, is_system_permission, created_at, updated_at)
+            (ext_id, resource_id, permission_name, permission_code, action, description, is_system_permission, created_at, updated_at)
             VALUES
-            (@Id, @ResourceId, @Name, @Code, @Action, @Description, @IsSystemPermission, @CreatedAt, @UpdatedAt)";
+            (@ExtId, @ResourceId, @Name, @Code, @Action, @Description, @IsSystemPermission, @CreatedAt, @UpdatedAt)";
 
-            permission.Id = Guid.NewGuid();
+            permission.ExtId = Guid.NewGuid();
             var result = await connection.ExecuteAsync(sql, permission);
-            return result > 0 ? permission.Id : Guid.Empty;
+            return result > 0 ? permission.ExtId : Guid.Empty;
         }
         public async Task<bool> UpdatePermissionAsync(Permission permission)
         {
@@ -70,22 +70,22 @@ namespace UserManagement.Infrastructure.Repository.Permissions
             const string sql = @"
             UPDATE manage_users.permissions
             SET resource_id = @ResourceId,
-                name = @Name,
-                code = @Code,
+                permission_name = @Name,
+                permission_code = @Code,
                 action = @Action,
                 description = @Description,
                 is_system_permission = @IsSystemPermission,
-                updated_at = @UpdatedAt
-            WHERE id = @Id";
+                UpdatedAt = @UpdatedAt
+            WHERE ext_id = @ExtId";
 
             var result = await connection.ExecuteAsync(sql, permission);
             return result > 0;
         }
-        public async Task<bool> DeletePermissionAsync(Guid id)
+        public async Task<bool> DeletePermissionAsync(Guid ExtId)
         {
             using var connection = _connectionFactory.CreateConnection();
-            const string sql = @"Update manage_users.permissions set is_deleted=true,deleted_at=Now() WHERE id = @Id";
-            var result = await connection.ExecuteAsync(sql, new { Id = id });
+            const string sql = @"Update manage_users.permissions set is_deleted=true WHERE ext_id = @ExtId";
+            var result = await connection.ExecuteAsync(sql, new {ExtId = ExtId });
             return result > 0;
         }
 

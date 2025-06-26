@@ -7,16 +7,14 @@ using System.Threading.Tasks;
 
 namespace UserManagement.Domain.Models.Entity
 {
-    public class UserRole
+    public class UserRole : AuditableEntity
     {
-        [Required]
-        public Guid Id { get; set; }
 
         [Required(ErrorMessage = "User ID is required")]
-        public Guid UserId { get; set; }
+        public int UserId { get; set; }
 
         [Required(ErrorMessage = "Role ID is required")]
-        public Guid RoleId { get; set; }
+        public int RoleId { get; set; }
 
         [Required]
         public DateTime AssignedAt { get; set; }
@@ -30,8 +28,6 @@ namespace UserManagement.Domain.Models.Entity
         [Required]
         public string AssignmentContext { get; set; } = "{}";
 
-        public bool IsDeleted { get; set; }
-        public DateTime? DeletedAt { get; set; }
 
         // public User? User { get; set; }
         // public Role? Role { get; set; }

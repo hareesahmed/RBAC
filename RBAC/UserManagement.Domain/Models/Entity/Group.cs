@@ -7,9 +7,8 @@ using System.Threading.Tasks;
 
 namespace UserManagement.Domain.Models.Entity
 {
-    public class Group
+    public class Group : AuditableEntity
     {
-        public Guid Id { get; set; } = Guid.NewGuid();
 
         [Required(ErrorMessage = "Organization ID is required")]
         public Guid OrganizationId { get; set; }
@@ -37,14 +36,5 @@ namespace UserManagement.Domain.Models.Entity
 
         [Required]
         public string Metadata { get; set; } = "{}";
-
-        [Required]
-        public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
-
-        [Required]
-        public DateTime UpdatedAt { get; set; } = DateTime.UtcNow;
-
-        public Guid? CreatedBy { get; set; }
-        public Guid? UpdatedBy { get; set; }
     }
 }

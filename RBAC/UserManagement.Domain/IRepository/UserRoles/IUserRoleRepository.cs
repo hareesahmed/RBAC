@@ -9,8 +9,8 @@ namespace UserManagement.Domain.IRepository.UserRoles
 {
     public interface IUserRoleRepository
     {
-        Task<UserRole> GetUserRoleById(Guid Id);
+        Task<UserRole> GetUserRoleById(Guid ExtId);
         Task InsertUserRoleAsync(UserRole userRole);
-        Task<bool> DeleteUserRole(Guid Id);
+        Task<bool> DeleteUserRole(Guid ExtId);
     }
 }

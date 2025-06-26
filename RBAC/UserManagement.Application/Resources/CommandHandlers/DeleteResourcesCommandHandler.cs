@@ -15,6 +15,6 @@ namespace UserManagement.Application.Resources.CommandHandlers
         public DeleteResourcesCommandHandler(IResourcesRepository resourcesRepository) =>
            _resourcesRepository = resourcesRepository;
 
-        public async Task<bool> Handle(DeleteResourcesCommand command, CancellationToken cancellationToken) => await _resourcesRepository.DeleteResourcesAsync(command.Id);
+        public async Task<bool> Handle(DeleteResourcesCommand command, CancellationToken cancellationToken) => await _resourcesRepository.DeleteResourcesAsync(command.ExtId);
     }
 }

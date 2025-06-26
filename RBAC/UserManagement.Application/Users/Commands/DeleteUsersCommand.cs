@@ -9,7 +9,7 @@ namespace UserManagement.Application.Users.Commands
 {
     public class DeleteUserCommand : IRequest
     {
-        public Guid Id { get; set; }
+        public Guid ExtId { get; set; }
     }
 
 }

@@ -8,6 +8,6 @@ using System.Threading.Tasks;
 
 namespace UserManagement.Application.Microservices.Queries
 {
-    public record GetMicroserviceByIdQuery(Guid Id) : IRequest<Microservice?>;
+    public record GetMicroserviceByIdQuery(Guid ExtId) : IRequest<Microservice?>;
 
 }

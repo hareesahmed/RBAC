@@ -12,7 +12,7 @@ namespace UserManagement.Domain.IRepository.Roles
         Task InsertRoleAsync(Role role);
         Task UpdateRoleAsync(Role role);
         Task<IEnumerable<Role>> GetRole();
-        Task<Role> GetRoleById(Guid Id);
-        Task<bool> DeleteRole(Guid Id);
+        Task<Role> GetRoleById(Guid ExtId);
+        Task<bool> DeleteRole(Guid ExtId);
     }
 }

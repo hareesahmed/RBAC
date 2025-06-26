@@ -28,16 +28,16 @@ namespace UserManagement.Infrastructure.Repository.RolesPermissions
             VALUES (
                 @RoleId, @PermissionId, @GrantedAt, @GrantedBy
             )
-            RETURNING id;";
+            RETURNING ext_id;";
 
             using var connection = await _dbConnectionFactory.GetOpenConnectionAsync();
             return await connection.ExecuteScalarAsync<Guid>(sql, rolePermission);
         }
 
-        public async Task<IEnumerable<RolePermission>> GetByRoleIdAsync(Guid roleId)
+        public async Task<IEnumerable<RolePermission>> GetByRoleIdAsync(int roleId)
         {
             const string sql = @"
-            SELECT * FROM manage_users.role_permissions
+            SELECT role_id as RoleId, permission_id as PermissionId, granted_at as GrantedAt, granted_by as GrantedBy FROM manage_users.role_permissions
             WHERE role_id = @RoleId";
 
             using var connection = await _dbConnectionFactory.GetOpenConnectionAsync();

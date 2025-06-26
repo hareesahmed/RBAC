@@ -25,16 +25,16 @@ namespace UserManagement.Application.Users.Handlers
 		{
 			var user = new User
 			{
-				organization_id = request.OrganizationId,
+				OrganizationId = request.OrganizationId,
 				Username = request.Username,
 				Email = request.Email,
-				password_hash = request.PasswordHash,
+				PasswordHash = request.PasswordHash,
 				FirstName = request.FirstName,
 				LastName = request.LastName,
 				Phone = request.Phone,
 				AvatarUrl = request.AvatarUrl,
 				IsActive = true,
-				is_verified = false,
+				IsVerified = false,
 				CreatedBy = request.CreatedBy,
 				UpdatedBy = request.CreatedBy,
 				Preferences = request.Preferences

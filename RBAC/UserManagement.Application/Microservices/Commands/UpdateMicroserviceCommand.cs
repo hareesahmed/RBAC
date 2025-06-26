@@ -9,7 +9,7 @@ namespace UserManagement.Application.Microservices.Commands
 {
     public class UpdateMicroserviceCommand : IRequest<bool>
     {
-        public Guid Id { get; set; }
+        public Guid ExtId { get; set; }
         public string Name { get; set; } = string.Empty;
         public string Code { get; set; } = string.Empty;
         public string? Description { get; set; }

@@ -16,7 +16,7 @@ namespace UserManagement.Application.Organizations.QueryHandlers
         public GetOrganizationByIdQueryHandler(IOrganizationRepository repository) => _repository = repository;
 
         public async Task<Organization?> Handle(GetOrganizationByIdQuery request, CancellationToken cancellationToken) =>
-            await _repository.GetByIdOrganizationAsync(request.Id);
+            await _repository.GetByIdOrganizationAsync(request.ExtId);
     }
 
 }
