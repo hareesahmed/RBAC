@@ -12,7 +12,7 @@ namespace UserManagement.Application.Roles.Commands
         public Guid ExtId { get; set; }
         public DeleteRoleCommand(Guid ExtId)
         {
-            ExtId = ExtId;
+            this.ExtId = ExtId;
         }
     }
 }

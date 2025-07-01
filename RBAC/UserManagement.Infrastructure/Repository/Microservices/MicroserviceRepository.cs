@@ -10,11 +10,11 @@ using UserManagement.Domain.Models.Entity;
 
 namespace UserManagement.Infrastructure.Repository.Microservices
 {
-    public class MicroserviceRep : IMicroserviceRep
+    public class MicroserviceRepository : IMicroserviceRepository
     {
         private readonly DapperContext _dbConnectionFactory;
 
-        public MicroserviceRep(DapperContext dbConnectionFactory)
+        public MicroserviceRepository(DapperContext dbConnectionFactory)
         {
             _dbConnectionFactory = dbConnectionFactory;
         }

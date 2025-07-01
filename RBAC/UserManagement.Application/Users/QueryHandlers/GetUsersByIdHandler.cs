@@ -13,9 +13,9 @@ namespace UserManagement.Application.Users.QueryHandlers
 {
     public class GetUsersByIdHandler : IRequestHandler<GetUsersByIdQuery, User>
     {
-        private readonly IUsersRep _userRepo;
+        private readonly IUsersRepository _userRepo;
 
-        public GetUsersByIdHandler(IUsersRep userRepo)
+        public GetUsersByIdHandler(IUsersRepository userRepo)
         {
             _userRepo = userRepo;
         }

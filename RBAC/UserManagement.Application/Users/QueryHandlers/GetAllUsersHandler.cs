@@ -12,9 +12,9 @@ namespace UserManagement.Application.Users.QueryHandlers
 {
     public class GetAllUsersHandler : IRequestHandler<GetAllUsersQuery, IEnumerable<User>>
     {
-        private readonly IUsersRep _userRepo;
+        private readonly IUsersRepository _userRepo;
 
-        public GetAllUsersHandler(IUsersRep userRepo)
+        public GetAllUsersHandler(IUsersRepository userRepo)
         {
             _userRepo = userRepo;
         }

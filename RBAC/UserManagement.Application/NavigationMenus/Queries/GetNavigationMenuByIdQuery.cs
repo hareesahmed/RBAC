@@ -13,6 +13,6 @@ namespace UserManagement.Application.NavigationMenus.Queries
     {
         public Guid ExtId { get; set; }
 
-        public GetNavigationMenuByIdQuery(Guid ExtId) => ExtId = ExtId;
+        public GetNavigationMenuByIdQuery(Guid ExtId) => this.ExtId = ExtId;
     }
 }

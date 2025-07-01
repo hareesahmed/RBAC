@@ -10,12 +10,12 @@ using UserManagement.Domain.IRepository.Users;
 
 namespace UserManagement.Infrastructure.Repository.Users
 {
-    public class UsersRep : IUsersRep
+    public class UsersRepository : IUsersRepository
     {
         private readonly DapperContext _dbConnectionFactory;
         private readonly IHttpContextAccessor _httpContextAccessor;
 
-        public UsersRep(DapperContext dbConnectionFactory, IHttpContextAccessor httpContextAccessor)
+        public UsersRepository(DapperContext dbConnectionFactory, IHttpContextAccessor httpContextAccessor)
         {
             _dbConnectionFactory = dbConnectionFactory;
             _httpContextAccessor = httpContextAccessor;

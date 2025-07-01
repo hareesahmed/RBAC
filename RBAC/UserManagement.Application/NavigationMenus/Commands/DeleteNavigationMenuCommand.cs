@@ -11,6 +11,6 @@ namespace UserManagement.Application.NavigationMenus.Commands
     {
         public Guid ExtId { get; set; }
 
-        public DeleteNavigationMenuCommand(Guid ExtId) => ExtId = ExtId;
+        public DeleteNavigationMenuCommand(Guid ExtId) => this.ExtId = ExtId;
     }
 }

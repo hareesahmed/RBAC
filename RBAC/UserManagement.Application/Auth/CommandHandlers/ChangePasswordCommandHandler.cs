@@ -16,7 +16,7 @@ namespace UserManagement.Application.Auth.CommandHandlers
         private readonly IAuthRepository _userRepository;
 
         public ChangePasswordCommandHandler(IAuthRepository userRepository)
-        {
+        { 
             _userRepository = userRepository;
         }
 

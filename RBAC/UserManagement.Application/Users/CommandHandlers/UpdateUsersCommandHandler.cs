@@ -12,9 +12,9 @@ namespace UserManagement.Application.Users.Handlers
 {
     public class UpdateUsersCommandHandler : IRequestHandler<UpdateUsersCommand>
     {
-        private readonly IUsersRep _userRepo;
+        private readonly IUsersRepository _userRepo;
 
-        public UpdateUsersCommandHandler(IUsersRep userRepo)
+        public UpdateUsersCommandHandler(IUsersRepository userRepo)
         {
             _userRepo = userRepo;
         }

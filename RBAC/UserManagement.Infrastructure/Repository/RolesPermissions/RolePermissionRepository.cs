@@ -10,11 +10,11 @@ using UserManagement.Domain.Models.Entity;
 
 namespace UserManagement.Infrastructure.Repository.RolesPermissions
 {
-    public class RolePermissionRep : IRolePermissionRep
+    public class RolePermissionRepository : IRolePermissionRepository
     {
         private readonly DapperContext _dbConnectionFactory;
 
-        public RolePermissionRep(DapperContext dbConnectionFactory)
+        public RolePermissionRepository(DapperContext dbConnectionFactory)
         {
             _dbConnectionFactory = dbConnectionFactory;
         }

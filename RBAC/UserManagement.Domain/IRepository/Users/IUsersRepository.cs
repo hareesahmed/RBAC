@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace UserManagement.Domain.IRepository.Users
 {
-    public interface IUsersRep
+    public interface IUsersRepository
     {
         Task<Guid> CreateUsersAsync(User user);
         Task UpdateUsersAsync(User user);

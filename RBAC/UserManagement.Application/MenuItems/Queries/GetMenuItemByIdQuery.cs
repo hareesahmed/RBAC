@@ -15,7 +15,8 @@ namespace UserManagement.Application.MenuItems.Queries
 
         public GetMenuItemByIdQuery(Guid ExtId)
         {
-            ExtId = ExtId;
+            this.ExtId = ExtId;
         }
+
     }
 }
