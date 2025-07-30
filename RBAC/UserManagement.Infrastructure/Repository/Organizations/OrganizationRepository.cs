@@ -1,21 +1,18 @@
 ﻿using Dapper;
-using UserManagement.Domain.IRepository;
 using UserManagement.Domain.IRepository.Organizations;
 using UserManagement.Domain.Models.Entity;
 using UserManagement.Infrastructure.DbConnection;
 using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
 using System.Threading.Tasks;
 
 namespace UserManagement.Infrastructure.Repository.Organizations
 {
     public class OrganizationRepository : IOrganizationRepository
     {
-        private readonly DapperContext _connectionFactory;
+        private readonly DapperContext2 _connectionFactory;
 
-        public OrganizationRepository(DapperContext connectionFactory)
+        public OrganizationRepository(DapperContext2 connectionFactory)
         {
             _connectionFactory = connectionFactory;
         }
@@ -23,60 +20,93 @@ namespace UserManagement.Infrastructure.Repository.Organizations
         public async Task<IEnumerable<Organization>> GetAllOrganizationAsync()
         {
             using var connection = _connectionFactory.CreateConnection();
-            var query = "SELECT id as Id, ext_id AS ExtId, org_name AS Name, org_code AS Code, domain AS Domain, " +
-				"org_status AS Status, subscription_plan AS SubscriptionPlan, max_users AS MaxUsers, settings," +
-                " created_at AS CreatedAt, updated_at AS UpdatedAt, created_by AS CreatedBy, updated_by AS UpdatedBy" +
-                " FROM manage_users.organizations where is_deleted =false ORDER BY created_at DESC";
+            var query = @"
+                SELECT 
+                    id AS Id,
+                    ext_id AS ExtId,
+                    org_name AS Name,
+                    org_code AS Code,
+                    domain AS Domain,
+                    org_status AS Status,
+                    subscription_plan AS SubscriptionPlan,
+                    max_users AS MaxUsers,
+                    settings::text AS Settings,
+                    created_at AS CreatedAt,
+                    updated_at AS UpdatedAt,
+                    created_by AS CreatedBy,
+                    updated_by AS UpdatedBy
+                FROM manage_users.organizations 
+                WHERE is_deleted = false  and is_active=true
+                ORDER BY created_at DESC";
+
             return await connection.QueryAsync<Organization>(query);
         }
-        public async Task<Organization?> GetByIdOrganizationAsync(Guid ExtId)
+
+        public async Task<Organization?> GetByIdOrganizationAsync(Guid extId)
         {
             using var connection = _connectionFactory.CreateConnection();
-            var query = "SELECT id as Id, ext_id AS ExtId, org_name AS Name, org_code AS Code, domain AS Domain, " +
-				"org_status AS Status, subscription_plan AS SubscriptionPlan, max_users AS MaxUsers, settings," +
-				" created_at AS CreatedAt, updated_at AS UpdatedAt, created_by AS CreatedBy, updated_by AS UpdatedBy" +
-				" FROM FROM manage_users.organizations WHERE ext_id = @ExtId and is_deleted =false";
-            return await connection.QueryFirstOrDefaultAsync<Organization>(query, new {ExtId = ExtId });
+            var query = @"
+                SELECT 
+                    id AS Id,
+                    ext_id AS ExtId,
+                    org_name AS Name,
+                    org_code AS Code,
+                    domain AS Domain,
+                    org_status AS Status,
+                    subscription_plan AS SubscriptionPlan,
+                    max_users AS MaxUsers,
+                    settings::text AS Settings,
+                    created_at AS CreatedAt,
+                    updated_at AS UpdatedAt,
+                    created_by AS CreatedBy,
+                    updated_by AS UpdatedBy
+                FROM manage_users.organizations 
+                WHERE ext_id = @ExtId AND is_deleted = false and is_active=true";
+
+            return await connection.QueryFirstOrDefaultAsync<Organization>(query, new { ExtId = extId });
         }
+
         public async Task<Guid> CreateOrganizationAsync(Organization organization)
         {
             using var connection = _connectionFactory.CreateConnection();
+
             var query = @"
                 INSERT INTO manage_users.organizations 
-                (ext_id, org_name, org_code, domain, org_status, subscription_plan, max_users, settings, created_at, updated_at, created_by, updated_by)
+                (ext_id, org_name, org_code, domain, org_status, subscription_plan, max_users, settings, created_at, updated_at, created_by, updated_by,is_active)
                 VALUES 
-                (@ExtId, @Name, @Code, @Domain, @Status, @SubscriptionPlan, @MaxUsers, @Settings::jsonb, @CreatedAt, @UpdatedAt, @CreatedBy, @UpdatedBy)";
+                (@ExtId, @Name, @Code, @Domain, @Status, @SubscriptionPlan, @MaxUsers, @Settings::jsonb, @CreatedAt, @UpdatedAt, @CreatedBy, @UpdatedBy,@IsActive)";
 
-            organization.ExtId = Guid.NewGuid();
             var result = await connection.ExecuteAsync(query, organization);
             return result > 0 ? organization.ExtId : Guid.Empty;
         }
+
         public async Task<bool> UpdateOrganizationAsync(Organization organization)
         {
             using var connection = _connectionFactory.CreateConnection();
+
             var query = @"
-                    UPDATE manage_users.organizations SET 
-                        org_name = @Name,
-                        org_code = @Code,
-                        domain = @Domain,
-                        org_status = @Status,
-                        subscription_plan = @SubscriptionPlan,
-                        max_users = @MaxUsers,
-                        settings = @Settings::jsonb,
-                        UpdatedAt = @UpdatedAt,
-                        UpdatedBy = @UpdatedBy
-                    WHERE ext_id = @ExtId";
+                UPDATE manage_users.organizations SET 
+                    org_name = @Name,
+                    org_code = @Code,
+                    domain = @Domain,
+                    org_status = @Status,
+                    subscription_plan = @SubscriptionPlan,
+                    max_users = @MaxUsers,
+                    settings = @Settings::jsonb,
+                    updated_at = @UpdatedAt,
+                    updated_by = @UpdatedBy
+                WHERE ext_id = @ExtId";
+
             var result = await connection.ExecuteAsync(query, organization);
             return result > 0;
         }
-        public async Task<bool> DeleteOrganizationAsync(Guid ExtId)
+
+        public async Task<bool> DeleteOrganizationAsync(Guid extId)
         {
             using var connection = _connectionFactory.CreateConnection();
-            var query = "UPDATE manage_users.organizations SET is_deleted = true WHERE ext_id = @ExtId";
-            var result = await connection.ExecuteAsync(query, new {ExtId = ExtId });
+            var query = "UPDATE manage_users.organizations SET is_deleted = true,is_active=false WHERE ext_id = @ExtId";
+            var result = await connection.ExecuteAsync(query, new { ExtId = extId });
             return result > 0;
         }
-
-
     }
 }

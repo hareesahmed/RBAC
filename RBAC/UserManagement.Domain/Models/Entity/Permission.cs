@@ -32,6 +32,7 @@ namespace UserManagement.Domain.Models.Entity
         public string? Description { get; set; }
 
         public bool IsSystemPermission { get; set; } = false;
+        public bool IsActive { get; set; }=true;
 
         // Navigation properties
         [JsonIgnore]

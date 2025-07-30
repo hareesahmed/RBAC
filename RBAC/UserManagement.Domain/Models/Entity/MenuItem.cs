@@ -12,6 +12,7 @@ namespace UserManagement.Domain.Models.Entity
 {
     public class MenuItem : AuditableEntity
     {
+        public Guid ExtId { get; set; }
         public int? MenuId { get; set; }
 
         [JsonIgnore]
@@ -25,7 +26,5 @@ namespace UserManagement.Domain.Models.Entity
         public string BadgeText { get; set; }
         public string Metadata { get; set; } 
 
-    }
-
-   
+    }   
 }

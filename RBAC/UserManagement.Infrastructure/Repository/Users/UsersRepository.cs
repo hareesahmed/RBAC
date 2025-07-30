@@ -1,24 +1,27 @@
-﻿using MediatR;
-using Dapper;
+﻿using Dapper;
+using MediatR;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.Configuration;
 using Npgsql;
-using UserManagement.Domain.Models.Entity;
-using UserManagement.Infrastructure.DbConnection;
 using System.Text.Json;
 using UserManagement.Domain.IRepository.Users;
+using UserManagement.Domain.Models.Entity;
+using UserManagement.Domain.Models.Responses;
+using UserManagement.Infrastructure.DbConnection;
 
 namespace UserManagement.Infrastructure.Repository.Users
 {
-    public class UsersRep : IUsersRep
+    public class UsersRepository : IUsersRepository
     {
         private readonly DapperContext _dbConnectionFactory;
+        private readonly DapperContext2 _dbConnectionFactory2;
         private readonly IHttpContextAccessor _httpContextAccessor;
 
-        public UsersRep(DapperContext dbConnectionFactory, IHttpContextAccessor httpContextAccessor)
+        public UsersRepository(DapperContext dbConnectionFactory, IHttpContextAccessor httpContextAccessor,DapperContext2 dbConnectionFactory2)
         {
             _dbConnectionFactory = dbConnectionFactory;
             _httpContextAccessor = httpContextAccessor;
+            _dbConnectionFactory2 = dbConnectionFactory2;
         }
 
         public async Task<Guid> CreateUsersAsync(User user)
@@ -162,5 +165,16 @@ namespace UserManagement.Infrastructure.Repository.Users
         //    user.Id = newId;
         //    return user.Id;
         //}
+
+        public async Task<LoginDTO> GetLoginDetailsByUserIdAsync(Guid userId)
+        {
+            const string sql = "SELECT manage_users.get_user_login_details2(@UserId)";
+
+            using var connection = await _dbConnectionFactory.GetOpenConnectionAsync();
+
+            var json = await connection.ExecuteScalarAsync<string>(sql, new { UserId = userId });
+
+            return Newtonsoft.Json.JsonConvert.DeserializeObject<LoginDTO>(json);
+        }
     }
 }

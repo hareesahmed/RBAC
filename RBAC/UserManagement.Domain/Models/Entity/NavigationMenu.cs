@@ -10,7 +10,8 @@ namespace UserManagement.Domain.Models.Entity
 {
     public class NavigationMenu : AuditableEntity
     {
-
+        public Guid ExtId { get; set; }
+        public int Id { get; set; }
         public int OrganizationId { get; set; }
         public string Name { get; set; }
 

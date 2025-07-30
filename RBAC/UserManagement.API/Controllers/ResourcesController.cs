@@ -8,7 +8,7 @@ using UserManagement.Application.Resources.Queries;
 
 namespace UserManagement.API.Controllers
 {
-    [Route("api/[controller]")]
+    [Route("api/v1/[controller]")]
     [ApiController]
     public class ResourcesController : ControllerBase
     {

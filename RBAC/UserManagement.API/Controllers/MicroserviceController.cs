@@ -6,7 +6,7 @@ using UserManagement.Application.Microservices.Queries;
 namespace UserManagement.API.Controllers
 {
     [ApiController]
-    [Route("api/[controller]")]
+    [Route("api/v1/[controller]")]
     [Tags("Service URL")]
     public class MicroserviceController : ControllerBase
     {
@@ -61,7 +61,5 @@ namespace UserManagement.API.Controllers
             var result = await _mediator.Send(new DeleteMicroserviceCommand(ExtId));
             return Ok(new { Success = result });
         }
-
-
     }
 }

@@ -30,6 +30,7 @@ namespace UserManagement.Application.Organizations.CommandHandlers
                 SubscriptionPlan = request.SubscriptionPlan,
                 MaxUsers = request.MaxUsers,
                 Settings = request.Settings,
+                IsActive = true,
                 CreatedAt = DateTime.UtcNow,
                 UpdatedAt = DateTime.UtcNow
             };

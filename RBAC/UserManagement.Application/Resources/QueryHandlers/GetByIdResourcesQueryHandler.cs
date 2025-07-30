@@ -19,6 +19,6 @@ namespace UserManagement.Application.Resources.QueryHandlers
             _resourcesRepository = resourcesRepository;
         }
         public async Task<Resource?> Handle(GetByIdResourcesQuery request, CancellationToken cancellationToken) =>
-            await _resourcesRepository.GetByIdResourcesAsync(request.ExtId);
+            await _resourcesRepository.GetByIdResourceAsync(request.ExtId);
     }
 }

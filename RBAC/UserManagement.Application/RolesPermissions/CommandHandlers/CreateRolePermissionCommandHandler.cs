@@ -12,9 +12,9 @@ namespace UserManagement.Application.RolesPermissions.CommandHandlers
 {
     public class CreateRolePermissionCommandHandler : IRequestHandler<CreateRolePermissionCommand, Guid>
     {
-        private readonly IRolePermissionRep _repository;
+        private readonly IRolePermissionRepository _repository;
 
-        public CreateRolePermissionCommandHandler(IRolePermissionRep repository)
+        public CreateRolePermissionCommandHandler(IRolePermissionRepository repository)
         {
             _repository = repository;
         }

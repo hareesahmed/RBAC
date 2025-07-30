@@ -12,9 +12,9 @@ namespace UserManagement.Application.Microservices.CommandHandlers
 {
     public class CreateMicroserviceCommandHandler : IRequestHandler<CreateMicroserviceCommand, Guid>
     {
-        private readonly IMicroserviceRep _repository;
+        private readonly IMicroserviceRepository _repository;
 
-        public CreateMicroserviceCommandHandler(IMicroserviceRep repository)
+        public CreateMicroserviceCommandHandler(IMicroserviceRepository repository)
         {
             _repository = repository;
         }

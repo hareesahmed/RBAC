@@ -8,7 +8,7 @@ using System.Net;
 
 namespace UserManagement.API.Controllers
 {
-    [Route("api/[controller]")]
+    [Route("api/v1/[controller]")]
     [ApiController]
     public class OrganizationsController : ControllerBase
     {
@@ -20,8 +20,6 @@ namespace UserManagement.API.Controllers
             _mediator = mediator;
             _logger = logger;
         }
-
-
 
         [HttpGet]
         public async Task<IActionResult> GetAllOrganizations()
@@ -40,7 +38,7 @@ namespace UserManagement.API.Controllers
         public async Task<IActionResult> CreateOrganizations([FromBody] CreateOrganizationCommand command)
         {
             var id = await _mediator.Send(command);
-            return CreatedAtAction(nameof(GetByIdOrganizations), (id), new { Message = "Organizations Created Successfully.", Id = id });
+            return StatusCode(StatusCodes.Status201Created, id);
         }
 
         [HttpPut("{ExtId}")]

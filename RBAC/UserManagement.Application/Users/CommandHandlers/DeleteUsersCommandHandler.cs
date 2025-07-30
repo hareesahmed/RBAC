@@ -12,9 +12,9 @@ namespace UserManagement.Application.Users.Handlers
 {
     public class DeleteUsersCommandHandler : IRequestHandler<DeleteUserCommand>
     {
-        private readonly IUsersRep _userRepo;
+        private readonly IUsersRepository _userRepo;
 
-        public DeleteUsersCommandHandler(IUsersRep userRepo)
+        public DeleteUsersCommandHandler(IUsersRepository userRepo)
         {
             _userRepo = userRepo;
         }

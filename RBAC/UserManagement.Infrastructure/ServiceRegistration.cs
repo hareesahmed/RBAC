@@ -47,13 +47,14 @@ namespace UserManagement.Infrastructure
             services.AddScoped<IOrganizationRepository, OrganizationRepository>();
             services.AddScoped<IPermissionRepository, PermissionRepository>();
             services.AddScoped<IResourcesRepository, ResourcesRepository>();
-            services.AddScoped<IUsersRep, UsersRep>();
-            services.AddScoped<IRolePermissionRep, RolePermissionRep>();
-            services.AddScoped<IMicroserviceRep, MicroserviceRep>();
+            services.AddScoped<IUsersRepository, UsersRepository>();
+            services.AddScoped<IRolePermissionRepository, RolePermissionRepository>();
+            services.AddScoped<IMicroserviceRepository, MicroserviceRepository>();
             services.AddScoped<INavigationMenuRepository, NavigationMenuRepository>();
             services.AddScoped<IScreenRepository, ScreenRepository>();
             services.AddScoped<IScreenActionRepository, ScreenActionRepository>();
             services.AddSingleton<DapperContext>();
+            services.AddSingleton<DapperContext2>();
         }
     }
 }

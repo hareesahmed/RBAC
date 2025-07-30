@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace UserManagement.Domain.IRepository.RolesPermissions
 {
-    public interface IRolePermissionRep
+    public interface IRolePermissionRepository
     {
         Task<Guid> CreateRolePermissionAsync(RolePermission rolePermission);
         Task<IEnumerable<RolePermission>> GetByRoleIdAsync(int roleId);

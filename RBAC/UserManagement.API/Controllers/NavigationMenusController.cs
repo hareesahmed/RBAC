@@ -7,7 +7,7 @@ using UserManagement.Domain.Models.Entity;
 
 namespace UserManagement.API.Controllers
 {
-    [Route("api/[controller]")]
+    [Route("api/v1/[controller]")]
     [ApiController]
     public class NavigationMenusController : ControllerBase
     {
@@ -41,7 +41,7 @@ namespace UserManagement.API.Controllers
         public async Task<ActionResult<Guid>> Create(CreateNavigationMenuCommand command)
         {
             var id = await _mediator.Send(command);
-            return CreatedAtAction(nameof(GetById), (id), id);
+            return StatusCode(StatusCodes.Status201Created, id);
         }
 
         [HttpPut("{ExtId}")]

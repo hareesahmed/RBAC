@@ -11,9 +11,9 @@ namespace UserManagement.Application.Microservices.CommandHandlers
 {
     public class UpdateMicroserviceCommandHandler : IRequestHandler<UpdateMicroserviceCommand, bool>
     {
-        private readonly IMicroserviceRep _repository;
+        private readonly IMicroserviceRepository _repository;
 
-        public UpdateMicroserviceCommandHandler(IMicroserviceRep repository)
+        public UpdateMicroserviceCommandHandler(IMicroserviceRepository repository)
         {
             _repository = repository;
         }

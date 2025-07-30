@@ -10,7 +10,7 @@ using UserManagement.Domain.Models.Entity;
 namespace UserManagement.API.Controllers
 {
     [ApiController]
-    [Route("api/menu-items")]
+    [Route("api/v1/menu-items")]
     public class MenuItemsController : ControllerBase
     {
         private readonly IMediator _mediator;

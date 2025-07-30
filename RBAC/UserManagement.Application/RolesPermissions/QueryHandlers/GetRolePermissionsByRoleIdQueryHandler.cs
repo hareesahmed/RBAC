@@ -12,9 +12,9 @@ namespace UserManagement.Application.RolesPermissions.QueryHandlers
 {
     public class GetRolePermissionsByRoleIdQueryHandler : IRequestHandler<GetRolePermissionsByRoleIdQuery, IEnumerable<RolePermission>>
     {
-        private readonly IRolePermissionRep _repository;
+        private readonly IRolePermissionRepository _repository;
 
-        public GetRolePermissionsByRoleIdQueryHandler(IRolePermissionRep repository)
+        public GetRolePermissionsByRoleIdQueryHandler(IRolePermissionRepository repository)
         {
             _repository = repository;
         }

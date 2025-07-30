@@ -12,9 +12,9 @@ namespace UserManagement.Application.Microservices.QueryHandlers
 {
     public class GetMicroserviceByIdQueryHandler : IRequestHandler<GetMicroserviceByIdQuery, Microservice?>
     {
-        private readonly IMicroserviceRep _repository;
+        private readonly IMicroserviceRepository _repository;
 
-        public GetMicroserviceByIdQueryHandler(IMicroserviceRep repository)
+        public GetMicroserviceByIdQueryHandler(IMicroserviceRepository repository)
         {
             _repository = repository;
         }

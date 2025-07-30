@@ -11,9 +11,9 @@ namespace UserManagement.Application.Microservices.Commands
     {
         public Guid ExtId { get; }
 
-        public DeleteMicroserviceCommand(Guid ExtId)
+        public DeleteMicroserviceCommand(Guid extId)
         {
-            ExtId = ExtId;
+            ExtId = extId;
         }
     }
 

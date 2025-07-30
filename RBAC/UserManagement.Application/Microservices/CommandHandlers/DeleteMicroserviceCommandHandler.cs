@@ -11,9 +11,9 @@ namespace UserManagement.Application.Microservices.CommandHandlers
 {
     public class DeleteMicroserviceCommandHandler : IRequestHandler<DeleteMicroserviceCommand, bool>
     {
-        private readonly IMicroserviceRep _repository;
+        private readonly IMicroserviceRepository _repository;
 
-        public DeleteMicroserviceCommandHandler(IMicroserviceRep repository)
+        public DeleteMicroserviceCommandHandler(IMicroserviceRepository repository)
         {
             _repository = repository;
         }

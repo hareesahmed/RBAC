@@ -20,19 +20,6 @@ namespace Shared.Middleware.ExceptionMiddleware.GlobalExceptionMiddleware
             _logger = logger;
         }
 
-        //public async Task InvokeAsync(HttpContext context)
-        //{
-        //    try
-        //    {
-        //        await _next(context);
-        //    }
-        //    catch (Exception ex)
-        //    {
-        //        _logger.LogError(ex, "An unhandled exception occurred.");
-        //        await HandleExceptionAsync(context, ex);
-        //    }
-        //}
-      
         public async Task InvokeAsync(HttpContext context)
         {
             try
@@ -52,6 +39,7 @@ namespace Shared.Middleware.ExceptionMiddleware.GlobalExceptionMiddleware
                 await HandleGenericExceptionAsync(context, ex);
             }
         }
+
        
         private static async Task HandleValidationExceptionAsync(HttpContext context, Exception exception)
         {

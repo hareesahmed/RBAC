@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace UserManagement.Domain.IRepository.Microservices
 {
-    public interface IMicroserviceRep
+    public interface IMicroserviceRepository
     {
         Task AddMicroserviceAsync(Microservice microservice);
         Task<List<Microservice>> GetAllMicroserviceAsync();

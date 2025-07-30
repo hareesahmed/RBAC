@@ -44,6 +44,7 @@ namespace UserManagement.Domain.Models.Entity
 
         [Required]
         public string Metadata { get; set; } = "{}";       
+        public bool IsActive { get; set; } = true;
 
         // Navigation properties
         [JsonIgnore]

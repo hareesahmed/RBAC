@@ -14,9 +14,9 @@ namespace UserManagement.Application.Users.Handlers
 {
 	public class CreateUserCommandHandler : IRequestHandler<CreateUsersCommand, Guid>
 	{
-		private readonly IUsersRep _userRepo;
+		private readonly IUsersRepository _userRepo;
 
-		public CreateUserCommandHandler(IUsersRep userRepo)
+		public CreateUserCommandHandler(IUsersRepository userRepo)
 		{
 			_userRepo = userRepo;
 		}
