@@ -55,7 +55,6 @@ namespace UserManagement.Application.Auth.CommandHandlers
                 AssignedAt = DateTime.UtcNow,
                 AssignedBy = null,
                 ExpiresAt = null,
-                IsActive = true,
                 AssignmentContext = "{}",
                 IsDeleted = false,
                 DeletedAt = null

@@ -8,7 +8,7 @@ namespace UserManagement.API.Controllers
 {
     [ApiController]
     [Tags("Role")]
-    [Route("api/[controller]")]
+    [Route("api/v1/[controller]")]
     public class RoleController : ControllerBase
     {
         private readonly IMediator _mediator;

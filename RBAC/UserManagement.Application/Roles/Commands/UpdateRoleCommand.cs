@@ -18,6 +18,6 @@ namespace UserManagement.Application.Roles.Commands
         public bool IsActive { get; set; } = true;
         public bool IsSystemRole { get; set; } = false;
         public int? ParentRoleId { get; set; }
-        public int? CreatedBy { get; set; }
+        public int? UpdatedBy { get; set; }
     }
 }

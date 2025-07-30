@@ -34,8 +34,7 @@ namespace UserManagement.Application.Screens.CommandHandlers
                 IsMenuItem = request.IsMenuItem,
                 IsActive = request.IsActive,
                 Metadata = request.Metadata,
-                CreatedAt = request.CreatedAt,
-                UpdatedAt = DateTime.UtcNow
+                UpdatedBy=request.UpdatedBy
             };
             return await _repository.UpdateScreensAsync(entity);
         }

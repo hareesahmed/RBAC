@@ -24,8 +24,7 @@ namespace UserManagement.Application.Screens.Commands
         public bool IsMenuItem { get; set; } = true;
         public bool IsActive { get; set; } = true;
         public string Metadata { get; set; } = "{}";
-        public DateTime CreatedAt { get; set; }
-
+        public int? UpdatedBy { get; set; }
     }
 
 }

@@ -19,11 +19,9 @@ namespace UserManagement.Domain.Models.Entity
         [Required]
         public DateTime AssignedAt { get; set; }
 
-        public Guid? AssignedBy { get; set; }
+        public int? AssignedBy { get; set; }
 
         public DateTime? ExpiresAt { get; set; }
-
-        public bool IsActive { get; set; } = true;
 
         [Required]
         public string AssignmentContext { get; set; } = "{}";

@@ -53,7 +53,8 @@ namespace UserManagement.Infrastructure.Repository
                                     is_dangerous=@IsDangerous,
                                     requires_confirmation=@RequiresConfirmation,
                                     sort_order=@SortOrder,is_active=@IsActive,
-                                    CreatedAt= @CreatedAt,UpdatedAt=@UpdatedAt where id=@Id";
+                                     updated_by=@UpdatedBy,updated_at=@UpdatedAt WHERE ext_id = @ExtId";
+
             var result = await connection.ExecuteAsync(query, screenAction);
             return result > 0;
         }
@@ -61,7 +62,7 @@ namespace UserManagement.Infrastructure.Repository
         public async Task<bool> DeleteScreenActionsAsync(Guid ExtId)
         {
             using var connection = _connectionFactory.CreateConnection();
-            var query = @"Update manage_users.screen_actions Set is_deleted=true where id=@Id";
+            var query = @"Update manage_users.screen_actions Set is_deleted=true WHERE ext_id = @ExtId";
             var result= await connection.ExecuteAsync(query, new {ExtId = ExtId });
             return result > 0;
         }

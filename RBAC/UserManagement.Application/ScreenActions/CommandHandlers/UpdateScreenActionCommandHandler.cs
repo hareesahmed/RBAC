@@ -32,8 +32,7 @@ namespace UserManagement.Application.ScreenActions.CommandHandlers
                 RequiresConfirmation = request.RequiresConfirmation,
                 SortOrder = request.SortOrder,
                 IsActive = request.IsActive,
-                CreatedAt = DateTime.UtcNow,
-                UpdatedAt = DateTime.UtcNow
+                UpdatedBy = request.UpdatedBy // or updated_by, if preferred
             };
             return await _repository.UpdateScreenActionsAsync(entity);
         }

@@ -22,9 +22,7 @@ namespace UserManagement.Application.ScreenActions.Commands
         public bool RequiresConfirmation { get; set; } = false;
         public int SortOrder { get; set; } = 0;
         public bool IsActive { get; set; } = true;
-        public DateTime CreatedAt { get; set; }
-        public DateTime UpdatedAt { get; set; }
-
+        public int? UpdatedBy { get; set; }
     }
 
 }

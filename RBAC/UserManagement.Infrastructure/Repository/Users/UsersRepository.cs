@@ -33,7 +33,7 @@ namespace UserManagement.Infrastructure.Repository.Users
                 is_verified, preferences, created_by, updated_by
             )
             VALUES (
-                @OrganizationId, @Username, @Email, @password_hash,
+                @OrganizationId, @Username, @Email, @PasswordHash,
                 @FirstName, @LastName, @Phone, @AvatarUrl, @IsActive,
                 @IsVerified, @Preferences::jsonb, @CreatedBy, @UpdatedBy
             )

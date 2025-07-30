@@ -9,7 +9,7 @@ using UserManagement.Application.RolesPermissions.Queries;
 namespace UserManagement.API.Controllers
 {
     [ApiController]
-    [Route("api/[controller]")]
+    [Route("api/v1/[controller]")]
     public class RolePermissionsController : ControllerBase
     {
         private readonly IMediator _mediator;

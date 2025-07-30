@@ -8,7 +8,7 @@ using UserManagement.Application.Screens.Queries;
 
 namespace UserManagement.API.Controllers
 {
-    [Route("api/[controller]")]
+    [Route("api/v1/[controller]")]
     [ApiController]
     public class ScreenActionController : ControllerBase
     {
@@ -35,7 +35,7 @@ namespace UserManagement.API.Controllers
         public async Task<IActionResult> CreateScreenAction([FromBody] CreateScreenActionCommand command)
         {
             var id = await _mediator.Send(command);
-            return CreatedAtAction(nameof(GetByIdScreenAction), (id), new { Message = "ScreenAction Created Successfully.", Id = id });
+            return StatusCode(StatusCodes.Status201Created, id);
         }
 
         [HttpPut("{ExtId}")]

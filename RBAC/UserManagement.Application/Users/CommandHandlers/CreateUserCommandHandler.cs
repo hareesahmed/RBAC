@@ -25,7 +25,8 @@ namespace UserManagement.Application.Users.Handlers
 		{
 			var user = new User
 			{
-				OrganizationId = request.OrganizationId,
+                ExtId = Guid.NewGuid(),
+                OrganizationId = request.OrganizationId,
 				Username = request.Username,
 				Email = request.Email,
 				PasswordHash = request.PasswordHash,

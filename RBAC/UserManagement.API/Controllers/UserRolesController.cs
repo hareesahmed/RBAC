@@ -5,20 +5,20 @@
 //using UserManagement.Application.Roles.Commands;
 //using UserManagement.Application.UserRoles.Commands;
 
-//namespace UserManagement.API.Controllers
-//{
-//    [Route("api/[controller]")]
-//    [Tags("User Roles")]
-//    [ApiController]
-//    public class UserRolesController : ControllerBase
-//    {
-//        private readonly IMediator _mediator;
-//        private readonly ILogger<UsersController> _logger;
-//        public UserRolesController(IMediator mediator, ILogger<UsersController> logger)
-//        {
-//            _mediator = mediator;
-//            _logger = logger;
-//        }
+namespace UserManagement.API.Controllers
+{
+    [Route("api/v1/[controller]")]
+    [Tags("User Roles")]
+    [ApiController]
+    public class UserRolesController : ControllerBase
+    {
+        private readonly IMediator _mediator;
+        private readonly ILogger<UsersController> _logger;
+        public UserRolesController(IMediator mediator, ILogger<UsersController> logger)
+        {
+            _mediator = mediator;
+            _logger = logger;
+        }
 
 //        [HttpGet("{ExtId}")]
 //        public async Task<IActionResult> GetUserRoleById(Guid ExtId)
@@ -31,13 +31,14 @@
 //            return Ok(result);
 //        }
 
-//        [HttpPost]
-//        public async Task<IActionResult> CreateUserRole([FromBody] CreateUserRoleCommand command)
-//        {
-//            var userRoleId = await _mediator.Send(command);
-//            _logger.LogInformation("User Role created successfully with ID: {UserRoleId}", userRoleId);
-//            return CreatedAtAction(nameof(CreateUserRole), new { id = userRoleId }, new { id = userRoleId });
-//        }
+        [HttpPost]
+        public async Task<IActionResult> CreateUserRole([FromBody] CreateUserRoleCommand command)
+        {
+            var userRoleId = await _mediator.Send(command);
+            _logger.LogInformation("User Role created successfully with ID: {UserRoleId}", userRoleId);
+            return CreatedAtAction(nameof(CreateUserRole), new { id = userRoleId }, new { id = userRoleId });
+
+        }
 
 //        [HttpDelete("{ExtId}")]
 //        public async Task<IActionResult> DeleteUserRole(Guid ExtId)

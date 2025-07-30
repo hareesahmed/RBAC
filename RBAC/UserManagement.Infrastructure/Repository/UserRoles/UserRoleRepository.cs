@@ -29,7 +29,6 @@ namespace UserManagement.Infrastructure.Repository.UserRoles
                     assigned_at As AssignedAt, 
                     assigned_by As AssignedBy, 
                     expires_at As ExpiresAt, 
-                    is_active As IsActive, 
                     assignment_context As AssignmentContext, 
                     is_deleted AS IsDeleted
                 FROM manage_users.user_roles WHERE ext_id = @ExtId";
@@ -42,11 +41,11 @@ namespace UserManagement.Infrastructure.Repository.UserRoles
             var insertUserRoles = @"
                      INSERT INTO manage_users.user_roles (
                          ext_id, user_id, role_id, assigned_at, assigned_by, expires_at,
-                         is_active, assignment_context
+                        assignment_context
                      )
                      VALUES (
                          @ExtId, @UserId, @RoleId, @AssignedAt, @AssignedBy, @ExpiresAt,
-                         @IsActive, @AssignmentContext :: jsonb
+                          @AssignmentContext :: jsonb
                      )";
 
           await _dbConnection.ExecuteAsync(insertUserRoles, userRole);

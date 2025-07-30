@@ -32,8 +32,7 @@ namespace UserManagement.Application.Roles.CommandHandlers
                 IsActive = request.IsActive,
                 IsSystemRole = request.IsSystemRole,
                 ParentRoleId = request.ParentRoleId,
-                UpdatedAt = DateTime.UtcNow,
-                UpdatedBy = request.CreatedBy // or updated_by, if preferred
+                UpdatedBy = request.UpdatedBy // or updated_by, if preferred
             };
 
             await _roleRepository.UpdateRoleAsync(updatedRole);

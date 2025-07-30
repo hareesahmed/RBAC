@@ -63,8 +63,8 @@ namespace UserManagement.Infrastructure.Repository
               is_menu_item=@IsMenuItem,
               is_active=@IsActive,   
               metadata=@Metadata::jsonb,
-              UpdatedAt = @UpdatedAt,
-              UpdatedBy = @UpdatedBy
+              updated_at = @UpdatedAt,
+             updated_by = @UpdatedBy
             WHERE ext_id = @ExtId";
             var result = await connection.ExecuteAsync(query, screen);
             return result > 0;

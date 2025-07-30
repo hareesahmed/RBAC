@@ -59,7 +59,7 @@ namespace UserManagement.Infrastructure.Repository.Roles
                     updated_at AS updated_at, 
                     created_by AS created_by, 
                     updated_by AS updated_by
-                FROM manage_users.roles WHERE ExtId= @ExtId";
+                FROM manage_users.roles WHERE ext_id= @ExtId";
 
             return await _dbConnection.QueryFirstOrDefaultAsync<Role>(sql, new {ExtId = ExtId });
         }
@@ -85,7 +85,7 @@ namespace UserManagement.Infrastructure.Repository.Roles
         {
             var sql = @"
                      UPDATE manage_users.roles SET
-                         OrganizationId = @OrganizationId,
+                         organization_id = @OrganizationId,
                          role_name = @Name,
                          role_code = @Code,
                          description = @Description,
@@ -93,8 +93,8 @@ namespace UserManagement.Infrastructure.Repository.Roles
                          is_active = @IsActive,
                          is_system_role = @IsSystemRole,
                          parent_role_id = @ParentRoleId,
-                         UpdatedAt = @UpdatedAt,
-                         UpdatedBy = @UpdatedBy
+                         updated_at = @UpdatedAt,
+                         updated_by = @UpdatedBy
                      WHERE ext_id = @ExtId";
 
             await _dbConnection.ExecuteAsync(sql, role);

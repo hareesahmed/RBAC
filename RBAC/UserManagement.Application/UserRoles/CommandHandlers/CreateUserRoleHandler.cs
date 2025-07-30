@@ -27,7 +27,6 @@ namespace UserManagement.Application.UserRoles.CommandHandlers
                 ExtId = Guid.NewGuid(),
                 UserId = request.UserId,
                 RoleId = request.RoleId,
-                IsActive = request.IsActive,
                 ExpiresAt = DateTime.UtcNow,
                 AssignedAt = DateTime.UtcNow,
                 AssignedBy = request.AssignedBy,
