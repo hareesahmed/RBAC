@@ -1,15 +1,8 @@
-﻿using Core.Application.BusinessTypes.Queries;
-using Core.Application.Contact.Queries;
-using Core.Domain.IRepository.BusinessTypes;
+﻿using Core.Application.Contact.Queries;
 using Core.Domain.IRepository.Contact;
 using Core.Domain.Models.Common;
 using Core.Domain.Models.Entity;
 using MediatR;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Core.Application.Contact.QueryHandler
 {

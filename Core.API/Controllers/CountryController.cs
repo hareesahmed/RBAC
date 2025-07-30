@@ -1,6 +1,4 @@
-﻿using Core.Application.Contact.Command;
-using Core.Application.Contact.Queries;
-using Core.Application.Countries.Command;
+﻿using Core.Application.Countries.Command;
 using Core.Application.Countries.Queries;
 using Core.Domain.Models.Common;
 using Core.Domain.Models.Entity;

@@ -1,11 +1,8 @@
-﻿using Core.Application.BusinessTypes.Command;
-using Core.Application.BusinessTypes.Queries;
-using Core.Application.Cities.Command;
+﻿using Core.Application.Cities.Command;
 using Core.Application.Cities.Queries;
 using Core.Domain.Models.Common;
 using Core.Domain.Models.Entity;
 using MediatR;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Core.API.Controllers
