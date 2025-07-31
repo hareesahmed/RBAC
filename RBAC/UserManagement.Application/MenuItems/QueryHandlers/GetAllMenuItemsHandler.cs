@@ -7,21 +7,43 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using UserManagement.Domain.Models.Common;
 
 namespace UserManagement.Application.MenuItems.QueryHandlers
 {
-    public class GetAllMenuItemsHandler : IRequestHandler<GetAllMenuItemsQuery, IEnumerable<MenuItem>>
+    public class GetAllMenuItemsQueryHandler : IRequestHandler<GetAllMenuItemsQuery, ResponseEntity<IEnumerable<MenuItem>>>
     {
-        private readonly IMenuItemRepository _repo;
+        private readonly IMenuItemRepository _repository;
 
-        public GetAllMenuItemsHandler(IMenuItemRepository repo)
+        public GetAllMenuItemsQueryHandler(IMenuItemRepository repository)
         {
-            _repo = repo;
+            _repository = repository;
         }
 
-        public async Task<IEnumerable<MenuItem>> Handle(GetAllMenuItemsQuery request, CancellationToken cancellationToken)
+        public async Task<ResponseEntity<IEnumerable<MenuItem>>> Handle(GetAllMenuItemsQuery request, CancellationToken cancellationToken)
         {
-            return await _repo.GetAllAsync();
+            try
+            {
+                var result = await _repository.GetAllAsync();
+
+                return new ResponseEntity<IEnumerable<MenuItem>>
+                {
+                    Result = result,
+                    StatusCode = 200,
+                    Success = true,
+                    Message = "Menu items retrieved successfully"
+                };
+            }
+            catch (Exception ex)
+            {
+                return new ResponseEntity<IEnumerable<MenuItem>>
+                {
+                    Result = null,
+                    StatusCode = 500,
+                    Success = false,
+                    Message = $"Error retrieving menu items: {ex.Message}"
+                };
+            }
         }
     }
 }

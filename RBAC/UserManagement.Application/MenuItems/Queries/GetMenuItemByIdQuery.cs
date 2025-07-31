@@ -5,11 +5,17 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using UserManagement.Domain.Models.Common;
 
 namespace UserManagement.Application.MenuItems.Queries
 {
-    public class GetMenuItemByIdQuery : IRequest<MenuItem>
+    public class GetMenuItemByExtIdQuery : IRequest<ResponseEntity<MenuItem>>
     {
-        public Guid Id { get; set; }
+        public Guid ExtId { get; set; }
+
+        public GetMenuItemByExtIdQuery(Guid extId)
+        {
+            ExtId = extId;
+        }
     }
 }

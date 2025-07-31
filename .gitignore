@@ -26,3 +26,11 @@
 /RBAC/UserManagement.Application/bin/Debug/net6.0
 /RBAC/UserManagement.Domain/bin/Debug/net6.0
 /RBAC/UserManagement.Infrastructure/bin/Debug/net6.0
+/RBAC/.vs/AwalERP/CopilotIndices/17.14.878.3237
+
+# Ignore Visual Studio folders
+.vs/
+
+# Ignore all bin and obj folders across all projects
+**/bin/
+**/obj/

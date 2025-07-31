@@ -7,6 +7,7 @@ using UserManagement.Domain.Models.Entity;
 using UserManagement.Infrastructure.DbConnection;
 using System.Text.Json;
 using UserManagement.Domain.IRepository.Users;
+using UserManagement.Domain.Models.Responses;
 
 namespace UserManagement.Infrastructure.Repository.Users
 {
@@ -48,7 +49,7 @@ namespace UserManagement.Infrastructure.Repository.Users
                 user.AvatarUrl,
                 user.IsActive,
                 user.is_verified,
-                Preferences = JsonSerializer.Serialize(user.Preferences),
+                Preferences = System.Text.Json.JsonSerializer.Serialize(user.Preferences),
                 user.CreatedBy,
                 user.UpdatedBy
             };
@@ -163,5 +164,26 @@ namespace UserManagement.Infrastructure.Repository.Users
         //    user.Id = newId;
         //    return user.Id;
         //}
+
+        public async Task<LoginDTO> GetLoginDetailsByUserIdAsync(Guid userId)
+        {
+            const string sql = "SELECT manage_users.get_user_login_details(@UserId)";
+
+            using var connection = await _dbConnectionFactory.GetOpenConnectionAsync();
+
+            var json = await connection.ExecuteScalarAsync<string>(sql, new { UserId = userId });
+
+            return Newtonsoft.Json.JsonConvert.DeserializeObject<LoginDTO>(json);
+        }
+        public async Task<LoginDTO2> GetLoginDetailsByUserIdAsync2(Guid userId)
+        {
+            const string sql = "SELECT manage_users.get_user_login_details2(@UserId)";
+
+            using var connection = await _dbConnectionFactory.GetOpenConnectionAsync();
+
+            var json = await connection.ExecuteScalarAsync<string>(sql, new { UserId = userId });
+
+            return Newtonsoft.Json.JsonConvert.DeserializeObject<LoginDTO2>(json);
+        }
     }
 }

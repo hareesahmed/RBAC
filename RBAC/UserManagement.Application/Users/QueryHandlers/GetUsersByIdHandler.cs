@@ -5,7 +5,6 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using UserManagement.Application.Users.Queries;
-using MediatR;
 using UserManagement.Domain.IRepository.Users;
 using UserManagement.Domain.Models.Entity;
 

@@ -23,74 +23,70 @@ namespace UserManagement.Infrastructure.Repository.MenuItems
         public async Task<IEnumerable<MenuItem>> GetAllAsync()
         {
             var sql = @"
-                SELECT 
-                    id,
-                    menu_id,
-                    screen_id,
-                    parent_item_id,
-                    title,
-                    icon,
-                    sort_order,
-                    is_active,
-                    is_separator,
-                    external_url,
-                    badge_text,
-                    metadata,
-                    created_at,
-                    updated_at
-                FROM manage_users.menu_items
-                WHERE is_active = true and is_deleted = false
-                ORDER BY sort_order;
-            ";
+            SELECT 
+                id, ext_id, menu_id, screen_id, parent_item_id,
+                title, icon, sort_order, is_separator,
+                external_url, badge_text, metadata,
+                is_active, is_deleted,
+                created_by, created_at,
+                updated_by, updated_at
+            FROM manage_users.menu_items
+            WHERE is_active = true AND is_deleted = false;
+        ";
+
             return await _db.QueryAsync<MenuItem>(sql);
         }
 
-        public async Task<MenuItem> GetByIdAsync(Guid id)
+        public async Task<MenuItem> GetByExtIdAsync(Guid extId)
         {
             var sql = @"
-                SELECT 
-                    id,
-                    menu_id,
-                    screen_id,
-                    parent_item_id,
-                    title,
-                    icon,
-                    sort_order,
-                    is_active,
-                    is_separator,
-                    external_url,
-                    badge_text,
-                    metadata,
-                    created_at,
-                    updated_at
-                FROM manage_users.menu_items
-                WHERE id = @Id AND is_active = true and is_deleted = false;
-            ";
-
-            return await _db.QueryFirstOrDefaultAsync<MenuItem>(sql, new { Id = id });
-        }
-        public async Task<Guid> CreateAsync(MenuItem item)
-        {
-            var sql = @"
-            INSERT INTO manage_users.menu_items 
-            (id, menu_id, screen_id, parent_item_id, title, icon, sort_order, is_active, is_separator, external_url, badge_text, metadata, created_at, updated_at,is_deleted,deleted_at)
-            VALUES (@Id, @menu_id, @ScreenId, @ParentItemId, @Title, @Icon, @SortOrder, true, @IsSeparator, @ExternalUrl, @BadgeText, @Metadata::jsonb, @created_at, @updated_at,@IsDeleted,@DeletedAt);
+            SELECT 
+                id, ext_id, menu_id, screen_id, parent_item_id,
+                title, icon, sort_order, is_separator,
+                external_url, badge_text, metadata,
+                is_active, is_deleted,
+                created_by, created_at,
+                updated_by, updated_at
+            FROM manage_users.menu_items
+            WHERE ext_id = @Ext_Id AND is_active = true AND is_deleted = false;
         ";
 
-            item.Id = Guid.NewGuid();
-            item.created_at = item.updated_at = DateTimeOffset.UtcNow;
-            item.IsDeleted = false;
-            item.DeletedAt = null;
-
-            await _db.ExecuteAsync(sql, item);
-            return item.Id;
+            return await _db.QueryFirstOrDefaultAsync<MenuItem>(sql, new { ExtId = extId });
         }
-        public async Task<bool> UpdateAsync(MenuItem item)
+
+        public async Task<Guid> CreateAsync(MenuItem menuItem)
         {
             var sql = @"
-            UPDATE manage_users.menu_items SET 
-                menu_id = @Menu_Id,
-                screen_id = @ScreenId,
+            INSERT INTO manage_users.menu_items (
+                ext_id, menu_id, screen_id, parent_item_id,
+                title, icon, sort_order, is_separator,
+                external_url, badge_text, metadata,
+                is_active, is_deleted,
+                created_by, created_at,
+                updated_by, updated_at
+            )
+            VALUES (
+                @Ext_Id, @Menu_Id, @ScreenId, @ParentItemId,
+                @Title, @Icon, @SortOrder, @IsSeparator,
+                @ExternalUrl, @BadgeText,@Metadata::jsonb,
+                @IsActive, @IsDeleted,
+                @CreatedBy, @CreatedAt,
+                @UpdatedBy, @UpdatedAt
+            )
+            RETURNING ext_id;
+        ";
+
+            menuItem.Ext_Id = Guid.NewGuid();
+            menuItem.CreatedAt = DateTime.UtcNow;
+            menuItem.UpdatedAt = DateTime.UtcNow;
+
+            return await _db.ExecuteScalarAsync<Guid>(sql, menuItem);
+        }
+
+        public async Task<bool> UpdateAsync(MenuItem menuItem)
+        {
+            var sql = @"
+            UPDATE manage_users.menu_items SET
                 parent_item_id = @ParentItemId,
                 title = @Title,
                 icon = @Icon,
@@ -99,35 +95,30 @@ namespace UserManagement.Infrastructure.Repository.MenuItems
                 external_url = @ExternalUrl,
                 badge_text = @BadgeText,
                 metadata = @Metadata::jsonb,
-                updated_at = @Updated_At
-            WHERE id = @Id AND is_active = true;
+                updated_by = @UpdatedBy
+            WHERE ext_id = @Ext_Id;
         ";
 
-            item.updated_at = DateTimeOffset.UtcNow;
-            var rows = await _db.ExecuteAsync(sql, item);
+            menuItem.UpdatedAt = DateTime.UtcNow;
+            var rows = await _db.ExecuteAsync(sql, menuItem);
             return rows > 0;
         }
 
-        public async Task<bool> DeleteAsync(Guid id)
+        public async Task<bool> DeleteAsync(Guid extId)
         {
             var sql = @"
-                UPDATE manage_users.menu_items 
-                SET 
-                    is_active = false,
-                    is_deleted = true,
-                    deleted_at = @DeletedAt,
-                    updated_at = @UpdatedAt
-                WHERE id = @Id;
-            ";
+            UPDATE manage_users.menu_items
+            SET is_active = false, is_deleted = true, updated_at = @UpdatedAt
+            WHERE ext_id = @ExtId;
+        ";
 
-            var result = await _db.ExecuteAsync(sql, new
+            var rows = await _db.ExecuteAsync(sql, new
             {
-                Id = id,
-                UpdatedAt = DateTimeOffset.UtcNow,
-                DeletedAt = DateTimeOffset.UtcNow
+                ExtId = extId,
+                UpdatedAt = DateTime.UtcNow
             });
 
-            return result > 0;
+            return rows > 0;
         }
     }
 }

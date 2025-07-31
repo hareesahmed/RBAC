@@ -1,23 +1,15 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations.Schema;
-using System.ComponentModel.DataAnnotations;
-using System.Linq;
-using System.Text;
-using System.Text.Json;
-using System.Threading.Tasks;
-using System.Text.Json.Serialization;
+﻿using System.Text.Json.Serialization;
+using UserManagement.Domain.Models.Common;
 
 namespace UserManagement.Domain.Models.Entity
 {
-    public class MenuItem
+    public class MenuItem:AuditFields
     {
-        public Guid Id { get; set; }
-        public Guid menu_id { get; set; }
+        public int Id { get; set; }
+        public Guid Ext_Id { get; set; }
+        public int menu_id { get; set; }
         [JsonIgnore]
-        public Guid? ScreenId { get; set; }
-        [JsonIgnore]
-        public Guid? ParentItemId { get; set; }
+        public int? ParentItemId { get; set; }
         public string Title { get; set; }
         public string Icon { get; set; }
         public int SortOrder { get; set; }
@@ -26,10 +18,5 @@ namespace UserManagement.Domain.Models.Entity
         public string ExternalUrl { get; set; }
         public string BadgeText { get; set; }
         public string Metadata { get; set; } 
-        public DateTimeOffset created_at { get; set; }
-        public DateTimeOffset updated_at { get; set; }
-        public bool IsDeleted { get; set; } = false;
-        public DateTimeOffset? DeletedAt { get; set; }
-
     }
 }

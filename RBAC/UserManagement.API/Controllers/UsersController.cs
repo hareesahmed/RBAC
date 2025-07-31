@@ -67,5 +67,16 @@ namespace UserManagement.API.Controllers
             return Ok(users);
         }
 
+        [HttpGet("{userId}/login-details")]
+        public async Task<IActionResult> GetLoginDetails(Guid userId)
+        {
+            var query = new GetLoginDetailsQuery(userId);
+            var response = await _mediator.Send(query);
+
+            if (!response.Success)
+                return StatusCode(response.StatusCode, response);
+
+            return Ok(response);
+        }
     }
 }
