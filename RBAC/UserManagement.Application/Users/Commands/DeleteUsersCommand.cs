@@ -4,10 +4,11 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using UserManagement.Domain.Models.Common;
 
 namespace UserManagement.Application.Users.Commands
 {
-    public class DeleteUserCommand : IRequest
+    public class DeleteUserCommand : IRequest<ResponseEntity<Unit>>
     {
         public Guid ExtId { get; set; }
     }

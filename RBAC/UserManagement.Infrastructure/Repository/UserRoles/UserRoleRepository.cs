@@ -9,6 +9,7 @@ using System.Data;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Text.Json;
 
 namespace UserManagement.Infrastructure.Repository.UserRoles
 {
@@ -36,7 +37,7 @@ namespace UserManagement.Infrastructure.Repository.UserRoles
             return await _dbConnection.QueryFirstOrDefaultAsync<UserRole>(sql, new {ExtId = ExtId });
         }
 
-        public async Task InsertUserRoleAsync(UserRole userRole)
+        public async Task<Guid> InsertUserRoleAsync(UserRole userRole)
         {
             var insertUserRoles = @"
                      INSERT INTO manage_users.user_roles (
@@ -46,14 +47,29 @@ namespace UserManagement.Infrastructure.Repository.UserRoles
                      VALUES (
                          @ExtId, @UserId, @RoleId, @AssignedAt, @AssignedBy, @ExpiresAt,
                           @AssignmentContext :: jsonb
-                     )";
+                     )RETURNING ext_id;";
+            var parameters = new
+            {
+                userRole.ExtId,
+                userRole.UserId,
+                userRole.RoleId,
+                userRole.AssignedAt,
+                userRole.AssignedBy,
+                userRole.ExpiresAt,
+                AssignmentContext = JsonSerializer.Serialize(userRole.AssignmentContext)
+            };
 
-          await _dbConnection.ExecuteAsync(insertUserRoles, userRole);
+            var insertedId = await _dbConnection.ExecuteScalarAsync<Guid>(insertUserRoles, parameters);
+            return insertedId;
         }
 
         public async Task<bool> DeleteUserRole(Guid ExtId)
         {
-            var sql = @"Update manage_users.user_roles set is_deleted=true WHERE ext_id = @ExtId";
+            var sql = @"
+        UPDATE manage_users.user_roles
+        SET is_deleted = true
+        WHERE ext_id = @ExtId AND is_deleted = false";
+
             var affectedRows = await _dbConnection.ExecuteAsync(sql, new { ExtId });
             return affectedRows > 0;
         }

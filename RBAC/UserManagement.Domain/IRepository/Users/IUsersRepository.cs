@@ -14,7 +14,7 @@ namespace UserManagement.Domain.IRepository.Users
         Task UpdateUsersAsync(User user);
         Task<User> GetByIdUsersAsync(Guid ExtId);
         Task<IEnumerable<User>> GetAllUsersAsync();
-        Task DeleteUsersAsync(Guid ExtId);
+        Task<int> DeleteUsersAsync(Guid ExtId);
         Task<LoginDTO> GetLoginDetailsByUserIdAsync(Guid userId);
     }
 }

@@ -26,10 +26,15 @@ namespace Shared.Middleware.ExceptionMiddleware.GlobalExceptionMiddleware
             {
                 await _next(context);
             }
+            catch (KeyNotFoundException ex)
+            {
+                await HandleNotFoundExceptionAsync(context, ex); // <-- Add this
+            }
             catch (ValidationException ex)
             {
                 await HandleValidationExceptionAsync(context, ex);
             }
+            
             catch (UnauthorizedAccessException ex)
             {
                 await HandleUnauthorizedExceptionAsync(context, ex);
@@ -47,14 +52,14 @@ namespace Shared.Middleware.ExceptionMiddleware.GlobalExceptionMiddleware
             context.Response.StatusCode = exception switch
             {
                 ValidationException => StatusCodes.Status400BadRequest,
-                KeyNotFoundException => StatusCodes.Status404NotFound,
+               // KeyNotFoundException => StatusCodes.Status404NotFound,
                 UnauthorizedAccessException => StatusCodes.Status401Unauthorized,
                 _ => StatusCodes.Status500InternalServerError
             };
 
             var response = new
             {
-                error = exception.Message,
+                ResponseMessage = exception.Message,
                 statusCode = context.Response.StatusCode
             };
 
@@ -84,7 +89,22 @@ namespace Shared.Middleware.ExceptionMiddleware.GlobalExceptionMiddleware
             {
                 error = "An unexpected error occurred.",
                 details = exception.Message,
+                exceptionType = exception.GetType().FullName,
                 statusCode = context.Response.StatusCode
+            };
+
+            await context.Response.WriteAsync(JsonSerializer.Serialize(response));
+        }
+
+        private static async Task HandleNotFoundExceptionAsync(HttpContext context, KeyNotFoundException exception)
+        {
+            context.Response.ContentType = "application/json";
+            context.Response.StatusCode = StatusCodes.Status404NotFound;
+
+            var response = new
+            {
+               ResponseMessage = exception.Message,
+               statusCode = context.Response.StatusCode
             };
 
             await context.Response.WriteAsync(JsonSerializer.Serialize(response));
