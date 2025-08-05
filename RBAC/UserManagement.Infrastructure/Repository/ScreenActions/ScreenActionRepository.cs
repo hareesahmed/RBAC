@@ -18,14 +18,14 @@ namespace UserManagement.Infrastructure.Repository
         public async Task<IEnumerable<ScreenAction>> GetAllScreenActionsAsync()
         {
             using var connection = _connectionFactory.CreateConnection();
-            var query = "SELECT ext_id As ext_id,screen_id as screen_id, screen_action_name as Name, screen_action_code as Code, description as Description,action_type as ActionType, button_text as ButtonText, icon as Icon,is_dangerous as IsDangerous,requires_confirmation as RequiresConfirmation,sort_order as SortOrder,is_active as IsActive,created_at as created_at, updated_at as updated_at FROM manage_users.screen_actions where is_deleted =false ORDER BY created_at DESC";
+            var query = "SELECT id,ext_id As ext_id,screen_id as screen_id, screen_action_name as Name, screen_action_code as Code, description as Description,action_type as ActionType, button_text as ButtonText, icon as Icon,is_dangerous as IsDangerous,requires_confirmation as RequiresConfirmation,sort_order as SortOrder,is_active as IsActive,created_at as created_at, updated_at as updated_at FROM manage_users.screen_actions where is_deleted =false ORDER BY created_at DESC";
             return await connection.QueryAsync<ScreenAction>(query);
         }
 
         public async  Task<ScreenAction?> GetByIdScreenActionsAsync(Guid ExtId)
         {
             using var connection = _connectionFactory.CreateConnection();
-            var query = "SELECT ext_id As ext_id,screen_id as screen_id, screen_action_name as Name, screen_action_code as Code, description as Description,action_type as ActionType, button_text as ButtonText, icon as Icon,is_dangerous as IsDangerous,requires_confirmation as RequiresConfirmation,sort_order as SortOrder,is_active as IsActive,created_at as created_at, updated_at as updated_at FROM manage_users.screen_actions WHERE ext_id = @ExtId and is_deleted =false";
+            var query = "SELECT id,ext_id As ext_id,screen_id as screen_id, screen_action_name as Name, screen_action_code as Code, description as Description,action_type as ActionType, button_text as ButtonText, icon as Icon,is_dangerous as IsDangerous,requires_confirmation as RequiresConfirmation,sort_order as SortOrder,is_active as IsActive,created_at as created_at, updated_at as updated_at FROM manage_users.screen_actions WHERE ext_id = @ExtId and is_deleted =false";
             return await connection.QueryFirstOrDefaultAsync<ScreenAction>(query, new {ExtId = ExtId });
         }
 

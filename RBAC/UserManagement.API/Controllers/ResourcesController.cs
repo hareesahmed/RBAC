@@ -1,10 +1,9 @@
 ﻿using MediatR;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
-using UserManagement.Application.Permissions.Commands;
-using UserManagement.Application.Permissions.Queries;
 using UserManagement.Application.Resources.Commands;
 using UserManagement.Application.Resources.Queries;
+using UserManagement.Domain.Models.Common;
+using UserManagement.Domain.Models.Entity;
 
 namespace UserManagement.API.Controllers
 {
@@ -12,47 +11,48 @@ namespace UserManagement.API.Controllers
     [ApiController]
     public class ResourcesController : ControllerBase
     {
-        private readonly ILogger<UsersController> _logger;
         private readonly IMediator _mediator;
-        public ResourcesController(IMediator mediator)=>_mediator = mediator;
+        private readonly ILogger<ResourcesController> _logger;
 
-        [HttpGet]
-        public async Task<IActionResult> GetAllResource()
+        public ResourcesController(IMediator mediator, ILogger<ResourcesController> logger)
         {
-            var list = await _mediator.Send(new GetAllResourcesQuery());
-            return Ok( list);
-        }
-        [HttpGet("{ExtId}")]
-        public async Task<IActionResult> GetByIdResource(Guid ExtId)
-        {
-            var resource = await _mediator.Send(new GetByIdResourcesQuery { ExtId = ExtId });
-            return resource == null ? NotFound($"Resource with ID '{ExtId}' not found.") : Ok( resource);
-        }
-        [HttpPost]
-        public async Task<IActionResult> CreateResource([FromBody]CreateResourcesCommand command)
-        {
-            var id = await _mediator.Send(command);
-            //return CreatedAtAction(nameof(GetByIdResource), new { id = id }, new { Message = "Resource created successfully.", Id = id });
-            return Ok(new
-            {
-                message = "Resource created successfully.",
-                Id = id
-            });
+            _mediator = mediator;
+            _logger = logger;
         }
 
-        [HttpPut("{ExtId}")]
-        public async Task<IActionResult> UpdateResource(Guid ExtId, [FromBody] UpdateResourcesCommand command)
+        [HttpGet("GetAllResources")]
+        public async Task<ActionResult<ResponseEntity<IEnumerable<Resource>>>> GetAllResources()
         {
-            if (ExtId != command.ExtId) return BadRequest("Mismatched ID");
+            var result = await _mediator.Send(new GetAllResourcesQuery());
+            return StatusCode(result.StatusCode, result);
+        }
+
+        [HttpGet("GetResourceByExtId")]
+        public async Task<ActionResult<ResponseEntity<Resource?>>> GetByIdResource([FromQuery] Guid ExtId)
+        {
+            var result = await _mediator.Send(new GetByIdResourcesQuery { ExtId = ExtId });
+            return StatusCode(result.StatusCode, result);
+        }
+
+        [HttpPost("CreateResource")]
+        public async Task<ActionResult<ResponseEntity<Guid>>> CreateResource([FromBody] CreateResourcesCommand command)
+        {
             var result = await _mediator.Send(command);
-            return result ? Ok("Resource updatad successfully") : NotFound("Resource not found");
+            return StatusCode(result.StatusCode, result);
         }
 
-        [HttpDelete("{ExtId}")]
-        public async Task<IActionResult> DeleteResource(Guid ExtId)
+        [HttpPut("UpdateResourceByExtId")]
+        public async Task<ActionResult<ResponseEntity<bool>>> UpdateResource([FromQuery] Guid ExtId, [FromBody] UpdateResourcesCommand command)
+        {
+            var result = await _mediator.Send(command);
+            return StatusCode(result.StatusCode, result);
+        }
+
+        [HttpDelete("DeleteResourceByExtId")]
+        public async Task<ActionResult<ResponseEntity<bool>>> DeleteResource([FromQuery] Guid ExtId)
         {
             var result = await _mediator.Send(new DeleteResourcesCommand { ExtId = ExtId });
-            return result ? Ok("Resource deleted successfully") : NotFound("Resource not found");
+            return StatusCode(result.StatusCode, result);
         }
     }
 }

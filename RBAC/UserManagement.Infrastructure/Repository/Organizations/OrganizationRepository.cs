@@ -10,9 +10,9 @@ namespace UserManagement.Infrastructure.Repository.Organizations
 {
     public class OrganizationRepository : IOrganizationRepository
     {
-        private readonly DapperContext2 _connectionFactory;
+        private readonly DapperContext _connectionFactory;
 
-        public OrganizationRepository(DapperContext2 connectionFactory)
+        public OrganizationRepository(DapperContext connectionFactory)
         {
             _connectionFactory = connectionFactory;
         }

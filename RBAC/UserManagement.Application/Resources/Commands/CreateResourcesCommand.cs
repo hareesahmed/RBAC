@@ -4,10 +4,11 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using UserManagement.Domain.Models.Common;
 
 namespace UserManagement.Application.Resources.Commands
 {
-    public class CreateResourcesCommand:IRequest<Guid>
+    public class CreateResourcesCommand:IRequest<ResponseEntity<Guid>>
     {
         public int MicroserviceId { get; set; }
         public int? ScreenId { get; set; }

@@ -3,8 +3,8 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using UserManagement.Application.ScreenActions.Commands;
 using UserManagement.Application.ScreenActions.Queries;
-using UserManagement.Application.Screens.Commands;
-using UserManagement.Application.Screens.Queries;
+using UserManagement.Domain.Models.Common;
+using UserManagement.Domain.Models.Entity;
 
 namespace UserManagement.API.Controllers
 {
@@ -13,44 +13,47 @@ namespace UserManagement.API.Controllers
     public class ScreenActionController : ControllerBase
     {
         private readonly IMediator _mediator;
-        private readonly ILogger<UsersController> _logger;
-        public ScreenActionController(IMediator mediator) =>
+        private readonly ILogger<ScreenActionController> _logger;
+
+        public ScreenActionController(IMediator mediator, ILogger<ScreenActionController> logger)
+        {
             _mediator = mediator;
-
-        [HttpGet]
-        public async Task<IActionResult> GetAllScreenAction()
-        {
-            var list = await _mediator.Send(new GetAllScreenActionQuery());
-            return Ok(list);
+            _logger = logger;
         }
 
-        [HttpGet("{ExtId}")]
-        public async Task<IActionResult> GetByIdScreenAction(Guid ExtId)
+        [HttpGet("GetAllScreenActions")]
+        public async Task<ActionResult<ResponseEntity<IEnumerable<ScreenAction>>>> GetAllScreenActions()
         {
-            var screenAction = await _mediator.Send(new GetScreenActionByIdQuery { ExtId = ExtId });
-            return screenAction == null ? NotFound($"ScreenAction with ID '{ExtId}' not found.") : Ok(screenAction);
+            var result = await _mediator.Send(new GetAllScreenActionQuery());
+            return StatusCode(result.StatusCode, result);
         }
 
-        [HttpPost]
-        public async Task<IActionResult> CreateScreenAction([FromBody] CreateScreenActionCommand command)
+        [HttpGet("GetScreenActionByExtId")]
+        public async Task<ActionResult<ResponseEntity<ScreenAction?>>> GetScreenActionByExtId([FromQuery] Guid ExtId)
         {
-            var id = await _mediator.Send(command);
-            return StatusCode(StatusCodes.Status201Created, id);
+            var result = await _mediator.Send(new GetScreenActionByIdQuery { ExtId = ExtId });
+            return StatusCode(result.StatusCode, result);
         }
 
-        [HttpPut("{ExtId}")]
-        public async Task<IActionResult> UpdateScreenAction(Guid ExtId, [FromBody] UpdateScreenActionCommand command)
+        [HttpPost("CreateScreenAction")]
+        public async Task<ActionResult<ResponseEntity<Guid>>> CreateScreenAction([FromBody] CreateScreenActionCommand command)
         {
-            if (ExtId != command.ExtId) return BadRequest("Mismatched ID");
             var result = await _mediator.Send(command);
-            return result ? Ok("ScreenAction Updated Successfully") : NotFound("ScreenAction not Found");
+            return StatusCode(result.StatusCode, result);
         }
 
-        [HttpDelete("{ExtId}")]
-        public async Task<IActionResult> DeleteScreenAction(Guid ExtId)
+        [HttpPut("UpdateScreenActionByExtId")]
+        public async Task<ActionResult<ResponseEntity<bool>>> UpdateScreenAction([FromQuery] Guid ExtId, [FromBody] UpdateScreenActionCommand command)
+        {
+            var result = await _mediator.Send(command);
+            return StatusCode(result.StatusCode, result);
+        }
+
+        [HttpDelete("DeleteScreenActionByExtId")]
+        public async Task<ActionResult<ResponseEntity<bool>>> DeleteScreenAction([FromQuery] Guid ExtId)
         {
             var result = await _mediator.Send(new DeleteScreenActionCommand { ExtId = ExtId });
-            return result ? Ok("ScreenAction Deleted Successfully") : NotFound("ScreenAction not Found");
+            return StatusCode(result.StatusCode, result);
         }
     }
 }
