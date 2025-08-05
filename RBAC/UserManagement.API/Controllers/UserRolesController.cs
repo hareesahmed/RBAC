@@ -27,7 +27,6 @@ namespace UserManagement.API.Controllers
 
             if (result == null)
                 return NotFound();
-
             return Ok(result);
         }
 
@@ -37,7 +36,6 @@ namespace UserManagement.API.Controllers
             var userRoleId = await _mediator.Send(command);
             _logger.LogInformation("User Role created successfully with ID: {UserRoleId}", userRoleId);
             return CreatedAtAction(nameof(CreateUserRole), new { id = userRoleId }, new { id = userRoleId });
-
         }
 
         [HttpDelete("{ExtId}")]

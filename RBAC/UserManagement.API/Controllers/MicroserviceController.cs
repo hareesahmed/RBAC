@@ -18,6 +18,24 @@ namespace UserManagement.API.Controllers
             _logger = logger;
         }
 
+        [HttpGet]
+        public async Task<IActionResult> GetAll()
+        {
+            var result = await _mediator.Send(new GetAllMicroservicesQuery());
+            return Ok(result);
+        }
+
+        [HttpGet("{ExtId}")]
+        public async Task<IActionResult> GetById(Guid ExtId)
+        {
+            var result = await _mediator.Send(new GetMicroserviceByIdQuery(ExtId));
+            if (result == null)
+                return NotFound();
+
+            return Ok(result);
+        }
+
+
         [HttpPost]
         public async Task<IActionResult> Create([FromBody] CreateMicroserviceCommand command)
         {
@@ -36,23 +54,6 @@ namespace UserManagement.API.Controllers
 
             var result = await _mediator.Send(command);
             return Ok(new { Success = result });
-        }
-
-        [HttpGet]
-        public async Task<IActionResult> GetAll()
-        {
-            var result = await _mediator.Send(new GetAllMicroservicesQuery());
-            return Ok(result);
-        }
-
-        [HttpGet("{ExtId}")]
-        public async Task<IActionResult> GetById(Guid ExtId)
-        {
-            var result = await _mediator.Send(new GetMicroserviceByIdQuery(ExtId));
-            if (result == null)
-                return NotFound();
-
-            return Ok(result);
         }
 
         [HttpDelete("{ExtId}")]

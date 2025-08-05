@@ -18,7 +18,7 @@ namespace UserManagement.Infrastructure.Repository.UserRoles
 
         public UserRoleRepository(IConfiguration configuration)
         {
-            _dbConnection = new NpgsqlConnection(configuration.GetConnectionString("PostgresConnection"));
+            _dbConnection = new NpgsqlConnection(configuration.GetConnectionString("PostgresConnection2"));
         }
         public async Task<UserRole> GetUserRoleById(Guid ExtId)
         {
