@@ -8,124 +8,95 @@ using UserManagement.Domain.IRepository.Users;
 using UserManagement.Domain.Models.Entity;
 using UserManagement.Domain.Models.Responses;
 using UserManagement.Infrastructure.DbConnection;
+using static Microsoft.EntityFrameworkCore.DbLoggerCategory;
 
 namespace UserManagement.Infrastructure.Repository.Users
 {
     public class UsersRepository : IUsersRepository
     {
         private readonly DapperContext _dbConnectionFactory;
-        private readonly DapperContext2 _dbConnectionFactory2;
         private readonly IHttpContextAccessor _httpContextAccessor;
 
-        public UsersRepository(DapperContext dbConnectionFactory, IHttpContextAccessor httpContextAccessor,DapperContext2 dbConnectionFactory2)
+        public UsersRepository(DapperContext dbConnectionFactory, IHttpContextAccessor httpContextAccessor)
         {
             _dbConnectionFactory = dbConnectionFactory;
             _httpContextAccessor = httpContextAccessor;
-            _dbConnectionFactory2 = dbConnectionFactory2;
-        }
-
-        public async Task<Guid> CreateUsersAsync(User user)
-        {
-            const string sql = @"
-            INSERT INTO manage_users.users (
-                organization_id, username, email, password_hash,
-                first_name, last_name, phone, avatar_url, is_active,
-                is_verified, preferences, created_by, updated_by
-            )
-            VALUES (
-                @OrganizationId, @Username, @Email, @PasswordHash,
-                @FirstName, @LastName, @Phone, @AvatarUrl, @IsActive,
-                @IsVerified, @Preferences::jsonb, @CreatedBy, @UpdatedBy
-            )
-            RETURNING ext_id;";
-
-            var parameters = new
-            {
-                user.OrganizationId,
-                user.Username,
-                user.Email,
-                user.PasswordHash,
-                user.FirstName,
-                user.LastName,
-                user.Phone,
-                user.AvatarUrl,
-                user.IsActive,
-                user.IsVerified,
-                Preferences = JsonSerializer.Serialize(user.Preferences),
-                user.CreatedBy,
-                user.UpdatedBy
-            };
-
-            using var connection = await _dbConnectionFactory.GetOpenConnectionAsync();
-            var newId = await connection.ExecuteScalarAsync<Guid>(sql, parameters);
-            user.ExtId = newId;
-            return newId;
-        }
-
-        public async Task<int> DeleteUsersAsync(Guid ExtId)
-        {
-            const string sql = @"
-                UPDATE manage_users.users 
-                SET 
-                    is_deleted = true
-                WHERE ext_id = @ExtId;
-            ";
-           
-           // const string sql = "DELETE FROM manage_users.users WHERE ext_id = @ExtId;";
-            using var connection = await _dbConnectionFactory.GetOpenConnectionAsync();
-            var affectedRows=await connection.ExecuteAsync(sql, new {ExtId = ExtId, DeletedAt = DateTimeOffset.UtcNow });
-            return affectedRows;
         }
 
         public async Task<IEnumerable<User>> GetAllUsersAsync()
         {
-            const string sql = "SELECT * FROM manage_users.users;";
+            const string sql = "SELECT organization_id as OrganizationId,username as Username,email as Email,password_hash as PasswordHash,first_name as FirstName,last_name as LastName, phone as Phone,avatar_url as AvatarUrl,is_active as IsActive,is_verified as IsVerified,preferences as Preferences,created_at as CreatedAt,created_by as CreatedBy ,updated_at as UpdatedAt,updated_by as UpdatedBy FROM manage_users.users;";
             using var connection = await _dbConnectionFactory.GetOpenConnectionAsync();
             return await connection.QueryAsync<User>(sql);
         }
 
         public async Task<User> GetByIdUsersAsync(Guid ExtId)
         {
-            const string sql = "SELECT * FROM manage_users.users WHERE ext_id = @ExtId;";
+            const string sql = "SELECT organization_id as OrganizationId,username as Username,email as Email,password_hash as PasswordHash,first_name as FirstName,last_name as LastName, phone as Phone,avatar_url as AvatarUrl,is_active as IsActive,is_verified as IsVerified,preferences as Preferences,created_at as CreatedAt,created_by as CreatedBy ,updated_at as UpdatedAt,updated_by as UpdatedBy FROM manage_users.users WHERE ext_id = @ExtId;";
             using var connection = await _dbConnectionFactory.GetOpenConnectionAsync();
             return await connection.QueryFirstOrDefaultAsync<User>(sql, new { ExtId = ExtId });
         }
-
-        public async Task UpdateUsersAsync(User user)
+        public async Task<Guid> CreateUsersAsync(User user)
         {
-            const string sql = @"
-            UPDATE manage_users.users
-            SET
-                username = @Username,
-                email = @Email,
-                first_name = @FirstName,
-                last_name = @LastName,
-                phone = @Phone,
-                avatar_url = @AvatarUrl,
-                is_active = @IsActive,
-                IsVerified = @IsVerified,
-                UpdatedAt = CURRENT_TIMESTAMP,
-                UpdatedBy = @UpdatedBy,
-                preferences = @Preferences::jsonb
-            WHERE ext_id = @ExtId;";
+            const string query = @"
+        INSERT INTO manage_users.users (
+            organization_id, username, email, password_hash,
+            first_name, last_name, phone, avatar_url, is_active,
+            is_verified, preferences, created_by, updated_by
+        )
+        VALUES (
+            @OrganizationId, @Username, @Email, @PasswordHash,
+            @FirstName, @LastName, @Phone, @AvatarUrl, @IsActive,
+            @IsVerified, @Preferences::jsonb, @CreatedBy, @UpdatedBy
+        )
+        RETURNING ext_id;";
 
-            var parameters = new
-            {
-                user.Username,
-                user.Email,
-                user.FirstName,
-                user.LastName,
-                user.Phone,
-                user.AvatarUrl,
-                user.IsActive,
-                user.IsVerified,
-                user.UpdatedBy,
-                Preferences = JsonSerializer.Serialize(user.Preferences),
-                user.Id
-            };
+           
+            using var connection = await _dbConnectionFactory.GetOpenConnectionAsync();
+            user.ExtId = Guid.NewGuid();
+            var result = await connection.ExecuteAsync(query, user);
+            return result > 0 ? user.ExtId : Guid.Empty;
+
+
+        }
+        public async Task<bool> DeleteUsersAsync(Guid extId)
+        {
+            var query = @"
+        UPDATE manage_users.users 
+        SET is_deleted = true,
+            updated_at = CURRENT_TIMESTAMP
+        WHERE ext_id = @ExtId;";
 
             using var connection = await _dbConnectionFactory.GetOpenConnectionAsync();
-            await connection.ExecuteAsync(sql, parameters);
+            var affectedRows =await connection.ExecuteAsync(query, new { ExtId = extId });
+            return affectedRows > 0;
+        }
+
+   
+
+        public async Task<bool> UpdateUsersAsync(User user)
+        {
+            using var connection = await _dbConnectionFactory.GetOpenConnectionAsync();
+
+            const string query = @"
+        UPDATE manage_users.users
+        SET
+            username = @Username,
+            email = @Email,
+            first_name = @FirstName,
+            last_name = @LastName,
+            phone = @Phone,
+            avatar_url = @AvatarUrl,
+            is_active = @IsActive,
+            is_verified = @IsVerified,
+            updated_at = CURRENT_TIMESTAMP,
+            updated_by = @UpdatedBy,
+            preferences = @Preferences::jsonb
+        WHERE ext_id = @ExtId;";
+
+            var result = await connection.ExecuteAsync(query, user);
+            return result > 0;
+
         }
 
         //public async Task<Guid> CreateAsync(User user)

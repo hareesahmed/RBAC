@@ -8,7 +8,7 @@ using UserManagement.Domain.Models.Common;
 
 namespace UserManagement.Application.Users.Commands
 {
-    public class UpdateUsersCommand : IRequest<ResponseEntity<Unit>>
+    public class UpdateUsersCommand : IRequest<ResponseEntity<bool>>
     {
         public Guid ExtId { get; set; }
         public int OrganizationId { get; set; }

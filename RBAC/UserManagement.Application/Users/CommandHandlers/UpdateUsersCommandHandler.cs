@@ -12,7 +12,7 @@ using UserManagement.Domain.Models.Entity;
 
 namespace UserManagement.Application.Users.Handlers
 {
-    public class UpdateUsersCommandHandler : IRequestHandler<UpdateUsersCommand, ResponseEntity<Unit>>
+    public class UpdateUsersCommandHandler : IRequestHandler<UpdateUsersCommand, ResponseEntity<bool>>
     {
         private readonly IUsersRepository _userRepo;
 
@@ -21,7 +21,7 @@ namespace UserManagement.Application.Users.Handlers
             _userRepo = userRepo;
         }
 
-        public async Task<ResponseEntity<Unit>> Handle(UpdateUsersCommand request, CancellationToken cancellationToken)
+        public async Task<ResponseEntity<bool>> Handle(UpdateUsersCommand request, CancellationToken cancellationToken)
         {
             var user = new User
             {
@@ -39,9 +39,9 @@ namespace UserManagement.Application.Users.Handlers
 
              await _userRepo.UpdateUsersAsync(user);
        
-            return new ResponseEntity<Unit>
+            return new ResponseEntity<bool>
             {
-                Result = Unit.Value,
+                Result = true,
                 Success = true,
                 StatusCode = StatusCodes.Status200OK,
                 Message = "User deleted successfully"

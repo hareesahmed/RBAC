@@ -96,20 +96,7 @@ namespace Shared.Middleware.ExceptionMiddleware.GlobalExceptionMiddleware
             await context.Response.WriteAsync(JsonSerializer.Serialize(response));
         }
 
-        private static async Task HandleNotFoundExceptionAsync(HttpContext context, KeyNotFoundException exception)
-        {
-            context.Response.ContentType = "application/json";
-            context.Response.StatusCode = StatusCodes.Status404NotFound;
-
-            var response = new
-            {
-               ResponseMessage = exception.Message,
-               statusCode = context.Response.StatusCode
-            };
-
-            await context.Response.WriteAsync(JsonSerializer.Serialize(response));
-        }
-
+       
         private static async Task HandleNotFoundExceptionAsync(HttpContext context, KeyNotFoundException exception)
         {
             context.Response.ContentType = "application/json";

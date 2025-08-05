@@ -12,7 +12,7 @@ using UserManagement.Domain.Models.Entity;
 
 namespace UserManagement.Application.Users.Handlers
 {
-    public class DeleteUsersCommandHandler : IRequestHandler<DeleteUserCommand, ResponseEntity<Unit>>
+    public class DeleteUsersCommandHandler : IRequestHandler<DeleteUserCommand, ResponseEntity<bool>>
     {
         private readonly IUsersRepository _userRepo;
 
@@ -21,7 +21,7 @@ namespace UserManagement.Application.Users.Handlers
             _userRepo = userRepo;
         }
 
-        public async Task<ResponseEntity<Unit>> Handle(DeleteUserCommand request, CancellationToken cancellationToken)
+        public async Task<ResponseEntity<bool>> Handle(DeleteUserCommand request, CancellationToken cancellationToken)
         {
             var user = new User
             {
@@ -30,13 +30,10 @@ namespace UserManagement.Application.Users.Handlers
             };
 
             var deleted = await _userRepo.DeleteUsersAsync(user.ExtId);
-            if (deleted==0)
+          
+            return new ResponseEntity<bool>
             {
-                throw new KeyNotFoundException("User not found or already deleted");
-            }
-            return new ResponseEntity<Unit>
-            {
-                Result = Unit.Value,
+                Result = true,
                 Success = true,
                 StatusCode = StatusCodes.Status200OK,
                 Message = "User deleted successfully"

@@ -11,10 +11,10 @@ namespace UserManagement.Domain.IRepository.Users
     public interface IUsersRepository
     {
         Task<Guid> CreateUsersAsync(User user);
-        Task UpdateUsersAsync(User user);
+        Task<bool> UpdateUsersAsync(User user);
         Task<User> GetByIdUsersAsync(Guid ExtId);
         Task<IEnumerable<User>> GetAllUsersAsync();
-        Task<int> DeleteUsersAsync(Guid ExtId);
+        Task<bool> DeleteUsersAsync(Guid ExtId);
         Task<LoginDTO> GetLoginDetailsByUserIdAsync(Guid userId);
     }
 }
