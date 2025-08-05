@@ -97,10 +97,9 @@ if (app.Environment.IsDevelopment())
     app.UseSwagger();
     app.UseSwaggerUI();
 }
-
 app.UseHttpsRedirection();
-app.UseGlobalExceptionMiddleware();
 app.UseRouting();
+app.UseGlobalExceptionMiddleware();
 app.UseAuthentication();
 app.UseAuthorization();
 

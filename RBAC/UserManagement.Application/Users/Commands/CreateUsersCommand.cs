@@ -4,10 +4,11 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using MediatR;
+using UserManagement.Domain.Models.Common;
 
 namespace UserManagement.Application.Users.Commands
 {
-    public class CreateUsersCommand : IRequest<Guid>
+    public class CreateUsersCommand : IRequest<ResponseEntity<Guid>>
     {
         public int OrganizationId { get; set; }
         public string Username { get; set; }

@@ -1,9 +1,11 @@
 ﻿using MediatR;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
-using UserManagement.Application.UserRoles.Queries;
+using UserManagement.Application.MenuItems.Commands;
 using UserManagement.Application.Roles.Commands;
 using UserManagement.Application.UserRoles.Commands;
+using UserManagement.Application.UserRoles.Queries;
+using UserManagement.Domain.Models.Common;
 
 namespace UserManagement.API.Controllers
 {
@@ -30,25 +32,23 @@ namespace UserManagement.API.Controllers
             return Ok(result);
         }
 
-        [HttpPost]
+        [HttpPost("CreateUserRoles")]
         public async Task<IActionResult> CreateUserRole([FromBody] CreateUserRoleCommand command)
         {
             var userRoleId = await _mediator.Send(command);
-            _logger.LogInformation("User Role created successfully with ID: {UserRoleId}", userRoleId);
-            return CreatedAtAction(nameof(CreateUserRole), new { id = userRoleId }, new { id = userRoleId });
+            _logger.LogInformation("User Role created successfully with ID: {UserRoleId}",userRoleId.Result);
+            return CreatedAtAction(nameof(CreateUserRole),  new { id = userRoleId }, userRoleId);
+
         }
 
         [HttpDelete("{ExtId}")]
         public async Task<IActionResult> DeleteUserRole(Guid ExtId)
         {
-            var result = await _mediator.Send(new DeleteUserRoleCommand(ExtId));
-            if (!result)
-                return NotFound("UserRole not found or already deleted.");
-
-            _logger.LogInformation("UserRole deleted successfully for ID: {UserRoleId}", ExtId);
-
-            return Ok("UserRole deleted successfully.");
+            var result = await _mediator.Send(new DeleteUserRoleCommand { ExtId = ExtId });
+            return StatusCode(result.StatusCode, result);
+           
         }
+       
 
     }
 }

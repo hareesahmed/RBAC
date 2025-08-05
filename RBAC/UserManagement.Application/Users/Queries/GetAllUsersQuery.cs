@@ -5,10 +5,11 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using UserManagement.Domain.Models.Common;
 
 namespace UserManagement.Application.Users.Queries
 {
-    public class GetAllUsersQuery : IRequest<IEnumerable<User>>
+    public class GetAllUsersQuery : IRequest<ResponseEntity<IEnumerable<User>>>
     {
     }
 }

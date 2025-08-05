@@ -7,12 +7,14 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Compile Remove="Group\**" />
+    <EmbeddedResource Remove="Group\**" />
+    <None Remove="Group\**" />
+  </ItemGroup>
+
+  <ItemGroup>
     <Folder Include="Auth\QueryHandlers\" />
     <Folder Include="Auth\Queries\" />
-    <Folder Include="Group\CommandHandlers\" />
-    <Folder Include="Group\Commands\" />
-    <Folder Include="Group\Queries\" />
-    <Folder Include="Group\QueryHandlers\" />
   </ItemGroup>
 
   <ItemGroup>

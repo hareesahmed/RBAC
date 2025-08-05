@@ -4,10 +4,11 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using UserManagement.Domain.Models.Common;
 
 namespace UserManagement.Application.UserRoles.Commands
 {
-    public class CreateUserRoleCommand : IRequest<Guid>
+    public class CreateUserRoleCommand : IRequest<ResponseEntity<Guid>>
     {
         public int UserId { get; set; }
         public int RoleId { get; set; }

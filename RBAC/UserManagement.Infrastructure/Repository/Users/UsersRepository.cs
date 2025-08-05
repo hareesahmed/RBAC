@@ -37,7 +37,7 @@ namespace UserManagement.Infrastructure.Repository.Users
                 @FirstName, @LastName, @Phone, @AvatarUrl, @IsActive,
                 @IsVerified, @Preferences::jsonb, @CreatedBy, @UpdatedBy
             )
-            RETURNING id;";
+            RETURNING ext_id;";
 
             var parameters = new
             {
@@ -62,7 +62,7 @@ namespace UserManagement.Infrastructure.Repository.Users
             return newId;
         }
 
-        public async Task DeleteUsersAsync(Guid ExtId)
+        public async Task<int> DeleteUsersAsync(Guid ExtId)
         {
             const string sql = @"
                 UPDATE manage_users.users 
@@ -73,7 +73,8 @@ namespace UserManagement.Infrastructure.Repository.Users
            
            // const string sql = "DELETE FROM manage_users.users WHERE ext_id = @ExtId;";
             using var connection = await _dbConnectionFactory.GetOpenConnectionAsync();
-            await connection.ExecuteAsync(sql, new {ExtId = ExtId, DeletedAt = DateTimeOffset.UtcNow });
+            var affectedRows=await connection.ExecuteAsync(sql, new {ExtId = ExtId, DeletedAt = DateTimeOffset.UtcNow });
+            return affectedRows;
         }
 
         public async Task<IEnumerable<User>> GetAllUsersAsync()
