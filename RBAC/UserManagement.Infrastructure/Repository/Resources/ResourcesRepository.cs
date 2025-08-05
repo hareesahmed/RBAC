@@ -11,9 +11,9 @@ namespace UserManagement.Infrastructure.Repository.Resources
 {
     public class ResourcesRepository : IResourcesRepository
     {
-        private readonly DapperContext2 _dbConnectionFactory;
+        private readonly DapperContext _dbConnectionFactory;
 
-        public ResourcesRepository(DapperContext2 dbConnectionFactory)
+        public ResourcesRepository(DapperContext dbConnectionFactory)
         {
             _dbConnectionFactory = dbConnectionFactory;
         }

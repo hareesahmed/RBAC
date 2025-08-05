@@ -9,6 +9,7 @@ using System.Linq;
 using System.Linq.Expressions;
 using System.Text;
 using System.Threading.Tasks;
+using Dapper;
 using UserManagement.Application.Users.Commands;
 using UserManagement.Domain.IRepository.Users;
 using UserManagement.Domain.Models.Common;

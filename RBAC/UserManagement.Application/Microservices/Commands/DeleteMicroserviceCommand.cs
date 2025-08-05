@@ -4,10 +4,11 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using UserManagement.Domain.Models.Common;
 
 namespace UserManagement.Application.Microservices.Commands
 {
-    public class DeleteMicroserviceCommand : IRequest<bool>
+    public class DeleteMicroserviceCommand : IRequest<ResponseEntity<bool>>
     {
         public Guid ExtId { get; }
 
@@ -16,5 +17,4 @@ namespace UserManagement.Application.Microservices.Commands
             ExtId = extId;
         }
     }
-
 }

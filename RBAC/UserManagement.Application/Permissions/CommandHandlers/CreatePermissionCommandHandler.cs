@@ -10,12 +10,17 @@ using System.Threading.Tasks;
 
 namespace UserManagement.Application.Permissions.CommandHandlers
 {
-    public class CreatePermissionCommandHandler : IRequestHandler<CreatePermissionCommand, Guid>
+    using MediatR;
+    using UserManagement.Domain.IRepository;
+    using UserManagement.Domain.Models.Common;
+    using UserManagement.Domain.Models.Entity;
+
+    public class CreatePermissionCommandHandler : IRequestHandler<CreatePermissionCommand, ResponseEntity<Guid>>
     {
         private readonly IPermissionRepository _repository;
         public CreatePermissionCommandHandler(IPermissionRepository repository) => _repository = repository;
 
-        public async Task<Guid> Handle(CreatePermissionCommand request, CancellationToken cancellationToken)
+        public async Task<ResponseEntity<Guid>> Handle(CreatePermissionCommand request, CancellationToken cancellationToken)
         {
             var entity = new Permission
             {
@@ -29,7 +34,16 @@ namespace UserManagement.Application.Permissions.CommandHandlers
                 CreatedAt = DateTime.UtcNow,
                 UpdatedAt = DateTime.UtcNow
             };
-            return await _repository.CreatePermissionAsync(entity);
+
+            var result = await _repository.CreatePermissionAsync(entity);
+
+            return new ResponseEntity<Guid>
+            {
+                Result = result,
+                StatusCode = 201,
+                Success = true,
+                Message = "Permission created successfully"
+            };
         }
     }
 }

@@ -75,7 +75,7 @@ builder.Services.AddAuthorization(options =>
         policy.RequireRole("Admin"));
 });
 builder.Services.AddScoped<IDbConnection>(sp =>
-    new NpgsqlConnection(builder.Configuration.GetConnectionString("PostgresConnection2")));
+    new NpgsqlConnection(builder.Configuration.GetConnectionString("PostgresConnection")));
 
 builder.Services.AddMediatR(typeof(RegisterUserCommand));
 

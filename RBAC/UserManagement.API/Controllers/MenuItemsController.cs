@@ -10,7 +10,7 @@ using UserManagement.Domain.Models.Entity;
 namespace UserManagement.API.Controllers
 {
     [ApiController]
-    [Route("api/v1/menu-items")]
+    [Route("api/v1/menuitems")]
     public class MenuItemsController : ControllerBase
     {
         private readonly IMediator _mediator;
@@ -19,41 +19,37 @@ namespace UserManagement.API.Controllers
         {
             _mediator = mediator;
         }
-        [HttpGet]
+
+        [HttpGet("GetAllMenuItems")]
         public async Task<ActionResult<ResponseEntity<IEnumerable<MenuItem>>>> GetAll()
         {
             var result = await _mediator.Send(new GetAllMenuItemsQuery());
             return StatusCode(result.StatusCode, result);
         }
-        [HttpGet("{ExtId}")]
-        public async Task<ActionResult<ResponseEntity<MenuItem>>> GetById(Guid ExtId)
+
+        [HttpGet("GetMenuItemByExtId")]
+        public async Task<ActionResult<ResponseEntity<MenuItem>>> GetById([FromQuery] Guid ExtId)
         {
             var result = await _mediator.Send(new GetMenuItemByIdQuery(ExtId));
             return StatusCode(result.StatusCode, result);
         }
-        [HttpPost]
+
+        [HttpPost("CreateMenuItem")]
         public async Task<ActionResult<ResponseEntity<Guid>>> Create([FromBody] CreateMenuItemCommand command)
         {
             var result = await _mediator.Send(command);
             return StatusCode(result.StatusCode, result);
         }
-        [HttpPut("{ExtId}")]
-        public async Task<ActionResult<ResponseEntity<bool>>> Update(Guid ExtId, [FromBody] UpdateMenuItemCommand command)
-        {
-            if (ExtId != command.ExtId)
-                return BadRequest(new ResponseEntity<bool>
-                {
-                    Result = false,
-                    StatusCode = 400,
-                    Success = false,
-                    Message = "ext_id in route does not match request body."
-                });
 
+        [HttpPut("UpdateMenuItemByExtId")]
+        public async Task<ActionResult<ResponseEntity<bool>>> Update([FromQuery] Guid ExtId, [FromBody] UpdateMenuItemCommand command)
+        {
             var result = await _mediator.Send(command);
             return StatusCode(result.StatusCode, result);
         }
-        [HttpDelete("{ExtId}")]
-        public async Task<ActionResult<ResponseEntity<bool>>> Delete(Guid ExtId)
+
+        [HttpDelete("DeleteMenuItemByExtId")]
+        public async Task<ActionResult<ResponseEntity<bool>>> Delete([FromQuery] Guid ExtId)
         {
             var result = await _mediator.Send(new DeleteMenuItemCommand { ExtId = ExtId });
             return StatusCode(result.StatusCode, result);

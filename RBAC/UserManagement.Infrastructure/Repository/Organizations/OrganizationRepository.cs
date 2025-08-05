@@ -10,9 +10,9 @@ namespace UserManagement.Infrastructure.Repository.Organizations
 {
     public class OrganizationRepository : IOrganizationRepository
     {
-        private readonly DapperContext2 _connectionFactory;
+        private readonly DapperContext _connectionFactory;
 
-        public OrganizationRepository(DapperContext2 connectionFactory)
+        public OrganizationRepository(DapperContext connectionFactory)
         {
             _connectionFactory = connectionFactory;
         }
@@ -34,7 +34,8 @@ namespace UserManagement.Infrastructure.Repository.Organizations
                     created_at AS CreatedAt,
                     updated_at AS UpdatedAt,
                     created_by AS CreatedBy,
-                    updated_by AS UpdatedBy
+                    updated_by AS UpdatedBy,
+                    screen_id as screenid
                 FROM manage_users.organizations 
                 WHERE is_deleted = false  and is_active=true
                 ORDER BY created_at DESC";
@@ -59,7 +60,8 @@ namespace UserManagement.Infrastructure.Repository.Organizations
                     created_at AS CreatedAt,
                     updated_at AS UpdatedAt,
                     created_by AS CreatedBy,
-                    updated_by AS UpdatedBy
+                    updated_by AS UpdatedBy,
+                    screen_id as screenid
                 FROM manage_users.organizations 
                 WHERE ext_id = @ExtId AND is_deleted = false and is_active=true";
 

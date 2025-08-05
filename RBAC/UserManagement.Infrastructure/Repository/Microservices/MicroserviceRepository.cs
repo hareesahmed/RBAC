@@ -12,9 +12,9 @@ namespace UserManagement.Infrastructure.Repository.Microservices
 {
     public class MicroserviceRepository : IMicroserviceRepository
     {
-        private readonly DapperContext2 _dbConnectionFactory;
+        private readonly DapperContext _dbConnectionFactory;
 
-        public MicroserviceRepository(DapperContext2 dbConnectionFactory)
+        public MicroserviceRepository(DapperContext dbConnectionFactory)
         {
             _dbConnectionFactory = dbConnectionFactory;
         }

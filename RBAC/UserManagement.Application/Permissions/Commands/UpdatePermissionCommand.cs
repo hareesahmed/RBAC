@@ -4,10 +4,11 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using UserManagement.Domain.Models.Common;
 
 namespace UserManagement.Application.Permissions.Commands
 {
-    public class UpdatePermissionCommand : IRequest<bool>
+    public class UpdatePermissionCommand : IRequest<ResponseEntity<bool>>
     {
         public Guid ExtId { get; set; }
         public int ResourceId { get; set; }

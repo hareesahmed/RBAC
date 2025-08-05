@@ -10,12 +10,18 @@ using System.Threading.Tasks;
 
 namespace UserManagement.Application.Permissions.CommandHandlers
 {
-    public class UpdatePermissionCommandHandler : IRequestHandler<UpdatePermissionCommand, bool>
+    using MediatR;
+    using UserManagement.Domain.IRepository;
+    using UserManagement.Domain.Models.Common;
+    using UserManagement.Domain.Models.Entity;
+
+    public class UpdatePermissionCommandHandler : IRequestHandler<UpdatePermissionCommand, ResponseEntity<bool>>
     {
         private readonly IPermissionRepository _repository;
+
         public UpdatePermissionCommandHandler(IPermissionRepository repository) => _repository = repository;
 
-        public async Task<bool> Handle(UpdatePermissionCommand request, CancellationToken cancellationToken)
+        public async Task<ResponseEntity<bool>> Handle(UpdatePermissionCommand request, CancellationToken cancellationToken)
         {
             var entity = new Permission
             {
@@ -26,11 +32,30 @@ namespace UserManagement.Application.Permissions.CommandHandlers
                 Action = request.Action,
                 Description = request.Description,
                 IsSystemPermission = request.IsSystemPermission,
-                CreatedAt= request.CreatedAt,
+                CreatedAt = request.CreatedAt,
                 UpdatedAt = DateTime.UtcNow
             };
-            return await _repository.UpdatePermissionAsync(entity);
+
+            var isUpdated = await _repository.UpdatePermissionAsync(entity);
+
+            if (!isUpdated)
+            {
+                return new ResponseEntity<bool>
+                {
+                    Result = false,
+                    StatusCode = 404,
+                    Success = false,
+                    Message = $"Permission with ID '{request.ExtId}' not found."
+                };
+            }
+
+            return new ResponseEntity<bool>
+            {
+                Result = true,
+                StatusCode = 200,
+                Success = true,
+                Message = "Permission updated successfully."
+            };
         }
     }
-
 }

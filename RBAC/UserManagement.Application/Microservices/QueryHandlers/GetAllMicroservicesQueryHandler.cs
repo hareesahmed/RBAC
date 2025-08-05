@@ -1,5 +1,4 @@
 ﻿using MediatR;
-using UserManagement.Domain.Models.Entity;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -7,10 +6,12 @@ using System.Text;
 using System.Threading.Tasks;
 using UserManagement.Application.Microservices.Queries;
 using UserManagement.Domain.IRepository.Microservices;
+using UserManagement.Domain.Models.Common;
+using UserManagement.Domain.Models.Entity;
 
 namespace UserManagement.Application.Microservices.QueryHandlers
 {
-    public class GetAllMicroservicesQueryHandler : IRequestHandler<GetAllMicroservicesQuery, List<Microservice>>
+    public class GetAllMicroservicesQueryHandler : IRequestHandler<GetAllMicroservicesQuery, ResponseEntity<List<Microservice>>>
     {
         private readonly IMicroserviceRepository _repository;
 
@@ -19,10 +20,41 @@ namespace UserManagement.Application.Microservices.QueryHandlers
             _repository = repository;
         }
 
-        public async Task<List<Microservice>> Handle(GetAllMicroservicesQuery request, CancellationToken cancellationToken)
+        public async Task<ResponseEntity<List<Microservice>>> Handle(GetAllMicroservicesQuery request, CancellationToken cancellationToken)
         {
-            return await _repository.GetAllMicroserviceAsync();
+            try
+            {
+                var microservices = await _repository.GetAllMicroserviceAsync();
+
+                if (microservices == null || microservices.Count == 0)
+                {
+                    return new ResponseEntity<List<Microservice>>
+                    {
+                        Result = null,
+                        Success = false,
+                        StatusCode = 404,
+                        Message = "No microservices found."
+                    };
+                }
+
+                return new ResponseEntity<List<Microservice>>
+                {
+                    Result = microservices,
+                    Success = true,
+                    StatusCode = 200,
+                    Message = "Microservices retrieved successfully."
+                };
+            }
+            catch (Exception ex)
+            {
+                return new ResponseEntity<List<Microservice>>
+                {
+                    Result = null,
+                    Success = false,
+                    StatusCode = 500,
+                    Message = $"Error retrieving microservices: {ex.Message}"
+                };
+            }
         }
     }
-
 }

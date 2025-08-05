@@ -29,7 +29,6 @@ namespace UserManagement.API.Controllers
 
             if (result == null)
                 return NotFound();
-
             return Ok(result);
         }
 
