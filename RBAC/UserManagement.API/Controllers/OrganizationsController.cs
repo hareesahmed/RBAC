@@ -3,60 +3,57 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using UserManagement.Application.Organizations.Commands;
 using UserManagement.Application.Organizations.Queries;
+using UserManagement.Domain.Models.Common;
 using UserManagement.Domain.Models.Entity;
-using System.Net;
 
 namespace UserManagement.API.Controllers
 {
-    [Route("api/v1/[controller]")]
+    [Route("api/v1/organizations")]
     [ApiController]
     public class OrganizationsController : ControllerBase
     {
         private readonly IMediator _mediator;
-        private readonly ILogger<UsersController> _logger;
+        private readonly ILogger<OrganizationsController> _logger;
 
-        public OrganizationsController(IMediator mediator, ILogger<UsersController> logger)
+        public OrganizationsController(IMediator mediator, ILogger<OrganizationsController> logger)
         {
             _mediator = mediator;
             _logger = logger;
         }
 
-        [HttpGet]
-        public async Task<IActionResult> GetAllOrganizations()
+        [HttpGet("GetAllOrganizations")]
+        public async Task<ActionResult<ResponseEntity<IEnumerable<Organization>>>> GetAllOrganizations()
         {
-            var list = await _mediator.Send(new GetAllOrganizationsQuery());
-            return Ok(list);
+            var result = await _mediator.Send(new GetAllOrganizationsQuery());
+            return StatusCode(result.StatusCode, result);
         }
 
-        [HttpGet("{ExtId}")]
-        public async Task<IActionResult> GetByIdOrganizations(Guid ExtId)
+        [HttpGet("GetOrganizationByExtId")]
+        public async Task<ActionResult<ResponseEntity<Organization?>>> GetByIdOrganizations([FromQuery] Guid ExtId)
         {
-            var organization = await _mediator.Send(new GetOrganizationByIdQuery { ExtId = ExtId });
-            return organization == null ? NotFound($"Organization with ID '{ExtId}' not found.") : Ok(organization);
-        }
-        [HttpPost]
-        public async Task<IActionResult> CreateOrganizations([FromBody] CreateOrganizationCommand command)
-        {
-            var id = await _mediator.Send(command);
-            return StatusCode(StatusCodes.Status201Created, id);
+            var result = await _mediator.Send(new GetOrganizationByIdQuery { ExtId = ExtId });
+            return StatusCode(result.StatusCode, result);
         }
 
-        [HttpPut("{ExtId}")]
-        public async Task<IActionResult> UpdateOrganizations(Guid ExtId, [FromBody] UpdateOrganizationCommand command)
+        [HttpPost("CreateOrganization")]
+        public async Task<ActionResult<ResponseEntity<Guid>>> Create([FromBody] CreateOrganizationCommand command)
         {
-            if (ExtId != command.ExtId) return BadRequest("Mismatched ID");
             var result = await _mediator.Send(command);
-            return result ? Ok("Organizations Updated Successfully") : NotFound("Organizations not Found");
+            return StatusCode(result.StatusCode, result);
         }
 
-        [HttpDelete("{ExtId}")]
-        public async Task<IActionResult> DeleteOrganizations(Guid ExtId)
+        [HttpPut("UpdateOrganizationByExtId")]
+        public async Task<ActionResult<ResponseEntity<bool>>> UpdateOrganizations([FromQuery] Guid ExtId, [FromBody] UpdateOrganizationCommand command)
         {
-            var result = await _mediator.Send(new DeleteOrganizationCommand { ExtId = ExtId });
-            return result ? Ok("Organizations Deleted Successfully") : NotFound("Organizations not Found");
+            var result = await _mediator.Send(command);
+            return StatusCode(result.StatusCode, result);
         }
 
-    
+        [HttpDelete("DeleteOrganizationByExtId")]
+        public async Task<ActionResult<ResponseEntity<bool>>> Delete([FromQuery] Guid ExtId)
+        {
+            var result = await _mediator.Send(new DeleteOrganizationCommand(ExtId));
+            return StatusCode(result.StatusCode, result);
+        }
     }
 }
-

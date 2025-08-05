@@ -5,10 +5,11 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using UserManagement.Domain.Models.Common;
 
 namespace UserManagement.Application.Organizations.Commands
 {
-    public class UpdateOrganizationCommand : IRequest<bool>
+    public class UpdateOrganizationCommand : IRequest<ResponseEntity<bool>>
     {
         public Guid ExtId { get; set; }
         public string Name { get; set; } = string.Empty;
@@ -21,5 +22,4 @@ namespace UserManagement.Application.Organizations.Commands
         public DateTime CreatedAt { get; set; }
 
     }
-
 }

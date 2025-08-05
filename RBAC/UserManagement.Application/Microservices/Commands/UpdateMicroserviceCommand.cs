@@ -4,10 +4,11 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using UserManagement.Domain.Models.Common;
 
 namespace UserManagement.Application.Microservices.Commands
 {
-    public class UpdateMicroserviceCommand : IRequest<bool>
+    public class UpdateMicroserviceCommand : IRequest<ResponseEntity<bool>>
     {
         public Guid ExtId { get; set; }
         public string Name { get; set; } = string.Empty;
@@ -19,5 +20,4 @@ namespace UserManagement.Application.Microservices.Commands
         public string? HealthCheckEndpoint { get; set; }
         public string? DocumentationUrl { get; set; }
     }
-
 }

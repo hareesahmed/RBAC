@@ -2,65 +2,58 @@
 using Microsoft.AspNetCore.Mvc;
 using UserManagement.Application.Microservices.Commands;
 using UserManagement.Application.Microservices.Queries;
+using UserManagement.Domain.Models.Common;
+using UserManagement.Domain.Models.Entity;
 
 namespace UserManagement.API.Controllers
 {
     [ApiController]
-    [Route("api/v1/[controller]")]
+    [Route("api/v1/microservices")]
     [Tags("Service URL")]
     public class MicroserviceController : ControllerBase
     {
         private readonly IMediator _mediator;
-        private readonly ILogger<UsersController> _logger;
-        public MicroserviceController(IMediator mediator, ILogger<UsersController> logger)
+        private readonly ILogger<MicroserviceController> _logger;
+
+        public MicroserviceController(IMediator mediator, ILogger<MicroserviceController> logger)
         {
             _mediator = mediator;
             _logger = logger;
         }
 
-        [HttpGet]
-        public async Task<IActionResult> GetAll()
+        [HttpGet("GetAllMicroservices")]
+        public async Task<ActionResult<ResponseEntity<IEnumerable<Microservice>>>> GetAll()
         {
             var result = await _mediator.Send(new GetAllMicroservicesQuery());
-            return Ok(result);
+            return StatusCode(result.StatusCode, result);
         }
 
-        [HttpGet("{ExtId}")]
-        public async Task<IActionResult> GetById(Guid ExtId)
+        [HttpGet("GetMicroserviceByExtId")]
+        public async Task<ActionResult<ResponseEntity<Microservice>>> GetById([FromQuery] Guid ExtId)
         {
             var result = await _mediator.Send(new GetMicroserviceByIdQuery(ExtId));
-            if (result == null)
-                return NotFound();
-
-            return Ok(result);
+            return StatusCode(result.StatusCode, result);
         }
 
-
-        [HttpPost]
-        public async Task<IActionResult> Create([FromBody] CreateMicroserviceCommand command)
+        [HttpPost("CreateMicroservice")]
+        public async Task<ActionResult<ResponseEntity<Guid>>> Create([FromBody] CreateMicroserviceCommand command)
         {
-            if (!ModelState.IsValid)
-                return BadRequest(ModelState);
-
-            var id = await _mediator.Send(command);
-            return Ok(new { Id = id });
-        }
-
-        [HttpPut("{ExtId}")]
-        public async Task<IActionResult> Update(Guid ExtId, [FromBody] UpdateMicroserviceCommand command)
-        {
-            if (ExtId != command.ExtId)
-                return BadRequest("Mismatched Microservice ID");
-
             var result = await _mediator.Send(command);
-            return Ok(new { Success = result });
+            return StatusCode(result.StatusCode, result);
         }
 
-        [HttpDelete("{ExtId}")]
-        public async Task<IActionResult> Delete(Guid ExtId)
+        [HttpPut("UpdateMicroserviceByExtId")]
+        public async Task<ActionResult<ResponseEntity<bool>>> Update([FromQuery] Guid ExtId, [FromBody] UpdateMicroserviceCommand command)
+        {
+            var result = await _mediator.Send(command);
+            return StatusCode(result.StatusCode, result);
+        }
+
+        [HttpDelete("DeleteMicroserviceByExtId")]
+        public async Task<ActionResult<ResponseEntity<bool>>> Delete([FromQuery] Guid ExtId)
         {
             var result = await _mediator.Send(new DeleteMicroserviceCommand(ExtId));
-            return Ok(new { Success = result });
+            return StatusCode(result.StatusCode, result);
         }
     }
 }

@@ -1,8 +1,9 @@
 ﻿using MediatR;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using UserManagement.Application.Permissions.Commands;
 using UserManagement.Application.Permissions.Queries;
+using UserManagement.Domain.Models.Common;
+using UserManagement.Domain.Models.Entity;
 
 namespace UserManagement.API.Controllers
 {
@@ -11,53 +12,47 @@ namespace UserManagement.API.Controllers
     public class PermissionsController : ControllerBase
     {
         private readonly IMediator _mediator;
-        private readonly ILogger<UsersController> _logger;
-        public PermissionsController(IMediator mediator, ILogger<UsersController> logger)
+        private readonly ILogger<PermissionsController> _logger;
+
+        public PermissionsController(IMediator mediator, ILogger<PermissionsController> logger)
         {
             _mediator = mediator;
             _logger = logger;
         }
 
-
-        [HttpGet]
-        public async Task<IActionResult> GetAllPermissions()
+        [HttpGet("GetAllPermissions")]
+        public async Task<ActionResult<ResponseEntity<IEnumerable<Permission>>>> GetAllPermissions()
         {
-            var list = await _mediator.Send(new GetAllPermissionsQuery());
-            return Ok(list);
+            var result = await _mediator.Send(new GetAllPermissionsQuery());
+            return StatusCode(result.StatusCode, result);
         }
 
-        [HttpGet("{ExtId}")]
-        public async Task<IActionResult> GetByIdPermissions(Guid ExtId)
+        [HttpGet("GetPermissionByExtId")]
+        public async Task<ActionResult<ResponseEntity<Permission?>>> GetByIdPermissions([FromQuery] Guid ExtId)
         {
-            var permission = await _mediator.Send(new GetByIdPermissionQuery { ExtId = ExtId });
-            return permission == null ? NotFound($"Permission with ID '{ExtId}' not found.") : Ok(permission);
-        }
-        [HttpPost]
-        public async Task<IActionResult> CreatePermissions([FromBody] CreatePermissionCommand command)
-        {
-            var id = await _mediator.Send(command);
-            //return CreatedAtAction(nameof(GetByIdPermissions), (id), new { Message = "Permission created successfully.", Id = id });
-            return Ok(new
-            {
-                message = "Permission created successfully.",
-                Id = id
-            });
+            var result = await _mediator.Send(new GetByExtIdPermissionQuery { ExtId = ExtId });
+            return StatusCode(result.StatusCode, result);
         }
 
-        [HttpPut("{ExtId}")]
-        public async Task<IActionResult> UpdatePermissions(Guid ExtId, [FromBody] UpdatePermissionCommand command)
+        [HttpPost("CreatePermission")]
+        public async Task<ActionResult<ResponseEntity<Guid>>> CreatePermissions([FromBody] CreatePermissionCommand command)
         {
-            if (ExtId != command.ExtId) return BadRequest("Mismatched ID");
             var result = await _mediator.Send(command);
-            return result ? Ok("Permission updatad successfully") : NotFound("Permission not found");
+            return StatusCode(result.StatusCode, result);
         }
 
-        [HttpDelete("{ExtId}")]
-        public async Task<IActionResult> DeletePermissions(Guid ExtId)
+        [HttpPut("UpdatePermissionByExtId")]
+        public async Task<ActionResult<ResponseEntity<bool>>> UpdatePermissions([FromQuery] Guid ExtId, [FromBody] UpdatePermissionCommand command)
+        {
+            var result = await _mediator.Send(command);
+            return StatusCode(result.StatusCode, result);
+        }
+
+        [HttpDelete("DeletePermissionByExtId")]
+        public async Task<ActionResult<ResponseEntity<bool>>> DeletePermissions([FromQuery] Guid ExtId)
         {
             var result = await _mediator.Send(new DeletePermissionCommand { ExtId = ExtId });
-            return result ? Ok("Permission deleted successfully") : NotFound("Permission not found");
+            return StatusCode(result.StatusCode, result);
         }
-
     }
 }

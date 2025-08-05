@@ -46,7 +46,6 @@ namespace UserManagement.Application.MenuItems.CommandHandlers
                 };
 
                 var id = await _repo.CreateAsync(menuItem);
-
                 return new ResponseEntity<Guid>
                 {
                     Result = id,

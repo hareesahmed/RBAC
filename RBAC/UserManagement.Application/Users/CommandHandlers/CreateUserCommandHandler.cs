@@ -6,7 +6,6 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Dapper;
-using MediatR;
 using UserManagement.Application.Users.Commands;
 using UserManagement.Domain.Models.Entity;
 
