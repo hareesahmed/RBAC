@@ -1,10 +1,9 @@
 ﻿using MediatR;
 using Microsoft.AspNetCore.Mvc;
-using System;
-using System.Collections.Generic;
-using System.Threading.Tasks;
 using UserManagement.Application.RolesPermissions.Commands;
 using UserManagement.Application.RolesPermissions.Queries;
+using UserManagement.Domain.Models.Common;
+using UserManagement.Domain.Models.Entity;
 
 namespace UserManagement.API.Controllers
 {
@@ -21,18 +20,18 @@ namespace UserManagement.API.Controllers
         }
 
         // POST: api/RolePermissions
-        [HttpPost]
-        public async Task<IActionResult> Create([FromBody] CreateRolePermissionCommand command)
+        [HttpPost("CreateRolePermissions")]
+        public async Task<ActionResult<ResponseEntity<Guid>>> Create([FromBody] CreateRolePermissionCommand command)
         {
             var result = await _mediator.Send(command);
-            return CreatedAtAction(nameof(GetByRoleId), new { roleId = command.RoleId }, new { id = result });
+            return StatusCode(result.StatusCode,result);
         }
 
-        // GET: api/RolePermissions/role/{roleId}
-        [HttpGet("role/{roleId}")]
-        public async Task<IActionResult> GetByRoleId(int roleId)
+        // GET: api/RolePermissions/GetRolePermissionByExtId
+        [HttpGet("GetRolePermissionByExtId")]
+        public async Task<ActionResult<ResponseEntity<RolePermission?>>> GetRolePermissionByExtId(Guid extId)
         {
-            var result = await _mediator.Send(new GetRolePermissionsByRoleIdQuery(roleId));
+            var result = await _mediator.Send(new GetRolePermissionsByExtIdQuery { ExtId = extId });
             return Ok(result);
         }
 

@@ -34,14 +34,27 @@ namespace UserManagement.Infrastructure.Repository.RolesPermissions
             return await connection.ExecuteScalarAsync<Guid>(sql, rolePermission);
         }
 
-        public async Task<IEnumerable<RolePermission>> GetByRoleIdAsync(int roleId)
+        public async Task<RolePermission?> GetRolePermissionByExtIdAsync(Guid ExtId)
         {
             const string sql = @"
-            SELECT role_id as RoleId, permission_id as PermissionId, granted_at as GrantedAt, granted_by as GrantedBy FROM manage_users.role_permissions
-            WHERE role_id = @RoleId";
+            SELECT 
+            id AS Id,
+            role_id as RoleId, 
+            permission_id as PermissionId, 
+            granted_at as GrantedAt, 
+            granted_by as GrantedBy,
+            is_active AS IsActive,
+            screen_id AS ScreenId,
+            is_deleted AS IsDeleted,
+            created_by AS CreatedBy,
+            created_at AS CreatedAt,
+            updated_by AS UpdatedBy,
+            updated_at AS UpdatedAt
+            FROM manage_users.role_permissions
+            WHERE ext_id = @ExtId";
 
             using var connection = await _dbConnectionFactory.GetOpenConnectionAsync();
-            return await connection.QueryAsync<RolePermission>(sql, new { RoleId = roleId });
+            return await connection.QueryFirstOrDefaultAsync<RolePermission>(sql, new { ExtId = ExtId });
         }
     }
 }

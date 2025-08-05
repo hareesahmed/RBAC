@@ -13,9 +13,9 @@ namespace UserManagement.Infrastructure.Repository.Permissions
 {
     public class PermissionRepository : IPermissionRepository
     {
-        private readonly DapperContext2 _connectionFactory;
+        private readonly DapperContext _connectionFactory;
 
-        public PermissionRepository(DapperContext2 connectionFactory)
+        public PermissionRepository(DapperContext connectionFactory)
         {
             _connectionFactory = connectionFactory;
         }

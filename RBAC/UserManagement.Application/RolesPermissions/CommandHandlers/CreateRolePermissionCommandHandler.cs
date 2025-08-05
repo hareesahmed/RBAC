@@ -7,10 +7,11 @@ using System.Text;
 using System.Threading.Tasks;
 using UserManagement.Application.RolesPermissions.Commands;
 using UserManagement.Domain.IRepository.RolesPermissions;
+using UserManagement.Domain.Models.Common;
 
 namespace UserManagement.Application.RolesPermissions.CommandHandlers
 {
-    public class CreateRolePermissionCommandHandler : IRequestHandler<CreateRolePermissionCommand, Guid>
+    public class CreateRolePermissionCommandHandler : IRequestHandler<CreateRolePermissionCommand, ResponseEntity<Guid>>
     {
         private readonly IRolePermissionRepository _repository;
 
@@ -19,7 +20,7 @@ namespace UserManagement.Application.RolesPermissions.CommandHandlers
             _repository = repository;
         }
 
-        public async Task<Guid> Handle(CreateRolePermissionCommand request, CancellationToken cancellationToken)
+        public async Task<ResponseEntity<Guid>> Handle(CreateRolePermissionCommand request, CancellationToken cancellationToken)
         {
             var rolePermission = new RolePermission
             {
@@ -30,7 +31,15 @@ namespace UserManagement.Application.RolesPermissions.CommandHandlers
                 GrantedAt = DateTime.UtcNow
             };
 
-            return await _repository.CreateRolePermissionAsync(rolePermission);
+            var result = await _repository.CreateRolePermissionAsync(rolePermission);
+
+            return new ResponseEntity<Guid>
+            {
+                Result = result,
+                StatusCode = 201,
+                Success = true,
+                Message = "RolePermission created successfully"
+            };
         }
     }
 
