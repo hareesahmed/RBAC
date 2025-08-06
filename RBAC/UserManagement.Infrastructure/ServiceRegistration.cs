@@ -54,7 +54,6 @@ namespace UserManagement.Infrastructure
             services.AddScoped<IScreenRepository, ScreenRepository>();
             services.AddScoped<IScreenActionRepository, ScreenActionRepository>();
             services.AddSingleton<DapperContext>();
-            services.AddSingleton<DapperContext2>();
         }
     }
 }

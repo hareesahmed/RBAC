@@ -8,7 +8,6 @@ using UserManagement.Domain.IRepository.Users;
 using UserManagement.Domain.Models.Entity;
 using UserManagement.Domain.Models.Responses;
 using UserManagement.Infrastructure.DbConnection;
-using static Microsoft.EntityFrameworkCore.DbLoggerCategory;
 
 namespace UserManagement.Infrastructure.Repository.Users
 {
@@ -39,108 +38,63 @@ namespace UserManagement.Infrastructure.Repository.Users
         public async Task<Guid> CreateUsersAsync(User user)
         {
             const string query = @"
-        INSERT INTO manage_users.users (
-            organization_id, username, email, password_hash,
-            first_name, last_name, phone, avatar_url, is_active,
-            is_verified, preferences, created_by, updated_by
-        )
-        VALUES (
-            @OrganizationId, @Username, @Email, @PasswordHash,
-            @FirstName, @LastName, @Phone, @AvatarUrl, @IsActive,
-            @IsVerified, @Preferences::jsonb, @CreatedBy, @UpdatedBy
-        )
-        RETURNING ext_id;";
+                    INSERT INTO manage_users.users (
+                        organization_id, username, email, password_hash,
+                        first_name, last_name, phone, avatar_url, is_active,
+                        is_verified, preferences, created_by, updated_by
+                    )
+                    VALUES (
+                        @OrganizationId, @Username, @Email, @PasswordHash,
+                        @FirstName, @LastName, @Phone, @AvatarUrl, @IsActive,
+                        @IsVerified, @Preferences::jsonb, @CreatedBy, @UpdatedBy
+                    )
+                    RETURNING ext_id;";
 
-           
+
             using var connection = await _dbConnectionFactory.GetOpenConnectionAsync();
             user.ExtId = Guid.NewGuid();
             var result = await connection.ExecuteAsync(query, user);
             return result > 0 ? user.ExtId : Guid.Empty;
-
-
         }
         public async Task<bool> DeleteUsersAsync(Guid extId)
         {
             var query = @"
-        UPDATE manage_users.users 
-        SET is_deleted = true,
-            updated_at = CURRENT_TIMESTAMP
-        WHERE ext_id = @ExtId;";
+                    UPDATE manage_users.users 
+                    SET is_deleted = true,
+                        updated_at = CURRENT_TIMESTAMP
+                    WHERE ext_id = @ExtId;";
 
             using var connection = await _dbConnectionFactory.GetOpenConnectionAsync();
-            var affectedRows =await connection.ExecuteAsync(query, new { ExtId = extId });
+            var affectedRows = await connection.ExecuteAsync(query, new { ExtId = extId });
             return affectedRows > 0;
         }
-
-   
-
         public async Task<bool> UpdateUsersAsync(User user)
         {
             using var connection = await _dbConnectionFactory.GetOpenConnectionAsync();
-
             const string query = @"
-        UPDATE manage_users.users
-        SET
-            username = @Username,
-            email = @Email,
-            first_name = @FirstName,
-            last_name = @LastName,
-            phone = @Phone,
-            avatar_url = @AvatarUrl,
-            is_active = @IsActive,
-            is_verified = @IsVerified,
-            updated_at = CURRENT_TIMESTAMP,
-            updated_by = @UpdatedBy,
-            preferences = @Preferences::jsonb
-        WHERE ext_id = @ExtId;";
+                  UPDATE manage_users.users
+                  SET
+                      username = @Username,
+                      email = @Email,
+                      first_name = @FirstName,
+                      last_name = @LastName,
+                      phone = @Phone,
+                      avatar_url = @AvatarUrl,
+                      is_active = @IsActive,
+                      is_verified = @IsVerified,
+                      updated_at = CURRENT_TIMESTAMP,
+                      updated_by = @UpdatedBy,
+                      preferences = @Preferences::jsonb
+                  WHERE ext_id = @ExtId;";
 
             var result = await connection.ExecuteAsync(query, user);
             return result > 0;
-
         }
 
-        //public async Task<Guid> CreateAsync(User user)
-        //{
-        //    using var connection = new NpgsqlConnection(_connectionstring);
-        //    var parameters = new
-        //    {
-        //        p_username = user.Username,
-        //        p_lastname = user.LastName
-        //    };
-
-        //    //var newId = await connection.ExecuteScalarAsync<Guid>(
-        //    //    "SELECT insert_order(@p_order_date::date, @p_total_amount);", parameters);
-
-        //    const string sql = "INSERT INTO Users (Username, LastName) VALUES (@p_username, @p_lastname) RETURNING Id;";
-        //    var newId = await connection.ExecuteScalarAsync<Guid>(sql, parameters);
-        //    user.Id = newId;
-        //    return user.Id;
-        //}
-
-        //public async Task<Guid> CreateAsync(User user)
-        //{
-        //    using var connection = new NpgsqlConnection(_connectionstring);
-        //    const string sql = @"
-        //    INSERT INTO manage_users.users (
-        //        organization_id, username, email, password_hash,
-        //        first_name, last_name, phone, avatar_url, is_active,
-        //        is_verified, preferences, created_by, updated_by
-        //    )
-        //    VALUES (
-        //        @OrganizationId, @Username, @Email, @PasswordHash,
-        //        @FirstName, @LastName, @Phone, @AvatarUrl, @IsActive,
-        //        @IsVerified, @Preferences::jsonb, @CreatedBy, @UpdatedBy
-        //    )
-        //    RETURNING id;";
-
-        //    var newId = await connection.ExecuteScalarAsync<Guid>(sql, user);
-        //    user.Id = newId;
-        //    return user.Id;
-        //}
-
+       
         public async Task<LoginDTO> GetLoginDetailsByUserIdAsync(Guid userId)
         {
-            const string sql = "SELECT manage_users.get_user_login_details2(@UserId)";
+            const string sql = "SELECT manage_users.get_user_login_details(@UserId)";
 
             using var connection = await _dbConnectionFactory.GetOpenConnectionAsync();
 
