@@ -26,8 +26,8 @@ namespace UserManagement.API.Controllers
             return Ok(roleList);
         }
 
-        [HttpGet("{ExtId}")]
-        public async Task<IActionResult> GetRoleById(Guid ExtId)
+        [HttpGet("GetRoleByExtId")]
+        public async Task<IActionResult> GetRoleByExtId(Guid ExtId)
         {
             var result = await _mediator.Send(new GetRoleByIdQuery(ExtId));
 
@@ -44,15 +44,15 @@ namespace UserManagement.API.Controllers
             return CreatedAtAction(nameof(CreateRole), new { id = roleId }, new { id = roleId });
         }
 
-        [HttpPut]
-        public async Task<IActionResult> UpdateRole([FromBody] UpdateRoleCommand command)
+        [HttpPut("UpdateRoleByExtId")]
+        public async Task<IActionResult> UpdateRoleByExtId([FromBody] UpdateRoleCommand command)
         {
             var updatedId = await _mediator.Send(command);
             return Ok(new { Message = "Role updated successfully", Id = updatedId });
         }
 
-        [HttpDelete("{ExtId}")]
-        public async Task<IActionResult> DeleteRole(Guid ExtId)
+        [HttpDelete("DeleteRoleByExtId")]
+        public async Task<IActionResult> DeleteRoleByExtId(Guid ExtId)
         {
             var result = await _mediator.Send(new DeleteRoleCommand(ExtId));
             if (!result)

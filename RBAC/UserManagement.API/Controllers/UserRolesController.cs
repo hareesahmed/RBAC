@@ -22,8 +22,8 @@ namespace UserManagement.API.Controllers
             _logger = logger;
         }
 
-        [HttpGet("{ExtId}")]
-        public async Task<IActionResult> GetUserRoleById(Guid ExtId)
+        [HttpGet("GetUserRoleByExtId")]
+        public async Task<IActionResult> GetUserRoleByExtId(Guid ExtId)
         {
             var result = await _mediator.Send(new GetUserRoleByIdQuery(ExtId));
 
@@ -32,7 +32,7 @@ namespace UserManagement.API.Controllers
             return Ok(result);
         }
 
-        [HttpPost("CreateUserRoles")]
+        [HttpPost("CreateUserRole")]
         public async Task<IActionResult> CreateUserRole([FromBody] CreateUserRoleCommand command)
         {
             var userRoleId = await _mediator.Send(command);
@@ -41,8 +41,8 @@ namespace UserManagement.API.Controllers
 
         }
 
-        [HttpDelete("{ExtId}")]
-        public async Task<IActionResult> DeleteUserRole(Guid ExtId)
+        [HttpDelete("DeleteUserRoleByExtId")]
+        public async Task<IActionResult> DeleteUserRoleByExtId(Guid ExtId)
         {
             var result = await _mediator.Send(new DeleteUserRoleCommand { ExtId = ExtId });
             return StatusCode(result.StatusCode, result);

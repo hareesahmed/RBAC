@@ -20,18 +20,17 @@ namespace UserManagement.API.Controllers
             _logger = logger;
         }
 
-        [HttpPost]
+        [HttpPost("CreateUsers")]
         public async Task<IActionResult> Create([FromBody] CreateUsersCommand command)
         {
             _logger.LogInformation("Create user request received: {@Command}", command);
             var result = await _mediator.Send(command);
             _logger.LogInformation("User created successfully with ID: {UserId}", result);
             return StatusCode(result.StatusCode, result);
-            //return Ok(result); ; 
         }
 
-        [HttpPut("{ExtId}")]
-        public async Task<IActionResult> Update(Guid ExtId, [FromBody] UpdateUsersCommand command)
+        [HttpPut("UpdateUserByExtId")]
+        public async Task<IActionResult> UpdateUserByExtId(Guid ExtId, [FromBody] UpdateUsersCommand command)
         {
             _logger.LogInformation("Update user request received for ID: {UserId} with data: {@Command}", ExtId, command);
 
@@ -43,31 +42,15 @@ namespace UserManagement.API.Controllers
             return Ok(result);
         }
 
-        //[HttpDelete("{ExtId}")]
-        //public async Task<IActionResult> Delete(Guid ExtId)
-        //{
-        //    _logger.LogWarning("Delete user request received for ID: {UserId}", ExtId);
-
-        //    await _mediator.Send(new DeleteUserCommand { ExtId = ExtId });
-
-        //    _logger.LogInformation("User deleted successfully with ID: {UserId}", ExtId);
-
-        //    return Ok(new
-        //    {
-        //        message = "User deleted successfully.",
-        //        ExtId = ExtId
-        //    });
-        //}
-
-        [HttpDelete("{extId}")]
-        public async Task<IActionResult> Delete(Guid extId)
+        [HttpDelete("DeleteUserByExtId")]
+        public async Task<IActionResult> DeleteUserByExtId(Guid extId)
         {
             var result = await _mediator.Send(new DeleteUserCommand { ExtId = extId });
             return Ok(result);
         }
 
-        [HttpGet("{ExtId}")]
-        public async Task<IActionResult> GetById(Guid ExtId)
+        [HttpGet("GetUserByExtId")]
+        public async Task<IActionResult> GetUserByExtId(Guid ExtId)
         {
             _logger.LogInformation("Get user by ID request received: {UserId}", ExtId);
 
@@ -77,8 +60,8 @@ namespace UserManagement.API.Controllers
             return StatusCode(response.StatusCode, response);
         }
 
-        [HttpGet]
-        public async Task<IActionResult> GetAll()
+        [HttpGet("GetUsers")]
+        public async Task<IActionResult> GetUsers()
         {
             _logger.LogInformation("Get all users request received");
 
@@ -89,7 +72,7 @@ namespace UserManagement.API.Controllers
             return StatusCode(response.StatusCode, response);
         }
 
-        [HttpGet("{userId}/login-details")]
+        [HttpGet("GetLoginDetailsByUserId")]
         public async Task<IActionResult> GetLoginDetails(Guid userId)
         {
             var query = new GetLoginDetailsQuery(userId);
