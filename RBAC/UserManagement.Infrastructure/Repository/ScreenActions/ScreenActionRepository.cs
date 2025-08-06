@@ -62,7 +62,8 @@ namespace UserManagement.Infrastructure.Repository
         public async Task<bool> DeleteScreenActionsAsync(Guid ExtId)
         {
             using var connection = _connectionFactory.CreateConnection();
-            var query = @"Update manage_users.screen_actions Set is_deleted=true WHERE ext_id = @ExtId";
+            var query = @"Update manage_users.screen_actions Set is_deleted=true,is_active = false
+                         WHERE ext_id = @ExtId";
             var result= await connection.ExecuteAsync(query, new {ExtId = ExtId });
             return result > 0;
         }

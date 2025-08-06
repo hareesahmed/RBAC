@@ -5,10 +5,11 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using UserManagement.Domain.Models.Common;
 
 namespace UserManagement.Application.Screens.Commands
 {
-    public class UpdateScreenCommand : IRequest<bool>
+    public class UpdateScreenCommand : IRequest<ResponseEntity<bool>>
     {
         public Guid ExtId { get; set; }
         public int MicroserviceId { get; set; }

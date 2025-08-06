@@ -1,9 +1,9 @@
 ﻿using MediatR;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using UserManagement.Application.Screens.Commands;
 using UserManagement.Application.Screens.Queries;
-using UserManagement.Application.Screens.QueryHandlers;
+using UserManagement.Domain.Models.Common;
+using UserManagement.Domain.Models.Entity;
 
 namespace UserManagement.API.Controllers
 {
@@ -26,10 +26,10 @@ namespace UserManagement.API.Controllers
             return Ok(list);
         }
 
-        [HttpGet("{ExtId}")]
-        public async Task<IActionResult> GetByIdScreen(Guid ExtId)
+        [HttpGet("GetScreenByExtId")]
+        public async Task<ActionResult<ResponseEntity<Screen?>>> GetScreenByExtId(Guid ExtId)
         {
-            var Screen = await _mediator.Send(new GetScreenByIdQuery { ExtId = ExtId });
+            var Screen = await _mediator.Send(new GetScreenByExtIdQuery { ExtId = ExtId });
             return Screen == null ? NotFound($"Screen with ID '{ExtId}' not found.") : Ok(Screen);
         }
 
@@ -40,20 +40,19 @@ namespace UserManagement.API.Controllers
             return StatusCode(StatusCodes.Status201Created, id);
         }
 
-        [HttpPut("{ExtId}")]
-        public async Task<IActionResult> UpdateScreen(Guid ExtId, [FromBody] UpdateScreenCommand command)
+        [HttpPut("UpdateScreenByExtId")]
+        public async Task<ActionResult<ResponseEntity<bool>>> UpdateScreen(Guid ExtId, [FromBody] UpdateScreenCommand command)
         {
             if (ExtId != command.ExtId) return BadRequest("Mismatched ID");
             var result = await _mediator.Send(command);
-            return result ? Ok("Screen Updated Successfully") : NotFound("Screen not Found");
+            return StatusCode(result.StatusCode, result);
         }
 
-        [HttpDelete("{ExtId}")]
-        public async Task<IActionResult> DeleteScreen(Guid ExtId)
+        [HttpDelete("DeleteScreenByExtId")]
+        public async Task<ActionResult<ResponseEntity<bool>>> DeleteScreen(Guid ExtId)
         {
             var result = await _mediator.Send(new DeleteScreenCommand { ExtId = ExtId });
-            return result ? Ok("Screen Deleted Successfully") : NotFound("Screen not Found");
+            return StatusCode(result.StatusCode, result);
         }
-
     }
 }
