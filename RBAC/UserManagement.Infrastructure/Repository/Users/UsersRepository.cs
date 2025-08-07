@@ -31,7 +31,7 @@ namespace UserManagement.Infrastructure.Repository.Users
 
         public async Task<User> GetByIdUsersAsync(Guid ExtId)
         {
-            const string sql = "SELECT organization_id as OrganizationId,username as Username,email as Email,password_hash as PasswordHash,first_name as FirstName,last_name as LastName, phone as Phone,avatar_url as AvatarUrl,is_active as IsActive,is_verified as IsVerified,preferences as Preferences,created_at as CreatedAt,created_by as CreatedBy ,updated_at as UpdatedAt,updated_by as UpdatedBy FROM manage_users.users WHERE ext_id = @ExtId;";
+            const string sql = "SELECT ext_id as ExtId,organization_id as OrganizationId,username as Username,email as Email,password_hash as PasswordHash,first_name as FirstName,last_name as LastName, phone as Phone,avatar_url as AvatarUrl,is_active as IsActive,is_verified as IsVerified,preferences as Preferences,created_at as CreatedAt,created_by as CreatedBy ,updated_at as UpdatedAt,updated_by as UpdatedBy FROM manage_users.users WHERE ext_id = @ExtId;";
             using var connection = await _dbConnectionFactory.GetOpenConnectionAsync();
             return await connection.QueryFirstOrDefaultAsync<User>(sql, new { ExtId = ExtId });
         }

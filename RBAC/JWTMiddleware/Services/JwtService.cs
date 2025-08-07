@@ -1,4 +1,5 @@
-﻿using Microsoft.Extensions.Configuration;
+﻿using AuthenticationMiddleware.Configuration;
+using Microsoft.Extensions.Configuration;
 using Microsoft.IdentityModel.Tokens;
 using System;
 using System.Collections.Generic;
@@ -8,7 +9,6 @@ using System.Security.Claims;
 using System.Text;
 using System.Threading.Tasks;
 using UserManagement.Domain.Models.Entity;
-using UserManagement.Infrastructure.Shared.Shared.JWTMiddleware.Configuration;
 
 namespace AuthenticationMiddleware.Services
 {
@@ -29,10 +29,10 @@ namespace AuthenticationMiddleware.Services
         {
             var claims = new List<Claim>
             {
-                new(ClaimTypes.NameIdentifier, user.id.ToString()),
+                new(ClaimTypes.NameIdentifier, user.ExtId.ToString()),
                 new(ClaimTypes.Name, user.Username),
                 new(ClaimTypes.Email, user.Email),
-                new("organization_id", user.organization_id.ToString()),
+                new("organization_id", user.OrganizationId.ToString()),
                 new("first_name", user.FirstName),
                 new("last_name", user.LastName),
                 new(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString()),

@@ -1,10 +1,11 @@
-﻿using MediatR;
+﻿using AuthenticationMiddleware.Services;
+using JWTMiddleware.Auth.Command;
+using MediatR;
 using Microsoft.Extensions.Logging;
 using UserManagement.Domain.IRepository.Users;
 using UserManagement.Domain.Models.Common;
 using UserManagement.Domain.Models.Responses;
-using UserManagement.Infrastructure.Shared.Shared.JWTMiddleware.Auth.Command;
-using UserManagement.Infrastructure.Shared.Shared.JWTMiddleware.Services;
+
 
 namespace JWTMiddleware.Auth.CommandHandler
 {
@@ -51,7 +52,7 @@ namespace JWTMiddleware.Auth.CommandHandler
                     int newAttempts = user.FailedLoginAttempts + 1;
                     DateTime? lockUntil = newAttempts >= 5 ? DateTime.UtcNow.AddMinutes(5) : null;
 
-                    await _authRepository.UpdateFailedLoginAsync(user.Id, newAttempts, lockUntil);
+                    await _authRepository.UpdateFailedLoginAsync(user.ExtId, newAttempts, lockUntil);
 
                     return new ResponseEntity<LoginResponse>
                     {
@@ -82,16 +83,16 @@ namespace JWTMiddleware.Auth.CommandHandler
                     };
                 }
 
-                await _authRepository.ResetFailedLoginAsync(user.id);
+                await _authRepository.ResetFailedLoginAsync(user.ExtId);
 
-                var roles = await _authRepository.GetUserRolesAsync(user.id);
-                var permissions = await _authRepository.GetUserPermissionsAsync(user.id);
+                var roles = await _authRepository.GetUserRolesAsync(user.ExtId);
+                var permissions = await _authRepository.GetUserPermissionsAsync(user.ExtId);
 
                 var accessToken = _jwtService.GenerateAccessToken(user, roles, permissions);
                 var refreshToken = _jwtService.GenerateRefreshToken();
 
-                Guid sessionId = await _authRepository.CreateUserSessionAsync(user.id, accessToken, refreshToken);
-                await _authRepository.RbacAuditlog(user.OrganizationId, user.id, "NewSession", sessionId);
+                Guid sessionId = await _authRepository.CreateUserSessionAsync(user.ExtId, accessToken, refreshToken);
+                await _authRepository.RbacAuditlog(user.OrganizationId, user.ExtId, "NewSession", sessionId);
 
                 var response = new LoginResponse
                 {
@@ -99,9 +100,9 @@ namespace JWTMiddleware.Auth.CommandHandler
                     RefreshToken = refreshToken,
                     TokenType = "Bearer",
                     ExpiresIn = 3600,
-                    User = new Domain.Models.Responses.UserInfoResponse
+                    User = new UserInfoResponse
                     {
-                        Id = user.id,
+                        Id = user.ExtId,
                         Username = user.Username,
                         Email = user.Email,
                         FirstName = user.FirstName,

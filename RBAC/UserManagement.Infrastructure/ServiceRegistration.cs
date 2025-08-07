@@ -8,8 +8,6 @@ using UserManagement.Domain.IRepository.Resources;
 using UserManagement.Domain.IRepository.Roles;
 using UserManagement.Domain.IRepository.UserRoles;
 using UserManagement.Infrastructure.DbConnection;
-using UserManagement.Infrastructure.IRepository.Auth;
-using UserManagement.Infrastructure.Repository.Auth;
 using UserManagement.Infrastructure.Repository.MenuItems;
 using UserManagement.Infrastructure.Repository.NavigationMenus;
 using UserManagement.Infrastructure.Repository.Organizations;

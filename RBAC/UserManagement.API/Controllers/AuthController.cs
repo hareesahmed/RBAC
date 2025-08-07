@@ -120,7 +120,7 @@ namespace UserManagement.API.Controllers
 
                 var userInfo = new UserInfoResponse
                 {
-                    Id = user.Id,
+                    Ext_Id = user.ExtId,
                     Username = user.Username,
                     Email = user.Email,
                     FirstName = user.FirstName,
