@@ -101,43 +101,43 @@ namespace UserManagement.API.Controllers
             }
         }
 
-        [HttpGet("me")]
-        [Authorize]
-        public async Task<IActionResult> GetCurrentUser()
-        {
-            try
-            {
-                var userIdClaim = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
-                if (!Guid.TryParse(userIdClaim, out var userId))
-                    return BadRequest(new { message = "Invalid user ID in token" });
+        //[HttpGet("me")]
+        //[Authorize]
+        //public async Task<IActionResult> GetCurrentUser()
+        //{
+        //    try
+        //    {
+        //        var userIdClaim = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+        //        if (!Guid.TryParse(userIdClaim, out var userId))
+        //            return BadRequest(new { message = "Invalid user ID in token" });
 
-                var user = await _userRepository.GetByIdUsersAsync(userId);
-                if (user == null)
-                    return NotFound(new { message = "User not found" });
+        //        var user = await _userRepository.GetByIdUsersAsync(userId);
+        //        if (user == null)
+        //            return NotFound(new { message = "User not found" });
 
-                var roles = await _authService.GetUserRolesAsync(user.ExtId);
-                var permissions = await _authService.GetUserPermissionsAsync(user.ExtId);
+        //        var roles = await _authService.GetUserRolesAsync(user.ExtId);
+        //        var permissions = await _authService.GetUserPermissionsAsync(user.ExtId);
 
-                var userInfo = new UserInfoResponse
-                {
-                    ExtId = user.ExtId,
-                    Username = user.Username,
-                    Email = user.Email,
-                    FirstName = user.FirstName,
-                    LastName = user.LastName,
-                    OrganizationId = user.OrganizationId,
-                    Roles = roles.ToList(),
-                    Permissions = permissions.ToList()
-                };
+        //        var userInfo = new UserInfoResponse
+        //        {
+        //          //  Ext_Id = user.ExtId,
+        //            Username = user.Username,
+        //            Email = user.Email,
+        //            FirstName = user.FirstName,
+        //            LastName = user.LastName,
+        //            OrganizationId = user.OrganizationId,
+        //            Roles = roles.ToList(),
+        //            Permissions = permissions.ToList()
+        //        };
 
-                return Ok(userInfo);
-            }
-            catch (Exception ex)
-            {
-                _logger.LogError(ex, "Error getting current user info");
-                return StatusCode(500, new { message = "Internal server error" });
-            }
-        }
+        //        return Ok(userInfo);
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        _logger.LogError(ex, "Error getting current user info");
+        //        return StatusCode(500, new { message = "Internal server error" });
+        //    }
+        //}
 
         [HttpPost("change-password")]
         [Authorize]

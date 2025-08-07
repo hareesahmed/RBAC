@@ -40,9 +40,9 @@ namespace AuthenticationMiddleware.Services
             return Dappercontext.CreateConnection();
         }
 
-        public async Task<IEnumerable<string>> GetUserPermissionsAsync(Guid extId)
+        public async Task<IEnumerable<string>> GetUserPermissionsAsync(int roleId, Guid extId)
         {
-            var cacheKey = $"user_permissions_{extId}";
+            var cacheKey = $"user_permissions_{roleId}";
 
             if (_cache.TryGetValue(cacheKey, out IEnumerable<string>? cachedPermissions))
             {
@@ -157,7 +157,7 @@ namespace AuthenticationMiddleware.Services
         {
             using var connection = CreateConnection();
             return await connection.QueryFirstOrDefaultAsync<UserDto>(
-                @"SELECT u.id as UserId, u.username as UserName, u.email as Email, u.first_name as FirstName, r.role_name as RoleName, u.is_active as IsActive
+                @"SELECT u.id as UserId, u.username as UserName, u.email as Email, u.first_name as FirstName, r.role_name as RoleName,r.id as RoleId, u.is_active as IsActive
           FROM manage_users.users u join manage_users.user_roles ur on u.id=ur.user_id
 		  join manage_users.roles r on ur.role_id=r.id
           WHERE u.username = @Username
@@ -189,7 +189,7 @@ namespace AuthenticationMiddleware.Services
                 @"UPDATE manage_users.users 
               SET failed_login_attempts = 0, locked_until = NULL, 
                   last_login_at = @Now, updated_at = @Now, updated_by = @UserId 
-              WHERE ext_id = @ExtId",
+              WHERE ext_id = @ExtId and id=@UserId",
                 new
                 {
                     Now = DateTime.UtcNow,
@@ -197,34 +197,44 @@ namespace AuthenticationMiddleware.Services
                     ExtId=extId
                 });
         }
-        public async Task<Guid> CreateUserSessionAsync(int userId, string sessionToken, string? refreshToken)
+        public async Task<int> CreateUserSessionAsync(int userId, string sessionToken, string? refreshToken)
         {
-            using var connection = CreateConnection();
-            var sessionId = Guid.NewGuid();
-            var now = DateTime.UtcNow;
-            var expiresAt = now.AddHours(1); // adjust as needed
+            try
+            {
+                using var connection = CreateConnection();
+                var extId = Guid.NewGuid();
+                var now = DateTime.UtcNow;
+                var expiresAt = now.AddHours(1); // adjust as needed
 
-            var insertQuery = @"
+                var insertQuery = @"
         INSERT INTO manage_users.user_sessions (
-            id, user_id, session_token, refresh_token, ip_address,
+            ext_id, user_id, session_token, refresh_token, ip_address,
             user_agent, is_active, expires_at, created_at, last_accessed_at
         ) VALUES (
-            @Id, @UserId, @SessionToken, @RefreshToken, null,
+            @ExtId, @UserId, @SessionToken, @RefreshToken, null,
             @UserAgent, true, @ExpiresAt, @CreatedAt, @LastAccessedAt
-        )";
+        )
+        RETURNING id;";
 
-            await connection.ExecuteAsync(insertQuery, new
+                var insertedId = await connection.ExecuteScalarAsync<int>(insertQuery, new
+                {
+                    ExtId = extId,
+                    UserId = userId,
+                    SessionToken = sessionToken,
+                    RefreshToken = refreshToken,
+                    UserAgent = "unknown",
+                    ExpiresAt = expiresAt,
+                    CreatedAt = now,
+                    LastAccessedAt = now
+                });
+
+                return insertedId;
+            }
+            catch (Exception ex)
             {
-                Id = sessionId,
-                UserId = userId,
-                SessionToken = sessionToken,
-                UserAgent = "unknown",
-                ExpiresAt = expiresAt,
-                CreatedAt = now,
-                LastAccessedAt = now,
-                RefreshToken = refreshToken
-            });
-            return sessionId;
+                Console.WriteLine("Error while creating session: " + ex.Message);
+                throw; // This will help bubble the error to your API logger
+            }
         }
 
         public async Task<bool> RbacAuditlog(int OrgainzationId, int UserId, string Action, int sessionId)
@@ -237,7 +247,8 @@ namespace AuthenticationMiddleware.Services
             user_id, 
             action, 
             resource_type, 
-            resource_id, 
+            resource_id,
+            ext_id,
             session_id, 
             created_at
         )
@@ -246,7 +257,8 @@ namespace AuthenticationMiddleware.Services
             @UserId, 
             @Action, 
             @ResourceType, 
-            @ResourceId, 
+            @ResorceId
+            @Ext_id, 
             @SessionId, 
             @CreatedAt
         );";
@@ -256,8 +268,9 @@ namespace AuthenticationMiddleware.Services
                 OrganizationId = OrgainzationId,
                 UserId,
                 Action,
-                ResourceType = "SomeResource",
-                ResourceId = Guid.NewGuid(),
+                ResourceType = "EndPoint",
+                ResorceId=1,
+                Ext_id = Guid.NewGuid(),
                 SessionId = sessionId,
                 CreatedAt = DateTime.UtcNow
             };

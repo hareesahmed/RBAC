@@ -10,7 +10,7 @@ namespace UserManagement.Domain.Models.Entity
 {
     public class User : AuditableEntity
     {
-
+        public int Id { get; set; }
         [Required(ErrorMessage = "Organization ID is required")]
         public int OrganizationId { get; set; }
 

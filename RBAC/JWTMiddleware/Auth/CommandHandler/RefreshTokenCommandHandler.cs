@@ -95,8 +95,8 @@ namespace JWTMiddleware.Auth.CommandHandler
 
                 //  Generate new tokens
                 var roles = await _authService.GetUserRolesAsync(user.ExtId);
-                var permissions = await _authService.GetUserPermissionsAsync(user.ExtId);
-                var newAccessToken = _jwtService.GenerateAccessToken(user, roles, permissions);
+                var permissions = await _authService.GetUserPermissionsAsync(5,user.ExtId);
+                var newAccessToken = _jwtService.GenerateAccessToken(user, "string", permissions);
                 var newRefreshToken = _jwtService.GenerateRefreshToken();
 
                 return new ResponseEntity<RefreshTokenResponse>

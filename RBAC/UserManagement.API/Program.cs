@@ -1,8 +1,11 @@
+using JWTMiddleware.Auth.Command;
 using MediatR;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
 using Npgsql;
 using UserManagement.Infrastructure;
+using Serilog;
+using Shared.JWTMiddleware.Middleware;
 using System.Data;
 using System.Text;
 using AuthenticationMiddleware.Extensions;

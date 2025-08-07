@@ -47,20 +47,20 @@ namespace JWTMiddleware.Auth.CommandHandler
                     };
                 }
 
-                if (!BCrypt.Net.BCrypt.Verify(request.Password, user.PasswordHash))
-                {
-                    int newAttempts = user.FailedLoginAttempts + 1;
-                    DateTime? lockUntil = newAttempts >= 5 ? DateTime.UtcNow.AddMinutes(5) : null;
+                //if (!BCrypt.Net.BCrypt.Verify(request.Password, user.PasswordHash))
+                //{
+                //    int newAttempts = user.FailedLoginAttempts + 1;
+                //    DateTime? lockUntil = newAttempts >= 5 ? DateTime.UtcNow.AddMinutes(5) : null;
 
-                    await _authRepository.UpdateFailedLoginAsync(user.ExtId, newAttempts, lockUntil);
+                //    await _authRepository.UpdateFailedLoginAsync(user.ExtId, newAttempts, lockUntil);
 
-                    return new ResponseEntity<LoginResponse>
-                    {
-                        StatusCode = 401,
-                        Success = false,
-                        Message = "Invalid username or password"
-                    };
-                }
+                //    return new ResponseEntity<LoginResponse>
+                //    {
+                //        StatusCode = 401,
+                //        Success = false,
+                //        Message = "Invalid username or password"
+                //    };
+                //}
 
                 if (!user.IsVerified || !user.IsActive)
                 {
@@ -83,15 +83,16 @@ namespace JWTMiddleware.Auth.CommandHandler
                     };
                 }
 
-                await _authRepository.ResetFailedLoginAsync(user.ExtId);
-                var roles = await _authRepository.GetUserRolesAsync(user.ExtId);
-                var permissions = await _authRepository.GetUserPermissionsAsync(user.ExtId);
+                await _authRepository.ResetFailedLoginAsync(user.Id,user.ExtId);
 
-                var accessToken = _jwtService.GenerateAccessToken(user, roles, permissions);
+                //var roles = await _authRepository.GetUserRolesAsync(user.ExtId);
+                var permissions = await _authRepository.GetUserPermissionsAsync(validatedUser.RoleId, user.ExtId);
+
+                var accessToken = _jwtService.GenerateAccessToken(user, validatedUser.RoleName, permissions);
                 var refreshToken = _jwtService.GenerateRefreshToken();
 
-                Guid sessionId = await _authRepository.CreateUserSessionAsync(user.ExtId, accessToken, refreshToken);
-                await _authRepository.RbacAuditlog(user.OrganizationId, user.ExtId, "NewSession", sessionId);
+                int sessionId = await _authRepository.CreateUserSessionAsync(user.Id, accessToken, refreshToken);
+                //await _authRepository.RbacAuditlog(user.OrganizationId, user.Id, "NewSession", sessionId);
 
                 var response = new LoginResponse
                 {
@@ -107,7 +108,7 @@ namespace JWTMiddleware.Auth.CommandHandler
                         FirstName = user.FirstName,
                         LastName = user.LastName,
                         OrganizationId = user.OrganizationId,
-                        Roles = roles.ToList(),
+                        Roles = validatedUser.RoleName,
                         Permissions = permissions.ToList()
                     }
                 };

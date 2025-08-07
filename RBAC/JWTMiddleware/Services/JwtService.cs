@@ -3,6 +3,7 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.IdentityModel.Tokens;
 using System;
 using System.Collections.Generic;
+using System.Data;
 using System.IdentityModel.Tokens.Jwt;
 using System.Linq;
 using System.Security.Claims;
@@ -25,7 +26,7 @@ namespace AuthenticationMiddleware.Services
             _config = configuration;
         }
 
-        public string GenerateAccessToken(User user, IEnumerable<string> roles, IEnumerable<string> permissions)
+        public string GenerateAccessToken(User user, string roles, IEnumerable<string> permissions)
         {
             var claims = new List<Claim>
             {
@@ -36,14 +37,15 @@ namespace AuthenticationMiddleware.Services
                 new("first_name", user.FirstName),
                 new("last_name", user.LastName),
                 new(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString()),
-                new(JwtRegisteredClaimNames.Iat, DateTimeOffset.UtcNow.ToUnixTimeSeconds().ToString(), ClaimValueTypes.Integer64)
+                new(JwtRegisteredClaimNames.Iat, DateTimeOffset.UtcNow.ToUnixTimeSeconds().ToString(), ClaimValueTypes.Integer64),
+                new (ClaimTypes.Role, roles)
             };
 
-            // Add roles
-            foreach (var role in roles)
-            {
-                claims.Add(new Claim(ClaimTypes.Role, role));
-            }
+            //// Add roles
+            //foreach (var role in roles)
+            //{
+            //    claims.Add(new Claim(ClaimTypes.Role, role));
+            //}
 
             // Add permissions
             foreach (var permission in permissions)

@@ -10,7 +10,7 @@ namespace AuthenticationMiddleware.Services
 {
     public interface IJwtService
     {
-        string GenerateAccessToken(User user, IEnumerable<string> roles, IEnumerable<string> permissions);
+        string GenerateAccessToken(User user, string roles, IEnumerable<string> permissions);
         string GenerateRefreshToken();
         ClaimsPrincipal? GetPrincipalFromExpiredToken(string token);
         bool ValidateToken(string token);
