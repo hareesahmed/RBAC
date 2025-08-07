@@ -1,7 +1,7 @@
 ﻿using Microsoft.IdentityModel.Tokens;
 using System.Text;
 
-namespace UserManagement.Infrastructure.Shared.Shared.JWTMiddleware.Configuration
+namespace AuthenticationMiddleware.Configuration
 {
     public class JwtConfiguration
     {

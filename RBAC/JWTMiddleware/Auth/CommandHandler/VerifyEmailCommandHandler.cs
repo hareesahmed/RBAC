@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 using UserManagement.Infrastructure.Shared.Shared.JWTMiddleware.Services;
 using UserManagement.Infrastructure.Shared.Shared.JWTMiddleware.Auth.Command;
 
-namespace UserManagement.Infrastructure.Shared.Shared.JWTMiddleware.Auth.CommandHandler
+namespace JWTMiddleware.Auth.CommandHandler
 {
     public class VerifyEmailCommandHandler : IRequestHandler<VerifyEmailCommand, bool>
     {

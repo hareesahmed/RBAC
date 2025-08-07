@@ -14,7 +14,7 @@ using UserManagement.Domain.IRepository.UserRoles;
 using UserManagement.Infrastructure.Shared.Shared.JWTMiddleware.Services;
 using UserManagement.Infrastructure.Shared.Shared.JWTMiddleware.Auth.Command;
 
-namespace UserManagement.Infrastructure.Shared.Shared.JWTMiddleware.Auth.CommandHandler
+namespace JWTMiddleware.Auth.CommandHandler
 {
     public class RegisterUserCommandHandler : IRequestHandler<RegisterUserCommand, Guid>
     {

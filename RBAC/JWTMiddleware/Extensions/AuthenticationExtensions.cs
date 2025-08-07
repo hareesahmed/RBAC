@@ -1,5 +1,4 @@
-﻿using AuthenticationMiddleware.Configuration;
-using Microsoft.AspNetCore.Authentication.JwtBearer;
+﻿using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -12,10 +11,9 @@ using System.Text;
 using System.Threading.Tasks;
 using UserManagement.Domain.IRepository.Auth;
 using UserManagement.Infrastructure.Repository.Auth;
-using UserManagement.Infrastructure.Shared.Shared.JWTMiddleware.Middleware;
-using UserManagement.Infrastructure.Shared.Shared.JWTMiddleware.Services;
+using UserManagement.Infrastructure.Shared.Shared.JWTMiddleware.Configuration;
 
-namespace UserManagement.Infrastructure.Shared.Shared.JWTMiddleware.Extensions
+namespace AuthenticationMiddleware.Extensions
 {
     public static class AuthenticationExtensions
     {

@@ -6,7 +6,7 @@ using UserManagement.Domain.Models.Responses;
 using UserManagement.Infrastructure.Shared.Shared.JWTMiddleware.Auth.Command;
 using UserManagement.Infrastructure.Shared.Shared.JWTMiddleware.Services;
 
-namespace UserManagement.Infrastructure.Shared.Shared.JWTMiddleware.Auth.CommandHandler
+namespace JWTMiddleware.Auth.CommandHandler
 {
     public class LoginUserCommandHandler : IRequestHandler<LoginUserCommand, ResponseEntity<LoginResponse>>
     {
@@ -46,12 +46,12 @@ namespace UserManagement.Infrastructure.Shared.Shared.JWTMiddleware.Auth.Command
                     };
                 }
 
-                if (!BCrypt.Net.BCrypt.Verify(request.Password, user.password_hash))
+                if (!BCrypt.Net.BCrypt.Verify(request.Password, user.PasswordHash))
                 {
-                    int newAttempts = user.failed_login_attempts + 1;
+                    int newAttempts = user.FailedLoginAttempts + 1;
                     DateTime? lockUntil = newAttempts >= 5 ? DateTime.UtcNow.AddMinutes(5) : null;
 
-                    await _authRepository.UpdateFailedLoginAsync(user.id, newAttempts, lockUntil);
+                    await _authRepository.UpdateFailedLoginAsync(user.Id, newAttempts, lockUntil);
 
                     return new ResponseEntity<LoginResponse>
                     {
@@ -61,7 +61,7 @@ namespace UserManagement.Infrastructure.Shared.Shared.JWTMiddleware.Auth.Command
                     };
                 }
 
-                if (!user.is_verified || !user.IsActive)
+                if (!user.IsVerified|| !user.IsActive)
                 {
                     return new ResponseEntity<LoginResponse>
                     {
@@ -71,7 +71,7 @@ namespace UserManagement.Infrastructure.Shared.Shared.JWTMiddleware.Auth.Command
                     };
                 }
 
-                var validatedUser = await _authRepository.ValidateUserAsync(user.Username, user.password_hash, request.SelectedRole);
+                var validatedUser = await _authRepository.ValidateUserAsync(user.Username, user.PasswordHash, request.SelectedRole);
                 if (validatedUser == null)
                 {
                     return new ResponseEntity<LoginResponse>
@@ -91,7 +91,7 @@ namespace UserManagement.Infrastructure.Shared.Shared.JWTMiddleware.Auth.Command
                 var refreshToken = _jwtService.GenerateRefreshToken();
 
                 Guid sessionId = await _authRepository.CreateUserSessionAsync(user.id, accessToken, refreshToken);
-                await _authRepository.RbacAuditlog(user.organization_id, user.id, "NewSession", sessionId);
+                await _authRepository.RbacAuditlog(user.OrganizationId, user.id, "NewSession", sessionId);
 
                 var response = new LoginResponse
                 {
@@ -106,7 +106,7 @@ namespace UserManagement.Infrastructure.Shared.Shared.JWTMiddleware.Auth.Command
                         Email = user.Email,
                         FirstName = user.FirstName,
                         LastName = user.LastName,
-                        OrganizationId = user.organization_id,
+                        OrganizationId = user.OrganizationId,
                         Roles = roles.ToList(),
                         Permissions = permissions.ToList()
                     }

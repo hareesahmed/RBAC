@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 using UserManagement.Infrastructure.Shared.Shared.JWTMiddleware.Auth.Command;
 using UserManagement.Infrastructure.Shared.Shared.JWTMiddleware.Services;
 
-namespace UserManagement.Infrastructure.Shared.Shared.JWTMiddleware.Auth.CommandHandler
+namespace JWTMiddleware.Auth.CommandHandler
 {
     public class ChangePasswordCommandHandler : IRequestHandler<ChangePasswordCommand, Unit>
     {

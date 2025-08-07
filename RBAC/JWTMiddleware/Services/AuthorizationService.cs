@@ -14,7 +14,7 @@ using UserManagement.Domain.Models.Entity;
 using UserManagement.Domain.Models.Requests;
 using UserManagement.Infrastructure.DbConnection;
 
-namespace UserManagement.Infrastructure.Shared.Shared.JWTMiddleware.Services
+namespace AuthenticationMiddleware.Services
 {
     public class AuthorizationService : IAuthorizationService
     {
@@ -39,9 +39,9 @@ namespace UserManagement.Infrastructure.Shared.Shared.JWTMiddleware.Services
             return Dappercontext.CreateConnection();
         }
 
-        public async Task<IEnumerable<string>> GetUserPermissionsAsync(Guid userId)
+        public async Task<IEnumerable<string>> GetUserPermissionsAsync(Guid extId)
         {
-            var cacheKey = $"user_permissions_{userId}";
+            var cacheKey = $"user_permissions_{extId}";
 
             if (_cache.TryGetValue(cacheKey, out IEnumerable<string>? cachedPermissions))
             {
@@ -49,17 +49,17 @@ namespace UserManagement.Infrastructure.Shared.Shared.JWTMiddleware.Services
             }
 
             const string sql = @"
-                SELECT DISTINCT p.code
+                SELECT DISTINCT p.permission_code
                 FROM manage_users.users u
                 JOIN manage_users.user_roles ur ON u.id = ur.user_id
                 JOIN manage_users.role_permissions rp ON ur.role_id = rp.role_id
                 JOIN manage_users.permissions p ON rp.permission_id = p.id
-                WHERE u.id = @UserId AND u.is_active = true AND ur.is_active = true";
+                WHERE u.ext_id = @ExtId AND u.is_active = true AND ur.is_deleted = false";
 
             try
             {
                 using var connection = await Dappercontext.GetOpenConnectionAsync();
-                var permissions = await connection.QueryAsync<string>(sql, new { UserId = userId });
+                var permissions = await connection.QueryAsync<string>(sql, new { ExtId = extId });
 
                 var permissionList = permissions.ToList();
                 _cache.Set(cacheKey, permissionList, TimeSpan.FromMinutes(15));
@@ -68,14 +68,14 @@ namespace UserManagement.Infrastructure.Shared.Shared.JWTMiddleware.Services
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "Error retrieving permissions for user {UserId}", userId);
+                _logger.LogError(ex, "Error retrieving permissions for user {UserId}", extId);
                 return Enumerable.Empty<string>();
             }
         }
 
-        public async Task<IEnumerable<string>> GetUserRolesAsync(Guid userId)
+        public async Task<IEnumerable<string>> GetUserRolesAsync(Guid extId)
         {
-            var cacheKey = $"user_roles_{userId}";
+            var cacheKey = $"user_roles_{extId}";
 
             if (_cache.TryGetValue(cacheKey, out IEnumerable<string>? cachedRoles))
             {
@@ -83,16 +83,16 @@ namespace UserManagement.Infrastructure.Shared.Shared.JWTMiddleware.Services
             }
 
             const string sql = @"
-                SELECT DISTINCT r.code
+                SELECT DISTINCT r.role_code
                 FROM manage_users.users u
                 JOIN manage_users.user_roles ur ON u.id = ur.user_id
                 JOIN manage_users.roles r ON ur.role_id = r.id
-                WHERE u.id = @UserId AND u.is_active = true AND ur.is_active = true AND r.is_active = true";
+                WHERE u.ext_id = @ExtId AND u.is_active = true AND ur.is_deleted = false AND r.is_active = true";
 
             try
             {
                 using var connection = await Dappercontext.GetOpenConnectionAsync();
-                var roles = await connection.QueryAsync<string>(sql, new { UserId = userId });
+                var roles = await connection.QueryAsync<string>(sql, new { ExtId = extId });
 
                 var roleList = roles.ToList();
                 _cache.Set(cacheKey, roleList, TimeSpan.FromMinutes(15));
@@ -101,7 +101,7 @@ namespace UserManagement.Infrastructure.Shared.Shared.JWTMiddleware.Services
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "Error retrieving roles for user {UserId}", userId);
+                _logger.LogError(ex, "Error retrieving roles for user {UserId}", extId);
                 return Enumerable.Empty<string>();
             }
         }
@@ -119,7 +119,7 @@ namespace UserManagement.Infrastructure.Shared.Shared.JWTMiddleware.Services
 
         public async Task<Guid> RegisterUserAsync(User user)
         {
-            var hash = BCrypt.Net.BCrypt.HashPassword(user.password_hash);
+            var hash = BCrypt.Net.BCrypt.HashPassword(user.PasswordHash);
 
             const string sql = @"
             SELECT manage_users.register_user(
@@ -136,7 +136,7 @@ namespace UserManagement.Infrastructure.Shared.Shared.JWTMiddleware.Services
 
             return await _db.ExecuteScalarAsync<Guid>(sql, new
             {
-                user.organization_id,
+                user.OrganizationId,
                 user.Username,
                 user.Email,
                 PasswordHash = hash,
@@ -169,7 +169,7 @@ namespace UserManagement.Infrastructure.Shared.Shared.JWTMiddleware.Services
                 new { Username = username, Password = password, Role = role });
         }
 
-        public async Task UpdateFailedLoginAsync(Guid userId, int attempts, DateTime? lockUntil)
+        public async Task UpdateFailedLoginAsync(Guid extId, int attempts, DateTime? lockUntil)
         {
             using var connection = CreateConnection();
             await connection.ExecuteAsync(
@@ -181,7 +181,7 @@ namespace UserManagement.Infrastructure.Shared.Shared.JWTMiddleware.Services
                     Attempts = attempts,
                     LockUntil = lockUntil,
                     Now = DateTime.UtcNow,
-                    UserId = userId
+                    UserId = extId
                 });
         }
 

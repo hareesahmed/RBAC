@@ -5,7 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace UserManagement.Infrastructure.Shared.Shared.JWTMiddleware.Auth.Command
+namespace JWTMiddleware.Auth.Command
 {
     public class RegisterUserCommand : IRequest<Guid>
     {

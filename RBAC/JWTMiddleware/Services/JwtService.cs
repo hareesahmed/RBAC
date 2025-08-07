@@ -10,7 +10,7 @@ using System.Threading.Tasks;
 using UserManagement.Domain.Models.Entity;
 using UserManagement.Infrastructure.Shared.Shared.JWTMiddleware.Configuration;
 
-namespace UserManagement.Infrastructure.Shared.Shared.JWTMiddleware.Services
+namespace AuthenticationMiddleware.Services
 {
     public class JwtService : IJwtService
     {

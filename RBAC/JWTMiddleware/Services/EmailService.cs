@@ -7,7 +7,7 @@ using System.Text;
 using System.Threading.Tasks;
 using Microsoft.Extensions.Configuration;
 
-namespace UserManagement.Infrastructure.Shared.Shared.JWTMiddleware.Services
+namespace AuthenticationMiddleware.Services
 {
     public class EmailService : IEmailService
     {

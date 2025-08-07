@@ -7,7 +7,7 @@ using UserManagement.Domain.DTO;
 using UserManagement.Domain.Models.Entity;
 using UserManagement.Domain.Models.Requests;
 
-namespace UserManagement.Infrastructure.Shared.Shared.JWTMiddleware.Services
+namespace AuthenticationMiddleware.Services
 {
     public interface IAuthorizationService
     {
@@ -24,6 +24,6 @@ namespace UserManagement.Infrastructure.Shared.Shared.JWTMiddleware.Services
         Task<Guid> CreateUserSessionAsync(Guid userId, string sessionToken, string? refreshToken);
         Task<bool> RbacAuditlog(Guid OrgainzationId, Guid UserId, string Action, Guid sessionId);
         Task<UserSession?> GetUserSessionAsync(Guid userId, string accessToken, string refreshToken);
-        Task<User> GetActiveUserByUsernameAsync(Guid userId);
+        Task<User> GetActiveUserByUsernameAsync(Guid extId);
     }
 }

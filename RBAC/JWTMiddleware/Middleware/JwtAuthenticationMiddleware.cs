@@ -7,9 +7,8 @@ using System.Linq;
 using System.Security.Claims;
 using System.Text;
 using System.Threading.Tasks;
-using UserManagement.Infrastructure.Shared.Shared.JWTMiddleware.Services;
 
-namespace UserManagement.Infrastructure.Shared.Shared.JWTMiddleware.Middleware
+namespace AuthenticationMiddleware.Middleware
 {
     public class JwtAuthenticationMiddleware
     {

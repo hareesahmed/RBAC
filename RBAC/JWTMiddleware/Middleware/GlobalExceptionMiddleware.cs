@@ -7,7 +7,7 @@ using System.Net.Http;
 using System.Text.Json;
 using System.Threading.Tasks;
 
-namespace UserManagement.Infrastructure.Shared.Shared.JWTMiddleware.Middleware
+namespace Shared.JWTMiddleware.Middleware
 {
     public class GlobalExceptionMiddleware
     {

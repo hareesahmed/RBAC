@@ -7,7 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace UserManagement.Infrastructure.Shared.Shared.JWTMiddleware.Services
+namespace AuthenticationMiddleware.Services
 {
     public interface IPasswordService
     {

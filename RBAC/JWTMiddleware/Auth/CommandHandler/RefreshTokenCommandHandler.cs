@@ -12,7 +12,7 @@ using UserManagement.Domain.Models.Responses;
 using UserManagement.Infrastructure.Shared.Shared.JWTMiddleware.Auth.Command;
 using UserManagement.Infrastructure.Shared.Shared.JWTMiddleware.Services;
 
-namespace UserManagement.Infrastructure.Shared.Shared.JWTMiddleware.Auth.CommandHandler
+namespace JWTMiddleware.Auth.CommandHandler
 {
     public class RefreshTokenCommandHandler : IRequestHandler<RefreshTokenCommand, ResponseEntity<RefreshTokenResponse>>
     {

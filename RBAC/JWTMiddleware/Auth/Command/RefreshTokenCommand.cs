@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 using UserManagement.Domain.Models.Common;
 using UserManagement.Domain.Models.Responses;
 
-namespace UserManagement.Infrastructure.Shared.Shared.JWTMiddleware.Auth.Command
+namespace JWTMiddleware.Auth.Command
 {
     public class RefreshTokenCommand : IRequest<ResponseEntity<RefreshTokenResponse>>
     {

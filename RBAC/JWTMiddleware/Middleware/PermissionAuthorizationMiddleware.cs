@@ -7,7 +7,7 @@ using System.Security.Claims;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace UserManagement.Infrastructure.Shared.Shared.JWTMiddleware.Middleware
+namespace Shared.JWTMiddleware.Middleware
 {
     public class PermissionAuthorizationMiddleware
     {

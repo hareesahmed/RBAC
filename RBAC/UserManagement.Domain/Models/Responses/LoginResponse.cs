@@ -8,11 +8,10 @@ namespace UserManagement.Domain.Models.Responses
 {
     public class LoginResponse
     {
-        
-            public string? Token { get; set; }                 // JWT token, if login is successful
-            public string? UserName { get; set; }                  // Role used for token generation
-            public string Role { get; set; }    // True if user has multiple roles and no selection made
-            public Guid UserId { get; set; }  // Sent if role selection is needed
-        
+        public string AccessToken { get; set; } = string.Empty;
+        public string RefreshToken { get; set; } = string.Empty;
+        public string TokenType { get; set; } = string.Empty;
+        public int ExpiresIn { get; set; }
+        public UserInfoResponse User { get; set; } = new();
     }
 }
