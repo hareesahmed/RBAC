@@ -1,0 +1,17 @@
+﻿################################################################################
+# This .gitignore file was automatically created by Microsoft(R) Visual Studio.
+################################################################################
+
+/.vs
+/RBAC/.vs
+/RBAC/ExceptionMiddleware/bin/Debug/net6.0
+/RBAC/ExceptionMiddleware/obj
+/RBAC/GlobalExceptionMiddleware/obj
+/RBAC/UserManagement.API/bin/Debug
+/RBAC/UserManagement.API/obj
+/RBAC/UserManagement.Application/bin/Debug/net8.0
+/RBAC/UserManagement.Application/obj
+/RBAC/UserManagement.Domain/bin/Debug/net8.0
+/RBAC/UserManagement.Domain/obj
+/RBAC/UserManagement.Infrastructure/bin/Debug/net8.0
+/RBAC/UserManagement.Infrastructure/obj

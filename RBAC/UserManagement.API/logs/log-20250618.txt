@@ -1,0 +1,14 @@
+2025-06-18 12:51:31.703 +05:30 [INF] User profile is available. Using 'C:\Users\NUFIAL AHMED\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2025-06-18 12:51:32.190 +05:30 [INF] Now listening on: https://localhost:7125
+2025-06-18 12:51:32.192 +05:30 [INF] Now listening on: http://localhost:5033
+2025-06-18 12:51:32.258 +05:30 [INF] Application started. Press Ctrl+C to shut down.
+2025-06-18 12:51:32.262 +05:30 [INF] Hosting environment: Development
+2025-06-18 12:51:32.263 +05:30 [INF] Content root path: C:\Users\NUFIAL AHMED\source\repos\user-management-7\RBAC\UserManagement.API\
+2025-06-18 12:51:33.997 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7125/swagger/index.html - -
+2025-06-18 12:51:34.310 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7125/swagger/index.html - - - 200 - text/html;charset=utf-8 318.7087ms
+2025-06-18 12:51:34.335 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7125/_framework/aspnetcore-browser-refresh.js - -
+2025-06-18 12:51:34.336 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7125/_vs/browserLink - -
+2025-06-18 12:51:34.347 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7125/_framework/aspnetcore-browser-refresh.js - - - 200 16521 application/javascript;+charset=utf-8 12.0736ms
+2025-06-18 12:51:34.455 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7125/_vs/browserLink - - - 200 - text/javascript;+charset=UTF-8 119.0749ms
+2025-06-18 12:51:34.500 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7125/swagger/v1/swagger.json - -
+2025-06-18 12:51:34.531 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7125/swagger/v1/swagger.json - - - 200 - application/json;charset=utf-8 30.4386ms
