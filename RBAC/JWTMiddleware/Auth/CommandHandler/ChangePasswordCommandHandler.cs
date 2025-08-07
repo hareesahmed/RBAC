@@ -1,11 +1,11 @@
-﻿using MediatR;
+﻿using AuthenticationMiddleware.Services;
+using JWTMiddleware.Auth.Command;
+using MediatR;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using UserManagement.Infrastructure.Shared.Shared.JWTMiddleware.Auth.Command;
-using UserManagement.Infrastructure.Shared.Shared.JWTMiddleware.Services;
 
 namespace JWTMiddleware.Auth.CommandHandler
 {
@@ -25,11 +25,11 @@ namespace JWTMiddleware.Auth.CommandHandler
             if (user == null)
                 throw new UnauthorizedAccessException("User not found");
 
-            if (!BCrypt.Net.BCrypt.Verify(request.OldPassword, user.password_hash))
+            if (!BCrypt.Net.BCrypt.Verify(request.OldPassword, user.PasswordHash))
                 throw new UnauthorizedAccessException("Old password is incorrect");
 
             string newHashed = BCrypt.Net.BCrypt.HashPassword(request.NewPassword);
-            await _userRepository.UpdatePasswordAsync(user.id, newHashed);
+            await _userRepository.UpdatePasswordAsync(user.ExtId, newHashed);
 
             return Unit.Value;
         }

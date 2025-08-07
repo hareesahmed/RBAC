@@ -1,5 +1,4 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
-using UserManagement.Domain.IRepository.Auth;
 using UserManagement.Domain.IRepository.MenuItems;
 using UserManagement.Domain.IRepository.NavigationMenus;
 using UserManagement.Domain.IRepository.Organizations;

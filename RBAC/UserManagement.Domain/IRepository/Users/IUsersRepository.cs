@@ -12,7 +12,7 @@ namespace UserManagement.Domain.IRepository.Users
     {
         Task<Guid> CreateUsersAsync(User user);
         Task<bool> UpdateUsersAsync(User user);
-        Task<User> GetByIdUsersAsync(Guid ExtId);
+        Task<User> GetByIdUsersAsync(Guid extId);
         Task<IEnumerable<User>> GetAllUsersAsync();
         Task<bool> DeleteUsersAsync(Guid ExtId);
         Task<LoginDTO> GetLoginDetailsByUserIdAsync(Guid userId);

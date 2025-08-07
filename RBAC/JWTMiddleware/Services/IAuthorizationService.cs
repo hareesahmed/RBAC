@@ -14,7 +14,7 @@ namespace AuthenticationMiddleware.Services
         Task<IEnumerable<string>> GetUserPermissionsAsync(Guid userId);
         Task<IEnumerable<string>> GetUserRolesAsync(Guid extId);
         Task<User> GetUserByIdAsync(Guid UserId);
-        Task UpdatePasswordAsync(Guid userId, string newPasswordHash);
+        Task UpdatePasswordAsync(Guid extId, string newPasswordHash);
         Task<int> RegisterUserAsync(User user);
         Task UpdateUserVerificationStatusAsync(Guid userId);
         Task<User> GetUserByUsernameAsync(string username);

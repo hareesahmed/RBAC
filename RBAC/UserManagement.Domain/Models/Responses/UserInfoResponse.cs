@@ -8,7 +8,7 @@ namespace UserManagement.Domain.Models.Responses
 {
     public class UserInfoResponse
     {
-        public int Id { get; set; }
+        public Guid ExtId { get; set; }
         public string Username { get; set; } = string.Empty;
         public string Email { get; set; } = string.Empty;
         public string FirstName { get; set; } = string.Empty;
