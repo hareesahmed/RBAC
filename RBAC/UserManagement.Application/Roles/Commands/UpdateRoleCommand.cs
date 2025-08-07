@@ -4,10 +4,11 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using UserManagement.Domain.Models.Common;
 
 namespace UserManagement.Application.Roles.Commands
 {
-    public class UpdateRoleCommand : IRequest<Guid>
+    public class UpdateRoleCommand : IRequest<ResponseEntity<bool>>
     {
         public Guid ExtId { get; set; }
         public int OrganizationId { get; set; }

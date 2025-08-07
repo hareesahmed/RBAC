@@ -7,8 +7,8 @@ using UserManagement.Domain.Models.Entity;
 
 namespace UserManagement.API.Controllers
 {
-    [Route("api/v1/[controller]")]
     [ApiController]
+    [Route("api/v1/resources")]
     public class ResourcesController : ControllerBase
     {
         private readonly IMediator _mediator;
@@ -28,9 +28,9 @@ namespace UserManagement.API.Controllers
         }
 
         [HttpGet("GetResourceByExtId")]
-        public async Task<ActionResult<ResponseEntity<Resource?>>> GetByIdResource([FromQuery] Guid ExtId)
+        public async Task<ActionResult<ResponseEntity<Resource?>>> GetResourceByExtId([FromQuery] Guid extId)
         {
-            var result = await _mediator.Send(new GetByIdResourcesQuery { ExtId = ExtId });
+            var result = await _mediator.Send(new GetByIdResourcesQuery { ExtId = extId });
             return StatusCode(result.StatusCode, result);
         }
 
@@ -42,16 +42,16 @@ namespace UserManagement.API.Controllers
         }
 
         [HttpPut("UpdateResourceByExtId")]
-        public async Task<ActionResult<ResponseEntity<bool>>> UpdateResource([FromQuery] Guid ExtId, [FromBody] UpdateResourcesCommand command)
+        public async Task<ActionResult<ResponseEntity<bool>>> UpdateResourceByExtId([FromQuery] Guid extId, [FromBody] UpdateResourcesCommand command)
         {
             var result = await _mediator.Send(command);
             return StatusCode(result.StatusCode, result);
         }
 
         [HttpDelete("DeleteResourceByExtId")]
-        public async Task<ActionResult<ResponseEntity<bool>>> DeleteResource([FromQuery] Guid ExtId)
+        public async Task<ActionResult<ResponseEntity<bool>>> DeleteResourceByExtId([FromQuery] Guid extId)
         {
-            var result = await _mediator.Send(new DeleteResourcesCommand { ExtId = ExtId });
+            var result = await _mediator.Send(new DeleteResourcesCommand { ExtId = extId });
             return StatusCode(result.StatusCode, result);
         }
     }

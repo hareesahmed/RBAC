@@ -1,7 +1,12 @@
 ﻿using Dapper;
 using Microsoft.Extensions.Configuration;
 using Npgsql;
+using System;
+using System.Collections.Generic;
 using System.Data;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
 using UserManagement.Domain.IRepository.Roles;
 using UserManagement.Domain.Models.Entity;
 
@@ -24,10 +29,10 @@ namespace UserManagement.Infrastructure.Repository.Roles
                     role_name as Name, 
                     role_code as Code, 
                     description, 
-                    role_type, 
-                    is_active, 
-                    is_system_role, 
-                    parent_role_id, 
+                    role_type as RoleType, 
+                    is_active as IsActive, 
+                    is_system_role as IsSystemRole, 
+                    parent_role_id as ParentRoleId, 
                     created_at AS created_at, 
                     updated_at AS updated_at, 
                     created_by AS created_by, 
@@ -38,18 +43,19 @@ namespace UserManagement.Infrastructure.Repository.Roles
             return await _dbConnection.QueryAsync<Role>(getAllRoleQuery);
         }
 
-        public async Task<Role> GetRoleByExtId(Guid extId)
+        public async Task<Role?> GetRoleByExtId(Guid extId)
         {
             var getByIdRoleQuery = @"SELECT 
+                    id as Id,
                     ext_id As ext_id, 
                     organization_id As OrganizationId, 
-                    role_name as Role, 
+                    role_name as Name, 
                     role_code as Code, 
                     description, 
-                    role_type, 
-                    is_active, 
-                    is_system_role, 
-                    parent_role_id, 
+                    role_type as RoleType, 
+                    is_active as IsActive, 
+                    is_system_role as IsSystemRole, 
+                    parent_role_id as ParentRoleId,
                     created_at AS created_at, 
                     updated_at AS updated_at, 
                     created_by AS created_by, 
@@ -59,8 +65,9 @@ namespace UserManagement.Infrastructure.Repository.Roles
             return await _dbConnection.QueryFirstOrDefaultAsync<Role>(getByIdRoleQuery, new {ExtId = extId });
         }
 
-        public async Task InsertRoleAsync(Role role)
+        public async Task<Guid> CreateRoleAsync(Role role)
         {
+
             var insertRoleQuery = @"
                      INSERT INTO manage_users.roles (
                          ext_id, organization_id, role_name, role_code, description, role_type,
@@ -73,10 +80,10 @@ namespace UserManagement.Infrastructure.Repository.Roles
                          @CreatedAt, @UpdatedAt, @CreatedBy, @UpdatedBy,@IsDeleted
                      )";
 
-            await _dbConnection.ExecuteAsync(insertRoleQuery, role);
+            return await _dbConnection.ExecuteScalarAsync<Guid>(insertRoleQuery, role);
         }
-
-        public async Task UpdateRoleAsync(Role role)
+      
+        public async Task<bool> UpdateRoleAsync(Role role)
         {
             var updateRoleQuery = @"
                      UPDATE manage_users.roles SET
@@ -92,12 +99,13 @@ namespace UserManagement.Infrastructure.Repository.Roles
                          updated_by = @UpdatedBy
                      WHERE ext_id = @ExtId";
 
-            await _dbConnection.ExecuteAsync(updateRoleQuery, role);
+            var result = await _dbConnection.ExecuteAsync(updateRoleQuery, role);
+            return result > 0;
         }
 
         public async Task<bool> DeleteRoleByExtId(Guid extId)
         {
-            var deleteRoleQuery = @"update manage_users.roles set is_deleted=true WHERE ext_id = @ExtId";
+            var deleteRoleQuery = @"update manage_users.roles set is_deleted=true , is_active = false WHERE ext_id = @ExtId";
             var response = await _dbConnection.ExecuteAsync(deleteRoleQuery, new { extId });
             return response > 0;
         }

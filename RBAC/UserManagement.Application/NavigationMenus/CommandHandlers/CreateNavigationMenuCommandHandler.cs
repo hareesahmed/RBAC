@@ -1,12 +1,5 @@
-﻿using Dapper;
-using MediatR;
+﻿using MediatR;
 using Microsoft.AspNetCore.Http;
-using System;
-using System.Collections.Generic;
-using System.Data;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using UserManagement.Application.NavigationMenus.Commands;
 using UserManagement.Domain.IRepository.NavigationMenus;
 using UserManagement.Domain.Models.Common;
@@ -14,21 +7,20 @@ using UserManagement.Domain.Models.Entity;
 
 namespace UserManagement.Application.NavigationMenus.CommandHandlers
 {
-    public class CreateNavigationMenuCommandHandler
-        : IRequestHandler<CreateNavigationMenuCommand, ResponseEntity<Guid>>
+    public class CreateNavigationMenuCommandHandler: IRequestHandler<CreateNavigationMenuCommand, ResponseEntity<Guid>>
     {
-        private readonly INavigationMenuRepository _repository;
+        private readonly INavigationMenuRepository _navigationMenuRepository;
 
-        public CreateNavigationMenuCommandHandler(INavigationMenuRepository repository)
+        public CreateNavigationMenuCommandHandler(INavigationMenuRepository navigationMenuRepository)
         {
-            _repository = repository;
+            _navigationMenuRepository = navigationMenuRepository;
         }
 
         public async Task<ResponseEntity<Guid>> Handle(CreateNavigationMenuCommand request, CancellationToken cancellationToken)
         {
             try
             {
-                var entity = new NavigationMenu
+                var navigationMenu = new NavigationMenu
                 {
                     ExtId = Guid.NewGuid(),
                     OrganizationId = request.OrganizationId,
@@ -41,7 +33,7 @@ namespace UserManagement.Application.NavigationMenus.CommandHandlers
                     CreatedAt = DateTime.UtcNow,
                     UpdatedAt = DateTime.UtcNow
                 };
-                var result = await _repository.CreateAsync(entity);
+                var result = await _navigationMenuRepository.CreateNavigationMenuAsync(navigationMenu);
                 return new ResponseEntity<Guid>
                 {
                     Result = result,

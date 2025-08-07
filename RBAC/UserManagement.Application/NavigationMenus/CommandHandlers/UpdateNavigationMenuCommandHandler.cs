@@ -1,10 +1,5 @@
 ﻿using MediatR;
 using Microsoft.AspNetCore.Http;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using UserManagement.Application.NavigationMenus.Commands;
 using UserManagement.Domain.IRepository.NavigationMenus;
 using UserManagement.Domain.Models.Common;
@@ -13,11 +8,11 @@ namespace UserManagement.Application.NavigationMenus.CommandHandlers
 {
     public class UpdateNavigationMenuCommandHandler : IRequestHandler<UpdateNavigationMenuCommand, ResponseEntity<bool>>
     {
-        private readonly INavigationMenuRepository _repository;
+        private readonly INavigationMenuRepository _navigationMenuRepository;
 
-        public UpdateNavigationMenuCommandHandler(INavigationMenuRepository repository)
+        public UpdateNavigationMenuCommandHandler(INavigationMenuRepository navigationMenuRepository)
         {
-            _repository = repository;
+            _navigationMenuRepository = navigationMenuRepository;
         }
 
         public async Task<ResponseEntity<bool>> Handle(UpdateNavigationMenuCommand request, CancellationToken cancellationToken)
@@ -26,9 +21,9 @@ namespace UserManagement.Application.NavigationMenus.CommandHandlers
 
             try
             {
-                var entity = await _repository.GetByIdAsync(request.ExtId);
+                var navigationMenuEntity = await _navigationMenuRepository.GetNavigationMenuByExtIdAsync(request.ExtId);
 
-                if (entity == null || entity.IsDeleted)
+                if (navigationMenuEntity == null || navigationMenuEntity.IsDeleted)
                 {
                     response.Result = false;
                     response.Success = false;
@@ -37,20 +32,21 @@ namespace UserManagement.Application.NavigationMenus.CommandHandlers
                     return response;
                 }
 
-                entity.Name = request.Name;
-                entity.Code = request.Code;
-                entity.Description = request.Description;
-                entity.MenuType = request.MenuType;
-                entity.UpdatedAt = DateTime.UtcNow;
+                navigationMenuEntity.Name = request.Name;
+                navigationMenuEntity.Code = request.Code;
+                navigationMenuEntity.Description = request.Description;
+                navigationMenuEntity.MenuType = request.MenuType;
+                navigationMenuEntity.UpdatedAt = DateTime.UtcNow;
 
-                var updated = await _repository.UpdateAsync(entity);
+                var updateNavigationMenu = await _navigationMenuRepository.UpdateNavigationMenuByExtIdAsync(navigationMenuEntity);
 
-                response.Result = updated;
-                response.Success = updated;
-                response.StatusCode = updated ? StatusCodes.Status200OK : StatusCodes.Status500InternalServerError;
-                response.Message = updated
-                    ? "Navigation menu updated successfully."
-                    : "Failed to update navigation menu.";
+                return new ResponseEntity<bool>
+                {
+                    Result = updateNavigationMenu,
+                    Success = updateNavigationMenu,
+                    StatusCode = updateNavigationMenu ? StatusCodes.Status200OK : StatusCodes.Status500InternalServerError,
+                    Message = updateNavigationMenu ?  "Navigation menu updated successfully.": "Failed to update navigation menu."
+                };
             }
             catch (Exception ex)
             {

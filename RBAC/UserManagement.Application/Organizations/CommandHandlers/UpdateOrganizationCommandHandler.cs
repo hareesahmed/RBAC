@@ -1,10 +1,5 @@
 ﻿using MediatR;
 using Microsoft.AspNetCore.Http;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using UserManagement.Application.Organizations.Commands;
 using UserManagement.Domain.IRepository.Organizations;
 using UserManagement.Domain.Models.Common;
@@ -14,17 +9,15 @@ namespace UserManagement.Application.Organizations.CommandHandlers
 {
     public class UpdateOrganizationCommandHandler : IRequestHandler<UpdateOrganizationCommand, ResponseEntity<bool>>
     {
-        private readonly IOrganizationRepository _repository;
+        private readonly IOrganizationRepository _organizationRepository;
 
-        public UpdateOrganizationCommandHandler(IOrganizationRepository repository) => _repository = repository;
+        public UpdateOrganizationCommandHandler(IOrganizationRepository organizationRepository) => _organizationRepository = organizationRepository;
 
         public async Task<ResponseEntity<bool>> Handle(UpdateOrganizationCommand request, CancellationToken cancellationToken)
         {
-            var response = new ResponseEntity<bool>();
-
             try
             {
-                var entity = new Organization
+                var organizationEntity = new Organization
                 {
                     ExtId = request.ExtId,
                     Name = request.Name,
@@ -38,22 +31,26 @@ namespace UserManagement.Application.Organizations.CommandHandlers
                     UpdatedAt = DateTime.UtcNow
                 };
 
-                var result = await _repository.UpdateOrganizationAsync(entity);
+                var response = await _organizationRepository.UpdateOrganizationByExtIdAsync(organizationEntity);
 
-                response.Result = result;
-                response.Success = result;
-                response.StatusCode = result ? StatusCodes.Status200OK : StatusCodes.Status404NotFound;
-                response.Message = result ? "Organization updated successfully." : "Organization not found.";
+                return new ResponseEntity<bool>
+                {
+                    Result = response,
+                    Success = response,
+                    StatusCode = response ? StatusCodes.Status200OK : StatusCodes.Status404NotFound,
+                    Message = response ? "Organization updated successfully." : "Organization not found."
+                };
             }
             catch (Exception ex)
             {
-                response.Result = false;
-                response.Success = false;
-                response.StatusCode = StatusCodes.Status500InternalServerError;
-                response.Message = $"Error occurred: {ex.Message}";
+                return new ResponseEntity<bool>
+                {
+                    Result = false,
+                    Success = false,
+                    StatusCode = StatusCodes.Status500InternalServerError,
+                    Message = $"Error occurred while updating organization: {ex.Message}"
+                };
             }
-
-            return response;
         }
     }
 }

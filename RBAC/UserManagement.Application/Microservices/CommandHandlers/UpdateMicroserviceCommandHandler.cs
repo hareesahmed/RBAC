@@ -1,9 +1,5 @@
 ﻿using MediatR;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using Microsoft.AspNetCore.Http;
 using UserManagement.Application.Microservices.Commands;
 using UserManagement.Domain.IRepository.Microservices;
 using UserManagement.Domain.Models.Common;
@@ -12,18 +8,18 @@ namespace UserManagement.Application.Microservices.CommandHandlers
 {
     public class UpdateMicroserviceCommandHandler : IRequestHandler<UpdateMicroserviceCommand, ResponseEntity<bool>>
     {
-        private readonly IMicroserviceRepository _repository;
+        private readonly IMicroserviceRepository _microserviceRepository;
 
-        public UpdateMicroserviceCommandHandler(IMicroserviceRepository repository)
+        public UpdateMicroserviceCommandHandler(IMicroserviceRepository microserviceRepository)
         {
-            _repository = repository;
+            _microserviceRepository = microserviceRepository;
         }
 
         public async Task<ResponseEntity<bool>> Handle(UpdateMicroserviceCommand request, CancellationToken cancellationToken)
         {
             try
             {
-                var microservice = await _repository.GetByIdMicroserviceAsync(request.ExtId);
+                var microservice = await _microserviceRepository.GetMicroserviceByExtIdAsync(request.ExtId);
 
                 if (microservice == null)
                 {
@@ -31,7 +27,7 @@ namespace UserManagement.Application.Microservices.CommandHandlers
                     {
                         Result = false,
                         Success = false,
-                        StatusCode = 404,
+                        StatusCode = StatusCodes.Status404NotFound,
                         Message = "Microservice not found."
                     };
                 }
@@ -46,14 +42,13 @@ namespace UserManagement.Application.Microservices.CommandHandlers
                 microservice.DocumentationUrl = request.DocumentationUrl;
                 microservice.UpdatedAt = DateTime.UtcNow;
 
-                var updated = await _repository.UpdateMicroserviceAsync(microservice);
-
+                var response = await _microserviceRepository.UpdateMicroserviceAsync(microservice);
                 return new ResponseEntity<bool>
                 {
-                    Result = updated,
-                    Success = updated,
-                    StatusCode = updated ? 200 : 500,
-                    Message = updated ? "Microservice updated successfully." : "Update failed."
+                    Result = response,
+                    Success = response,
+                    StatusCode = response? StatusCodes.Status200OK : StatusCodes.Status500InternalServerError,
+                    Message = response ? "Microservice updated successfully." : "Update failed."
                 };
             }
             catch (Exception ex)
@@ -62,7 +57,7 @@ namespace UserManagement.Application.Microservices.CommandHandlers
                 {
                     Result = false,
                     Success = false,
-                    StatusCode = 500,
+                    StatusCode = StatusCodes.Status500InternalServerError,
                     Message = $"Error updating microservice: {ex.Message}"
                 };
             }

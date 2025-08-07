@@ -17,14 +17,14 @@ namespace UserManagement.Domain.Models.Entity
 
         [JsonIgnore]
         public int? ParentItemId { get; set; }
-        public string Title { get; set; }
-        public string Icon { get; set; }
-        public int SortOrder { get; set; }
+        public required string Title { get; set; }
+        public string? Icon { get; set; }
+        public int SortOrder { get; set; } = 0;
         public bool IsActive { get; set; }
         public bool IsSeparator { get; set; }
-        public string ExternalUrl { get; set; }
-        public string BadgeText { get; set; }
-        public string Metadata { get; set; } 
+        public string? ExternalUrl { get; set; }
+        public string? BadgeText { get; set; }
+        public string Metadata { get; set; } = "{}";
 
     }   
 }

@@ -1,23 +1,19 @@
 ﻿using MediatR;
+using Microsoft.AspNetCore.Http;
 using UserManagement.Application.MenuItems.Commands;
 using UserManagement.Domain.IRepository.MenuItems;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using UserManagement.Domain.Models.Common;
 using UserManagement.Domain.Models.Entity;
 
 namespace UserManagement.Application.MenuItems.CommandHandlers
 {
-    public class CreateMenuItemHandler : IRequestHandler<CreateMenuItemCommand, ResponseEntity<Guid>>
+    public class CreateMenuItemCommandHandler : IRequestHandler<CreateMenuItemCommand, ResponseEntity<Guid>>
     {
-        private readonly IMenuItemRepository _repo;
+        private readonly IMenuItemRepository _menuItemRepository;
 
-        public CreateMenuItemHandler(IMenuItemRepository repo)
+        public CreateMenuItemCommandHandler(IMenuItemRepository menuItemRepository)
         {
-            _repo = repo;
+            _menuItemRepository = menuItemRepository;
         }
 
         public async Task<ResponseEntity<Guid>> Handle(CreateMenuItemCommand request, CancellationToken cancellationToken)
@@ -45,11 +41,11 @@ namespace UserManagement.Application.MenuItems.CommandHandlers
                     UpdatedAt = DateTime.UtcNow
                 };
 
-                var id = await _repo.CreateAsync(menuItem);
+                var menuItemExtId = await _menuItemRepository.CreateMenuItemAsync(menuItem);
                 return new ResponseEntity<Guid>
                 {
-                    Result = id,
-                    StatusCode = 201,
+                    Result = menuItemExtId,
+                    StatusCode = StatusCodes.Status201Created,
                     Success = true,
                     Message = "Menu item created successfully"
                 };
@@ -59,7 +55,7 @@ namespace UserManagement.Application.MenuItems.CommandHandlers
                 return new ResponseEntity<Guid>
                 {
                     Result = Guid.Empty,
-                    StatusCode = 500,
+                    StatusCode = StatusCodes.Status500InternalServerError,
                     Success = false,
                     Message = $"Error creating menu item: {ex.Message}"
                 };

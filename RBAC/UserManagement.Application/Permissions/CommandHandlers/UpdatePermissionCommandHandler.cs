@@ -1,25 +1,18 @@
-﻿using MediatR;
-using UserManagement.Application.Permissions.Commands;
+﻿using UserManagement.Application.Permissions.Commands;
 using UserManagement.Domain.IRepository.Permissions;
+using MediatR;
+using UserManagement.Domain.IRepository;
+using UserManagement.Domain.Models.Common;
 using UserManagement.Domain.Models.Entity;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using Microsoft.AspNetCore.Http;
 
 namespace UserManagement.Application.Permissions.CommandHandlers
 {
-    using MediatR;
-    using UserManagement.Domain.IRepository;
-    using UserManagement.Domain.Models.Common;
-    using UserManagement.Domain.Models.Entity;
-
     public class UpdatePermissionCommandHandler : IRequestHandler<UpdatePermissionCommand, ResponseEntity<bool>>
     {
-        private readonly IPermissionRepository _repository;
+        private readonly IPermissionRepository _permissionRepository;
 
-        public UpdatePermissionCommandHandler(IPermissionRepository repository) => _repository = repository;
+        public UpdatePermissionCommandHandler(IPermissionRepository permissionRepository) => _permissionRepository = permissionRepository;
 
         public async Task<ResponseEntity<bool>> Handle(UpdatePermissionCommand request, CancellationToken cancellationToken)
         {
@@ -36,14 +29,14 @@ namespace UserManagement.Application.Permissions.CommandHandlers
                 UpdatedAt = DateTime.UtcNow
             };
 
-            var isUpdated = await _repository.UpdatePermissionAsync(entity);
+            var response = await _permissionRepository.UpdatePermissionAsync(entity);
 
-            if (!isUpdated)
+            if (!response)
             {
                 return new ResponseEntity<bool>
                 {
                     Result = false,
-                    StatusCode = 404,
+                    StatusCode = StatusCodes.Status404NotFound,
                     Success = false,
                     Message = $"Permission with ID '{request.ExtId}' not found."
                 };
@@ -52,7 +45,7 @@ namespace UserManagement.Application.Permissions.CommandHandlers
             return new ResponseEntity<bool>
             {
                 Result = true,
-                StatusCode = 200,
+                StatusCode = StatusCodes.Status200OK,
                 Success = true,
                 Message = "Permission updated successfully."
             };

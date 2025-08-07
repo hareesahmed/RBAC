@@ -9,10 +9,10 @@ namespace UserManagement.Domain.IRepository.Roles
 {
     public interface IRoleRepository
     {
-        Task InsertRoleAsync(Role role);
-        Task UpdateRoleAsync(Role role);
         Task<IEnumerable<Role>> GetAllRole();
-        Task<Role> GetRoleByExtId(Guid ExtId);
+        Task<Role?> GetRoleByExtId(Guid extId);
+        Task<Guid> CreateRoleAsync(Role role);
+        Task<bool> UpdateRoleAsync(Role role);
         Task<bool> DeleteRoleByExtId(Guid ExtId);
     }
 }

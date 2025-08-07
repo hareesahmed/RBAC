@@ -9,11 +9,11 @@ namespace UserManagement.Domain.IRepository.NavigationMenus
 {
     public interface INavigationMenuRepository
     {
-        Task<IEnumerable<NavigationMenu>> GetAllAsync();
-        Task<NavigationMenu> GetByIdAsync(Guid ExtId);
-        Task<Guid> CreateAsync(NavigationMenu menuItem);
-        Task<bool> UpdateAsync(NavigationMenu menuItem);
-        Task<bool> DeleteAsync(Guid ExtId);
+        Task<IEnumerable<NavigationMenu>> GetAllNavigationMenuAsync();
+        Task<NavigationMenu> GetNavigationMenuByExtIdAsync(Guid ExtId);
+        Task<Guid> CreateNavigationMenuAsync(NavigationMenu menuItem);
+        Task<bool> UpdateNavigationMenuByExtIdAsync(NavigationMenu menuItem);
+        Task<bool> DeleteNavigationMenuByExtIdAsync(Guid ExtId);
 
     }
 }

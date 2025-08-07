@@ -1,5 +1,4 @@
 ﻿using MediatR;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using UserManagement.Application.Roles.Commands;
 using UserManagement.Application.Roles.Queries;
@@ -7,8 +6,7 @@ using UserManagement.Application.Roles.Queries;
 namespace UserManagement.API.Controllers
 {
     [ApiController]
-    [Tags("Role")]
-    [Route("api/v1/[controller]")]
+    [Route("api/v1/role")]
     public class RoleController : ControllerBase
     {
         private readonly IMediator _mediator;
@@ -19,48 +17,39 @@ namespace UserManagement.API.Controllers
             _logger = logger;
         }
 
-        [HttpGet]
+        [HttpGet("GetAllRole")]
         public async Task<IActionResult> GetAllRole()
         {
-            var roleList = await _mediator.Send(new GetAllRoleQuery());
-            return Ok(roleList);
+            var result = await _mediator.Send(new GetAllRoleQuery());
+            return StatusCode(result.StatusCode, result);
         }
 
         [HttpGet("GetRoleByExtId")]
-        public async Task<IActionResult> GetRoleByExtId(Guid ExtId)
+        public async Task<IActionResult> GetRoleByExtId(Guid extId)
         {
-            var result = await _mediator.Send(new GetRoleByIdQuery(ExtId));
-
-            if (result == null)
-                return NotFound();
-
-            return Ok(result);
+            var result = await _mediator.Send(new GetRoleByIdQuery { ExtId = extId });
+            return StatusCode(result.StatusCode, result);
         }
 
-        [HttpPost]
+        [HttpPost("CreateRole")]
         public async Task<IActionResult> CreateRole([FromBody] CreateRoleCommand command)
         {
-            var roleId = await _mediator.Send(command);
-            return CreatedAtAction(nameof(CreateRole), new { id = roleId }, new { id = roleId });
+            var result = await _mediator.Send(command);
+            return StatusCode(result.StatusCode, result);
         }
 
         [HttpPut("UpdateRoleByExtId")]
         public async Task<IActionResult> UpdateRoleByExtId([FromBody] UpdateRoleCommand command)
         {
-            var updatedId = await _mediator.Send(command);
-            return Ok(new { Message = "Role updated successfully", Id = updatedId });
+            var result = await _mediator.Send(command);
+            return StatusCode(result.StatusCode, result);
         }
 
         [HttpDelete("DeleteRoleByExtId")]
-        public async Task<IActionResult> DeleteRoleByExtId(Guid ExtId)
+        public async Task<IActionResult> DeleteRoleByExtId(Guid extId)
         {
-            var result = await _mediator.Send(new DeleteRoleCommand(ExtId));
-            if (!result)
-                return NotFound("Role not found or already deleted.");
-
-            return Ok("Role deleted successfully.");
+            var result = await _mediator.Send(new DeleteRoleCommand { ExtId = extId });
+            return StatusCode(result.StatusCode, result);
         }
-
-
     }
 }

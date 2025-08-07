@@ -1,10 +1,5 @@
 ﻿using MediatR;
 using Microsoft.AspNetCore.Http;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using UserManagement.Application.Organizations.Queries;
 using UserManagement.Domain.IRepository.Organizations;
 using UserManagement.Domain.Models.Common;
@@ -14,30 +9,33 @@ namespace UserManagement.Application.Organizations.QueryHandlers
 {
     public class GetAllOrganizationsQueryHandler : IRequestHandler<GetAllOrganizationsQuery, ResponseEntity<IEnumerable<Organization>>>
     {
-        private readonly IOrganizationRepository _repository;
-        public GetAllOrganizationsQueryHandler(IOrganizationRepository repository) => _repository = repository;
+        private readonly IOrganizationRepository _organizationRepository;
+        public GetAllOrganizationsQueryHandler(IOrganizationRepository organizationRepository) => _organizationRepository = organizationRepository;
 
         public async Task<ResponseEntity<IEnumerable<Organization>>> Handle(GetAllOrganizationsQuery request, CancellationToken cancellationToken)
         {
-            var response = new ResponseEntity<IEnumerable<Organization>>();
 
             try
             {
-                var result = await _repository.GetAllOrganizationAsync();
-                response.Result = result;
-                response.Success = true;
-                response.StatusCode = StatusCodes.Status200OK;
-                response.Message = "Organizations retrieved successfully.";
+                var response = await _organizationRepository.GetAllOrganizationAsync();
+                return new ResponseEntity<IEnumerable<Organization>>
+                {
+                    Result = response,
+                    Success = true,
+                    StatusCode = StatusCodes.Status200OK,
+                    Message = "Organizations retrieved successfully."
+                };
             }
             catch (Exception ex)
             {
-                response.Result = null;
-                response.Success = false;
-                response.StatusCode = StatusCodes.Status500InternalServerError;
-                response.Message = $"Error occurred: {ex.Message}";
+                return new ResponseEntity<IEnumerable<Organization>>
+                {
+                    Result = null,
+                    Success = false,
+                    StatusCode = StatusCodes.Status500InternalServerError,
+                    Message = $"Error occurred while retrieving organizations: {ex.Message}"
+                };
             }
-
-            return response;
         }
     }
 }

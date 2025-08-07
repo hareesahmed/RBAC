@@ -8,7 +8,8 @@ using UserManagement.Domain.Models.Entity;
 namespace UserManagement.API.Controllers
 {
     [ApiController]
-    [Route("api/v1/[controller]")]
+    [Route("api/v1/rolepermission")]
+    [Tags("Role Permission")]
     public class RolePermissionsController : ControllerBase
     {
         private readonly IMediator _mediator;
@@ -19,28 +20,18 @@ namespace UserManagement.API.Controllers
             _logger = logger;
         }
 
-        // POST: api/RolePermissions
         [HttpPost("CreateRolePermissions")]
-        public async Task<ActionResult<ResponseEntity<Guid>>> Create([FromBody] CreateRolePermissionCommand command)
+        public async Task<ActionResult<ResponseEntity<Guid>>> CreateRolePermissions([FromBody] CreateRolePermissionCommand command)
         {
             var result = await _mediator.Send(command);
             return StatusCode(result.StatusCode,result);
         }
 
-        // GET: api/RolePermissions/GetRolePermissionByExtId
         [HttpGet("GetRolePermissionByExtId")]
         public async Task<ActionResult<ResponseEntity<RolePermission?>>> GetRolePermissionByExtId(Guid extId)
         {
             var result = await _mediator.Send(new GetRolePermissionsByExtIdQuery { ExtId = extId });
             return Ok(result);
         }
-
-        // Optional: DELETE - if needed
-        // [HttpDelete("{ExtId}")]
-        // public async Task<IActionResult> Delete(Guid ExtId)
-        // {
-        //     await _mediator.Send(new DeleteRolePermissionCommand(ExtId));
-        //     return NoContent();
-        // }
     }
 }

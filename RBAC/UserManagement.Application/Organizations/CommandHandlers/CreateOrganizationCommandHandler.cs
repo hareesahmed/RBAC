@@ -1,10 +1,5 @@
 ﻿using MediatR;
 using Microsoft.AspNetCore.Http;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using UserManagement.Application.Organizations.Commands;
 using UserManagement.Domain.IRepository.Organizations;
 using UserManagement.Domain.Models.Common;
@@ -14,11 +9,11 @@ namespace UserManagement.Application.Organizations.CommandHandlers
 {
     public class CreateOrganizationCommandHandler : IRequestHandler<CreateOrganizationCommand, ResponseEntity<Guid>>
     {
-        private readonly IOrganizationRepository _repository;
+        private readonly IOrganizationRepository _organizationRepository;
 
-        public CreateOrganizationCommandHandler(IOrganizationRepository repository)
+        public CreateOrganizationCommandHandler(IOrganizationRepository organizationRepository)
         {
-            _repository = repository;
+            _organizationRepository = organizationRepository;
         }
 
         public async Task<ResponseEntity<Guid>> Handle(CreateOrganizationCommand request, CancellationToken cancellationToken)
@@ -42,9 +37,9 @@ namespace UserManagement.Application.Organizations.CommandHandlers
                     UpdatedAt = DateTime.UtcNow
                 };
 
-                var createdId = await _repository.CreateOrganizationAsync(organization);
+                var organizationExtId = await _organizationRepository.CreateOrganizationAsync(organization);
 
-                response.Result = createdId;
+                response.Result = organizationExtId;
                 response.Success = true;
                 response.StatusCode = StatusCodes.Status201Created;
                 response.Message = "Organization created successfully.";

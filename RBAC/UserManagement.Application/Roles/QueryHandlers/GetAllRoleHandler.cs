@@ -1,17 +1,12 @@
 ﻿using MediatR;
-using UserManagement.Application.Roles.Commands;
 using UserManagement.Application.Roles.Queries;
 using UserManagement.Domain.IRepository.Roles;
 using UserManagement.Domain.Models.Entity;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using UserManagement.Domain.Models.Common;
 
 namespace UserManagement.Application.Roles.QueryHandlers
 {
-    public class GetAllRoleHandler : IRequestHandler<GetAllRoleQuery, IEnumerable<Role>>
+    public class GetAllRoleHandler : IRequestHandler<GetAllRoleQuery,ResponseEntity<IEnumerable<Role>>>
     {
         private readonly IRoleRepository _repository;
 
@@ -20,9 +15,28 @@ namespace UserManagement.Application.Roles.QueryHandlers
             _repository = repository;
         }
 
-        public async Task<IEnumerable<Role>> Handle(GetAllRoleQuery request, CancellationToken cancellationToken)
+        public async Task<ResponseEntity<IEnumerable<Role>>> Handle(GetAllRoleQuery request, CancellationToken cancellationToken)
         {
-           return await _repository.GetAllRole();
+            try
+            {
+                var roles = await _repository.GetAllRole();
+                return new ResponseEntity<IEnumerable<Role>>
+                {
+                    Result = roles,
+                    Success = true,
+                    StatusCode = 200,
+                    Message = "Roles retrieved successfully."
+                };
+            }
+            catch (Exception ex)
+            {
+                return new ResponseEntity<IEnumerable<Role>>
+                {
+                    Success = false,
+                    StatusCode = 500,
+                    Message = $"Failed to retrieve roles. Error: {ex.Message}"
+                };
+            }
         }
     }
 }

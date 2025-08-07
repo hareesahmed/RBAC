@@ -12,8 +12,8 @@ namespace UserManagement.Domain.IRepository.Organizations
         Task<IEnumerable<Organization>> GetAllOrganizationAsync();
         Task<Organization?> GetByIdOrganizationAsync(Guid ExtId);
         Task<Guid> CreateOrganizationAsync(Organization organization);
-        Task<bool> UpdateOrganizationAsync(Organization organization);
-        Task<bool> DeleteOrganizationAsync(Guid ExtId);
+        Task<bool> UpdateOrganizationByExtIdAsync(Organization organization);
+        Task<bool> DeleteOrganizationByExtIdAsync(Guid ExtId);
 
     }
 }

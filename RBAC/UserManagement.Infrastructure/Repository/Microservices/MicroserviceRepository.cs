@@ -72,7 +72,7 @@ namespace UserManagement.Infrastructure.Repository.Microservices
             return result.ToList();
         }
 
-        public async Task<Microservice?> GetByIdMicroserviceAsync(Guid extId)
+        public async Task<Microservice?> GetMicroserviceByExtIdAsync(Guid extId)
         {
             const string sql = @"
             SELECT 

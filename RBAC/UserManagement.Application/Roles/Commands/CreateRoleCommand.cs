@@ -1,13 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using MediatR;
+﻿using MediatR;
+using UserManagement.Domain.Models.Common;
 
 namespace UserManagement.Application.Roles.Commands
 {
-    public class CreateRoleCommand : IRequest<Guid>
+    public class CreateRoleCommand : IRequest<ResponseEntity<Guid>>
     {
         public int OrganizationId { get; set; }
         public string Name { get; set; } = string.Empty;

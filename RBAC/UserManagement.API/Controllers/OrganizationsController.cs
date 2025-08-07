@@ -1,5 +1,4 @@
 ﻿using MediatR;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using UserManagement.Application.Organizations.Commands;
 using UserManagement.Application.Organizations.Queries;
@@ -29,30 +28,30 @@ namespace UserManagement.API.Controllers
         }
 
         [HttpGet("GetOrganizationByExtId")]
-        public async Task<ActionResult<ResponseEntity<Organization?>>> GetByIdOrganizations([FromQuery] Guid ExtId)
+        public async Task<ActionResult<ResponseEntity<Organization?>>> GetByIdOrganizations([FromQuery] Guid extId)
         {
-            var result = await _mediator.Send(new GetOrganizationByIdQuery { ExtId = ExtId });
+            var result = await _mediator.Send(new GetOrganizationByExtIdQuery { ExtId = extId });
             return StatusCode(result.StatusCode, result);
         }
 
         [HttpPost("CreateOrganization")]
-        public async Task<ActionResult<ResponseEntity<Guid>>> Create([FromBody] CreateOrganizationCommand command)
+        public async Task<ActionResult<ResponseEntity<Guid>>> CreateOrganization([FromBody] CreateOrganizationCommand command)
         {
             var result = await _mediator.Send(command);
             return StatusCode(result.StatusCode, result);
         }
 
         [HttpPut("UpdateOrganizationByExtId")]
-        public async Task<ActionResult<ResponseEntity<bool>>> UpdateOrganizations([FromQuery] Guid ExtId, [FromBody] UpdateOrganizationCommand command)
+        public async Task<ActionResult<ResponseEntity<bool>>> UpdateOrganizationByExtId([FromQuery] Guid extId, [FromBody] UpdateOrganizationCommand command)
         {
             var result = await _mediator.Send(command);
             return StatusCode(result.StatusCode, result);
         }
 
         [HttpDelete("DeleteOrganizationByExtId")]
-        public async Task<ActionResult<ResponseEntity<bool>>> Delete([FromQuery] Guid ExtId)
+        public async Task<ActionResult<ResponseEntity<bool>>> DeleteOrganizationByExtId([FromQuery] Guid extId)
         {
-            var result = await _mediator.Send(new DeleteOrganizationCommand(ExtId));
+            var result = await _mediator.Send(new DeleteOrganizationCommand(extId));
             return StatusCode(result.StatusCode, result);
         }
     }

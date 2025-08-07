@@ -17,7 +17,7 @@ namespace UserManagement.Infrastructure.Repository.NavigationMenus
             _db = db;
         }
 
-        public async Task<IEnumerable<NavigationMenu>> GetAllAsync()
+        public async Task<IEnumerable<NavigationMenu>> GetAllNavigationMenuAsync()
         {
             var sql = @"
                 SELECT 
@@ -41,7 +41,7 @@ namespace UserManagement.Infrastructure.Repository.NavigationMenus
             return await _db.QueryAsync<NavigationMenu>(sql);
         }
 
-        public async Task<NavigationMenu> GetByIdAsync(Guid extId)
+        public async Task<NavigationMenu> GetNavigationMenuByExtIdAsync(Guid extId)
         {
             var sql = @"
                 SELECT 
@@ -64,7 +64,7 @@ namespace UserManagement.Infrastructure.Repository.NavigationMenus
             return await _db.QueryFirstOrDefaultAsync<NavigationMenu>(sql, new { extId });
         }
 
-        public async Task<Guid> CreateAsync(NavigationMenu menu)
+        public async Task<Guid> CreateNavigationMenuAsync(NavigationMenu menu)
         {
             var sql = @"
                 INSERT INTO manage_users.navigation_menus 
@@ -87,7 +87,7 @@ namespace UserManagement.Infrastructure.Repository.NavigationMenus
             return menu.ExtId;
         }
 
-        public async Task<bool> UpdateAsync(NavigationMenu menu)
+        public async Task<bool> UpdateNavigationMenuByExtIdAsync(NavigationMenu menu)
         {
             var sql = @"
                 UPDATE manage_users.navigation_menus SET 
@@ -106,7 +106,7 @@ namespace UserManagement.Infrastructure.Repository.NavigationMenus
             return rows > 0;
         }
 
-        public async Task<bool> DeleteAsync(Guid extId)
+        public async Task<bool> DeleteNavigationMenuByExtIdAsync(Guid extId)
         {
             var sql = @"
                 UPDATE manage_users.navigation_menus SET 

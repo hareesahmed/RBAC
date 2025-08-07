@@ -33,9 +33,5 @@ namespace UserManagement.Domain.Models.Entity
         public bool IsActive { get; set; } = true;
         public bool IsSystemRole { get; set; } = false;
         public int? ParentRoleId { get; set; }
-
-        //// Navigation properties
-        //public List<RolePermission> RolePermissions { get; set; } = new();
-        //public List<UserRole> UserRoles { get; set; } = new();
     }
 }

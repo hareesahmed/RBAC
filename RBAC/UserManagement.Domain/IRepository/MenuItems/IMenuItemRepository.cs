@@ -9,10 +9,10 @@ namespace UserManagement.Domain.IRepository.MenuItems
 {
     public interface IMenuItemRepository
     {
-        Task<IEnumerable<MenuItem>> GetAllAsync();
-        Task<MenuItem> GetByext_idAsync(Guid ExtId);
-        Task<Guid> CreateAsync(MenuItem menuItem);
-        Task<bool> UpdateAsync(MenuItem menuItem);
-        Task<bool> DeleteAsync(Guid ExtId);
+        Task<IEnumerable<MenuItem>> GetAllMenuItemAsync();
+        Task<MenuItem?> GetMenuItemByExtId(Guid ExtId);
+        Task<Guid> CreateMenuItemAsync(MenuItem menuItem);
+        Task<bool> UpdateMenuItemByExtIdAsync(MenuItem menuItem);
+        Task<bool> DeleteMenuItemByExtIdAsync(Guid ExtId);
     }
 }

@@ -82,7 +82,7 @@ namespace UserManagement.Infrastructure.Repository.Organizations
             return result > 0 ? organization.ExtId : Guid.Empty;
         }
 
-        public async Task<bool> UpdateOrganizationAsync(Organization organization)
+        public async Task<bool> UpdateOrganizationByExtIdAsync(Organization organization)
         {
             using var connection = _connectionFactory.CreateConnection();
 
@@ -103,7 +103,7 @@ namespace UserManagement.Infrastructure.Repository.Organizations
             return result > 0;
         }
 
-        public async Task<bool> DeleteOrganizationAsync(Guid extId)
+        public async Task<bool> DeleteOrganizationByExtIdAsync(Guid extId)
         {
             using var connection = _connectionFactory.CreateConnection();
             var query = "UPDATE manage_users.organizations SET is_deleted = true,is_active=false WHERE ext_id = @ExtId";

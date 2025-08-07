@@ -8,7 +8,7 @@ using UserManagement.Domain.Models.Entity;
 namespace UserManagement.API.Controllers
 {
     [ApiController]
-    [Route("api/v1/system/navigationmenu")]
+    [Route("api/v1/navigationmenu")]
     [Tags("Navigation Menu")]
     public class NavigationMenusController : ControllerBase
     {
@@ -22,37 +22,37 @@ namespace UserManagement.API.Controllers
         }
 
         [HttpGet("GetAllNavigationMenus")]
-        public async Task<ActionResult<ResponseEntity<IEnumerable<NavigationMenu>>>> GetAll()
+        public async Task<ActionResult<ResponseEntity<IEnumerable<NavigationMenu>>>> GetAllNavigationMenus()
         {
             var result = await _mediator.Send(new GetAllNavigationMenusQuery());
             return StatusCode(result.StatusCode, result);
         }
 
         [HttpGet("GetNavigationMenuByExtId")]
-        public async Task<ActionResult<ResponseEntity<NavigationMenu>>> GetById([FromQuery] Guid ExtId)
+        public async Task<ActionResult<ResponseEntity<NavigationMenu>>> GetNavigationMenuByExtId([FromQuery] Guid extId)
         {
-            var result = await _mediator.Send(new GetNavigationMenuByIdQuery(ExtId));
+            var result = await _mediator.Send(new GetNavigationMenuByExtIdQuery(extId));
             return StatusCode(result.StatusCode, result);
         }
 
         [HttpPost("CreateNavigationMenu")]
-        public async Task<ActionResult<ResponseEntity<Guid>>> Create([FromBody] CreateNavigationMenuCommand command)
+        public async Task<ActionResult<ResponseEntity<Guid>>> CreateNavigationMenu([FromBody] CreateNavigationMenuCommand command)
         {
             var result = await _mediator.Send(command);
             return StatusCode(result.StatusCode, result);
         }
 
         [HttpPut("UpdateNavigationMenuByExtId")]
-        public async Task<ActionResult<ResponseEntity<bool>>> Update([FromQuery] Guid ExtId, [FromBody] UpdateNavigationMenuCommand command)
+        public async Task<ActionResult<ResponseEntity<bool>>> UpdateNavigationMenuByExtId([FromQuery] Guid extId, [FromBody] UpdateNavigationMenuCommand command)
         {
             var result = await _mediator.Send(command);
             return StatusCode(result.StatusCode, result);
         }
 
         [HttpDelete("DeleteNavigationMenuByExtId")]
-        public async Task<ActionResult<ResponseEntity<bool>>> Delete([FromQuery] Guid ExtId)
+        public async Task<ActionResult<ResponseEntity<bool>>> DeleteNavigationMenuByExtId([FromQuery] Guid extId)
         {
-            var result = await _mediator.Send(new DeleteNavigationMenuCommand(ExtId));
+            var result = await _mediator.Send(new DeleteNavigationMenuCommand(extId));
             return StatusCode(result.StatusCode, result);
         }
     }

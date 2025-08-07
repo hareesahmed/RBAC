@@ -1,21 +1,19 @@
 ﻿using MediatR;
 using UserManagement.Domain.Models.Entity;
-using System;
-using System.Threading;
-using System.Threading.Tasks;
 using UserManagement.Application.Microservices.Commands;
 using UserManagement.Domain.IRepository.Microservices;
 using UserManagement.Domain.Models.Common;
+using Microsoft.AspNetCore.Http;
 
 namespace UserManagement.Application.Microservices.CommandHandlers
 {
     public class CreateMicroserviceCommandHandler : IRequestHandler<CreateMicroserviceCommand, ResponseEntity<Guid>>
     {
-        private readonly IMicroserviceRepository _repository;
+        private readonly IMicroserviceRepository _microserviceRepository;
 
-        public CreateMicroserviceCommandHandler(IMicroserviceRepository repository)
+        public CreateMicroserviceCommandHandler(IMicroserviceRepository microserviceRepository)
         {
-            _repository = repository;
+            _microserviceRepository = microserviceRepository;
         }
 
         public async Task<ResponseEntity<Guid>> Handle(CreateMicroserviceCommand request, CancellationToken cancellationToken)
@@ -37,12 +35,12 @@ namespace UserManagement.Application.Microservices.CommandHandlers
                     UpdatedAt = DateTime.UtcNow
                 };
 
-                await _repository.AddMicroserviceAsync(microservice);
+                await _microserviceRepository.AddMicroserviceAsync(microservice);
 
                 return new ResponseEntity<Guid>
                 {
                     Result = microservice.ExtId,
-                    StatusCode = 201,
+                    StatusCode = StatusCodes.Status201Created,
                     Success = true,
                     Message = "Microservice created successfully"
                 };
@@ -52,7 +50,7 @@ namespace UserManagement.Application.Microservices.CommandHandlers
                 return new ResponseEntity<Guid>
                 {
                     Result = Guid.Empty,
-                    StatusCode = 500,
+                    StatusCode = StatusCodes.Status500InternalServerError,
                     Success = false,
                     Message = $"Error creating microservice: {ex.Message}"
                 };

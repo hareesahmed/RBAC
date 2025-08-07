@@ -1,14 +1,6 @@
-﻿using Dapper;
-using MediatR;
+﻿using MediatR;
 using Microsoft.AspNetCore.Http;
-using System;
-using System.Collections.Generic;
-using System.Data;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using UserManagement.Application.NavigationMenus.Queries;
-using UserManagement.Domain.DTO;
 using UserManagement.Domain.IRepository.NavigationMenus;
 using UserManagement.Domain.Models.Common;
 using UserManagement.Domain.Models.Entity;
@@ -17,22 +9,22 @@ namespace UserManagement.Application.NavigationMenus.QueryHandlers
 {
     public class GetAllNavigationMenusQueryHandler : IRequestHandler<GetAllNavigationMenusQuery, ResponseEntity<IEnumerable<NavigationMenu>>>
     {
-        private readonly INavigationMenuRepository _repository;
+        private readonly INavigationMenuRepository _navigationMenuRepository;
 
-        public GetAllNavigationMenusQueryHandler(INavigationMenuRepository repository)
+        public GetAllNavigationMenusQueryHandler(INavigationMenuRepository navigationMenuRepository)
         {
-            _repository = repository;
+            _navigationMenuRepository = navigationMenuRepository;
         }
 
         public async Task<ResponseEntity<IEnumerable<NavigationMenu>>> Handle(GetAllNavigationMenusQuery request, CancellationToken cancellationToken)
         {
             try
             {
-                var result = await _repository.GetAllAsync();
+                var response = await _navigationMenuRepository.GetAllNavigationMenuAsync();
 
                 return new ResponseEntity<IEnumerable<NavigationMenu>>
                 {
-                    Result = result,
+                    Result = response,
                     Success = true,
                     StatusCode = StatusCodes.Status200OK,
                     Message = "Navigation menus retrieved successfully."

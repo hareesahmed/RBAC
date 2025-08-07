@@ -22,37 +22,37 @@ namespace UserManagement.API.Controllers
         }
 
         [HttpGet("GetAllMicroservices")]
-        public async Task<ActionResult<ResponseEntity<IEnumerable<Microservice>>>> GetAll()
+        public async Task<ActionResult<ResponseEntity<IEnumerable<Microservice>>>> GetAllMicroservices()
         {
             var result = await _mediator.Send(new GetAllMicroservicesQuery());
             return StatusCode(result.StatusCode, result);
         }
 
         [HttpGet("GetMicroserviceByExtId")]
-        public async Task<ActionResult<ResponseEntity<Microservice>>> GetById([FromQuery] Guid ExtId)
+        public async Task<ActionResult<ResponseEntity<Microservice>>> GetMicroserviceByExtId([FromQuery] Guid extId)
         {
-            var result = await _mediator.Send(new GetMicroserviceByIdQuery(ExtId));
+            var result = await _mediator.Send(new GetMicroserviceByExtIdQuery(extId));
             return StatusCode(result.StatusCode, result);
         }
 
         [HttpPost("CreateMicroservice")]
-        public async Task<ActionResult<ResponseEntity<Guid>>> Create([FromBody] CreateMicroserviceCommand command)
+        public async Task<ActionResult<ResponseEntity<Guid>>> CreateMicroservice([FromBody] CreateMicroserviceCommand command)
         {
             var result = await _mediator.Send(command);
             return StatusCode(result.StatusCode, result);
         }
 
         [HttpPut("UpdateMicroserviceByExtId")]
-        public async Task<ActionResult<ResponseEntity<bool>>> Update([FromQuery] Guid ExtId, [FromBody] UpdateMicroserviceCommand command)
+        public async Task<ActionResult<ResponseEntity<bool>>> UpdateMicroserviceByExtId([FromQuery] Guid extId, [FromBody] UpdateMicroserviceCommand command)
         {
             var result = await _mediator.Send(command);
             return StatusCode(result.StatusCode, result);
         }
 
         [HttpDelete("DeleteMicroserviceByExtId")]
-        public async Task<ActionResult<ResponseEntity<bool>>> Delete([FromQuery] Guid ExtId)
+        public async Task<ActionResult<ResponseEntity<bool>>> DeleteMicroserviceByExtId([FromQuery] Guid extId)
         {
-            var result = await _mediator.Send(new DeleteMicroserviceCommand(ExtId));
+            var result = await _mediator.Send(new DeleteMicroserviceCommand(extId));
             return StatusCode(result.StatusCode, result);
         }
     }

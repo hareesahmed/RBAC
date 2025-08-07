@@ -4,15 +4,12 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using UserManagement.Domain.Models.Common;
 
 namespace UserManagement.Application.Roles.Commands
 {
-    public class DeleteRoleCommand : IRequest<bool>
+    public class DeleteRoleCommand : IRequest<ResponseEntity<bool>>
     {
         public Guid ExtId { get; set; }
-        public DeleteRoleCommand(Guid ExtId)
-        {
-            ExtId = ExtId;
-        }
     }
 }

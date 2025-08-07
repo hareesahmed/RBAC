@@ -1,6 +1,4 @@
 ﻿using MediatR;
-using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using UserManagement.Application.MenuItems.Commands;
 using UserManagement.Application.MenuItems.Queries;
@@ -21,37 +19,37 @@ namespace UserManagement.API.Controllers
         }
 
         [HttpGet("GetAllMenuItems")]
-        public async Task<ActionResult<ResponseEntity<IEnumerable<MenuItem>>>> GetAll()
+        public async Task<ActionResult<ResponseEntity<IEnumerable<MenuItem>>>> GetAllMenuItems()
         {
             var result = await _mediator.Send(new GetAllMenuItemsQuery());
             return StatusCode(result.StatusCode, result);
         }
 
         [HttpGet("GetMenuItemByExtId")]
-        public async Task<ActionResult<ResponseEntity<MenuItem>>> GetById([FromQuery] Guid ExtId)
+        public async Task<ActionResult<ResponseEntity<MenuItem>>> GetMenuItemByExtId([FromQuery] Guid extId)
         {
-            var result = await _mediator.Send(new GetMenuItemByIdQuery(ExtId));
+            var result = await _mediator.Send(new GetMenuItemByextIdQuery(extId));
             return StatusCode(result.StatusCode, result);
         }
 
         [HttpPost("CreateMenuItem")]
-        public async Task<ActionResult<ResponseEntity<Guid>>> Create([FromBody] CreateMenuItemCommand command)
+        public async Task<ActionResult<ResponseEntity<Guid>>> CreateMenuItem([FromBody] CreateMenuItemCommand command)
         {
             var result = await _mediator.Send(command);
             return StatusCode(result.StatusCode, result);
         }
 
         [HttpPut("UpdateMenuItemByExtId")]
-        public async Task<ActionResult<ResponseEntity<bool>>> Update([FromQuery] Guid ExtId, [FromBody] UpdateMenuItemCommand command)
+        public async Task<ActionResult<ResponseEntity<bool>>> UpdateMenuItemByExtId([FromQuery] Guid extId, [FromBody] UpdateMenuItemCommand command)
         {
             var result = await _mediator.Send(command);
             return StatusCode(result.StatusCode, result);
         }
 
         [HttpDelete("DeleteMenuItemByExtId")]
-        public async Task<ActionResult<ResponseEntity<bool>>> Delete([FromQuery] Guid ExtId)
+        public async Task<ActionResult<ResponseEntity<bool>>> DeleteMenuItemByExtId([FromQuery] Guid extId)
         {
-            var result = await _mediator.Send(new DeleteMenuItemCommand { ExtId = ExtId });
+            var result = await _mediator.Send(new DeleteMenuItemCommand { ExtId = extId });
             return StatusCode(result.StatusCode, result);
         }
     }

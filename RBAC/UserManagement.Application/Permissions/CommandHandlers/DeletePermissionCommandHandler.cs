@@ -1,4 +1,5 @@
 ﻿using MediatR;
+using Microsoft.AspNetCore.Http;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -12,28 +13,27 @@ namespace UserManagement.Application.Permissions.CommandHandlers
 {
     public class DeletePermissionCommandHandler : IRequestHandler<DeletePermissionCommand, ResponseEntity<bool>>
     {
-        private readonly IPermissionRepository _repository;
-        public DeletePermissionCommandHandler(IPermissionRepository repository) => _repository = repository;
+        private readonly IPermissionRepository _permissionRepository;
+        public DeletePermissionCommandHandler(IPermissionRepository permissionRepository) => _permissionRepository = permissionRepository;
 
         public async Task<ResponseEntity<bool>> Handle(DeletePermissionCommand request, CancellationToken cancellationToken)
         {
-            var isDeleted = await _repository.DeletePermissionAsync(request.ExtId);
+            var response = await _permissionRepository.DeletePermissionAsync(request.ExtId);
 
-            if (!isDeleted)
+            if (!response)
             {
                 return new ResponseEntity<bool>
                 {
                     Result = false,
-                    StatusCode = 404,
+                    StatusCode = StatusCodes.Status404NotFound,
                     Success = false,
                     Message = $"Permission with ID '{request.ExtId}' not found."
                 };
             }
-
             return new ResponseEntity<bool>
             {
                 Result = true,
-                StatusCode = 200,
+                StatusCode = StatusCodes.Status200OK,
                 Success = true,
                 Message = "Permission deleted successfully."
             };

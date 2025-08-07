@@ -1,23 +1,19 @@
 ﻿using MediatR;
 using UserManagement.Application.MenuItems.Commands;
 using UserManagement.Domain.IRepository.MenuItems;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using UserManagement.Domain.Models.Common;
 using UserManagement.Domain.Models.Entity;
+using Microsoft.AspNetCore.Http;
 
 namespace UserManagement.Application.MenuItems.CommandHandlers
 {
     public class UpdateMenuItemCommandHandler : IRequestHandler<UpdateMenuItemCommand, ResponseEntity<bool>>
     {
-        private readonly IMenuItemRepository _repository;
+        private readonly IMenuItemRepository _menuItemRepository;
 
-        public UpdateMenuItemCommandHandler(IMenuItemRepository repository)
+        public UpdateMenuItemCommandHandler(IMenuItemRepository menuItemRepository)
         {
-            _repository = repository;
+            _menuItemRepository = menuItemRepository;
         }
 
         public async Task<ResponseEntity<bool>> Handle(UpdateMenuItemCommand request, CancellationToken cancellationToken)
@@ -40,14 +36,13 @@ namespace UserManagement.Application.MenuItems.CommandHandlers
                     UpdatedAt = DateTime.UtcNow
                 };
 
-                var result = await _repository.UpdateAsync(menuItem);
-
+                var response = await _menuItemRepository.UpdateMenuItemByExtIdAsync(menuItem);
                 return new ResponseEntity<bool>
                 {
-                    Result = result,
-                    Success = result,
-                    StatusCode = result ? 200 : 404,
-                    Message = result ? "Menu item updated successfully" : "Menu item not found"
+                    Result = response,
+                    Success = response,
+                    StatusCode = response ? StatusCodes.Status200OK : StatusCodes.Status404NotFound,
+                    Message = response ? "Menu item updated successfully" : "Menu item not found"
                 };
             }
             catch (Exception ex)
@@ -55,7 +50,7 @@ namespace UserManagement.Application.MenuItems.CommandHandlers
                 return new ResponseEntity<bool>
                 {
                     Result = false,
-                    StatusCode = 500,
+                    StatusCode = StatusCodes.Status500InternalServerError,
                     Success = false,
                     Message = $"Error updating menu item: {ex.Message}"
                 };

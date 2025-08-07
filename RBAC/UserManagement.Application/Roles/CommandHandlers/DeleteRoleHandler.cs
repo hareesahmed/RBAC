@@ -1,15 +1,12 @@
 ﻿using MediatR;
+using Microsoft.AspNetCore.Http;
 using UserManagement.Application.Roles.Commands;
 using UserManagement.Domain.IRepository.Roles;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using UserManagement.Domain.Models.Common;
 
 namespace UserManagement.Application.Roles.CommandHandlers
 {
-    public class DeleteRoleHandler : IRequestHandler<DeleteRoleCommand, bool>
+    public class DeleteRoleHandler : IRequestHandler<DeleteRoleCommand, ResponseEntity<bool>>
     {
         private readonly IRoleRepository _repository;
 
@@ -18,9 +15,29 @@ namespace UserManagement.Application.Roles.CommandHandlers
             _repository = repository;
         }
 
-        public async Task<bool> Handle(DeleteRoleCommand request, CancellationToken cancellationToken)
+        public async Task<ResponseEntity<bool>> Handle(DeleteRoleCommand request, CancellationToken cancellationToken)
         {
-            return await _repository.DeleteRoleByExtId(request.ExtId);
+            try
+            {
+                var response = await _repository.DeleteRoleByExtId(request.ExtId);
+                return new ResponseEntity<bool>
+                {
+                    Result = response,
+                    Success = response,
+                    StatusCode = response ? StatusCodes.Status200OK : StatusCodes.Status400BadRequest,
+                    Message = response ? "Role deleted successfully" : "Role not found"
+                };
+            }
+            catch (Exception ex)
+            {
+                return new ResponseEntity<bool>
+                {
+                    Result = false,
+                    StatusCode = StatusCodes.Status500InternalServerError,
+                    Success = false,
+                    Message = $"Error deleting Role: {ex.Message}"
+                };
+            }
         }
     }
 }

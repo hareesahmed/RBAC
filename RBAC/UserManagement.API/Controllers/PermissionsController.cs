@@ -7,8 +7,8 @@ using UserManagement.Domain.Models.Entity;
 
 namespace UserManagement.API.Controllers
 {
-    [Route("api/v1/[controller]")]
     [ApiController]
+    [Route("api/v1/permissions")]
     public class PermissionsController : ControllerBase
     {
         private readonly IMediator _mediator;
@@ -28,30 +28,30 @@ namespace UserManagement.API.Controllers
         }
 
         [HttpGet("GetPermissionByExtId")]
-        public async Task<ActionResult<ResponseEntity<Permission?>>> GetByIdPermissions([FromQuery] Guid ExtId)
+        public async Task<ActionResult<ResponseEntity<Permission?>>> GetPermissionByExtId([FromQuery] Guid extId)
         {
-            var result = await _mediator.Send(new GetByExtIdPermissionQuery { ExtId = ExtId });
+            var result = await _mediator.Send(new GetByExtIdPermissionQuery { ExtId = extId });
             return StatusCode(result.StatusCode, result);
         }
 
         [HttpPost("CreatePermission")]
-        public async Task<ActionResult<ResponseEntity<Guid>>> CreatePermissions([FromBody] CreatePermissionCommand command)
+        public async Task<ActionResult<ResponseEntity<Guid>>> CreatePermission([FromBody] CreatePermissionCommand command)
         {
             var result = await _mediator.Send(command);
             return StatusCode(result.StatusCode, result);
         }
 
         [HttpPut("UpdatePermissionByExtId")]
-        public async Task<ActionResult<ResponseEntity<bool>>> UpdatePermissions([FromQuery] Guid ExtId, [FromBody] UpdatePermissionCommand command)
+        public async Task<ActionResult<ResponseEntity<bool>>> UpdatePermissionByExtId([FromQuery] Guid extId, [FromBody] UpdatePermissionCommand command)
         {
             var result = await _mediator.Send(command);
             return StatusCode(result.StatusCode, result);
         }
 
         [HttpDelete("DeletePermissionByExtId")]
-        public async Task<ActionResult<ResponseEntity<bool>>> DeletePermissions([FromQuery] Guid ExtId)
+        public async Task<ActionResult<ResponseEntity<bool>>> DeletePermissionByExtId([FromQuery] Guid extId)
         {
-            var result = await _mediator.Send(new DeletePermissionCommand { ExtId = ExtId });
+            var result = await _mediator.Send(new DeletePermissionCommand { ExtId = extId });
             return StatusCode(result.StatusCode, result);
         }
     }

@@ -1,9 +1,5 @@
 ﻿using MediatR;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using Microsoft.AspNetCore.Http;
 using UserManagement.Application.Microservices.Queries;
 using UserManagement.Domain.IRepository.Microservices;
 using UserManagement.Domain.Models.Common;
@@ -13,35 +9,35 @@ namespace UserManagement.Application.Microservices.QueryHandlers
 {
     public class GetAllMicroservicesQueryHandler : IRequestHandler<GetAllMicroservicesQuery, ResponseEntity<List<Microservice>>>
     {
-        private readonly IMicroserviceRepository _repository;
+        private readonly IMicroserviceRepository _microserviceRepository;
 
-        public GetAllMicroservicesQueryHandler(IMicroserviceRepository repository)
+        public GetAllMicroservicesQueryHandler(IMicroserviceRepository microserviceRepository)
         {
-            _repository = repository;
+            _microserviceRepository = microserviceRepository;
         }
 
         public async Task<ResponseEntity<List<Microservice>>> Handle(GetAllMicroservicesQuery request, CancellationToken cancellationToken)
         {
             try
             {
-                var microservices = await _repository.GetAllMicroserviceAsync();
+                var microservicesResponse = await _microserviceRepository.GetAllMicroserviceAsync();
 
-                if (microservices == null || microservices.Count == 0)
+                if (microservicesResponse == null || microservicesResponse.Count == 0)
                 {
                     return new ResponseEntity<List<Microservice>>
                     {
                         Result = null,
                         Success = false,
-                        StatusCode = 404,
+                        StatusCode = StatusCodes.Status404NotFound,
                         Message = "No microservices found."
                     };
                 }
 
                 return new ResponseEntity<List<Microservice>>
                 {
-                    Result = microservices,
+                    Result = microservicesResponse,
                     Success = true,
-                    StatusCode = 200,
+                    StatusCode = StatusCodes.Status200OK,
                     Message = "Microservices retrieved successfully."
                 };
             }
@@ -51,7 +47,7 @@ namespace UserManagement.Application.Microservices.QueryHandlers
                 {
                     Result = null,
                     Success = false,
-                    StatusCode = 500,
+                    StatusCode = StatusCodes.Status500InternalServerError,
                     Message = $"Error retrieving microservices: {ex.Message}"
                 };
             }

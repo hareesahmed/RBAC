@@ -1,49 +1,55 @@
-﻿using MediatR;
-using UserManagement.Application.Permissions.Commands;
+﻿using UserManagement.Application.Permissions.Commands;
 using UserManagement.Domain.IRepository.Permissions;
+using MediatR;
+using Microsoft.AspNetCore.Http;
+using UserManagement.Domain.Models.Common;
 using UserManagement.Domain.Models.Entity;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace UserManagement.Application.Permissions.CommandHandlers
 {
-    using MediatR;
-    using UserManagement.Domain.IRepository;
-    using UserManagement.Domain.Models.Common;
-    using UserManagement.Domain.Models.Entity;
-
     public class CreatePermissionCommandHandler : IRequestHandler<CreatePermissionCommand, ResponseEntity<Guid>>
     {
-        private readonly IPermissionRepository _repository;
-        public CreatePermissionCommandHandler(IPermissionRepository repository) => _repository = repository;
+        private readonly IPermissionRepository _permissionRepository;
+        public CreatePermissionCommandHandler(IPermissionRepository repository) => _permissionRepository = repository;
 
         public async Task<ResponseEntity<Guid>> Handle(CreatePermissionCommand request, CancellationToken cancellationToken)
         {
-            var entity = new Permission
+            try
             {
-                ExtId = Guid.NewGuid(),
-                ResourceId = request.ResourceId,
-                Name = request.Name,
-                Code = request.Code,
-                Action = request.Action,
-                Description = request.Description,
-                IsSystemPermission = request.IsSystemPermission,
-                CreatedAt = DateTime.UtcNow,
-                UpdatedAt = DateTime.UtcNow
-            };
+                var permissionEntity = new Permission
+                {
+                    ExtId = Guid.NewGuid(),
+                    ResourceId = request.ResourceId,
+                    Name = request.Name,
+                    Code = request.Code,
+                    Action = request.Action,
+                    Description = request.Description,
+                    IsSystemPermission = request.IsSystemPermission,
+                    CreatedAt = DateTime.UtcNow,
+                    UpdatedAt = DateTime.UtcNow
+                };
 
-            var result = await _repository.CreatePermissionAsync(entity);
+                var response = await _permissionRepository.CreatePermissionAsync(permissionEntity);
 
-            return new ResponseEntity<Guid>
+                return new ResponseEntity<Guid>
+                {
+                    Result = response,
+                    StatusCode = StatusCodes.Status201Created,
+                    Success = true,
+                    Message = "Permission created successfully"
+                };
+            }
+            catch (Exception ex)
             {
-                Result = result,
-                StatusCode = 201,
-                Success = true,
-                Message = "Permission created successfully"
-            };
+                return new ResponseEntity<Guid>
+                {
+                    Result = Guid.Empty,
+                    Success = false,
+                    StatusCode = StatusCodes.Status500InternalServerError,
+                    Message = $"Failed to create permission. Error: {ex.Message}"
+                };
+
+            }
         }
     }
 }

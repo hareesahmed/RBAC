@@ -1,10 +1,5 @@
 ﻿using MediatR;
 using Microsoft.AspNetCore.Http;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using UserManagement.Application.Organizations.Commands;
 using UserManagement.Domain.IRepository.Organizations;
 using UserManagement.Domain.Models.Common;
@@ -13,33 +8,37 @@ namespace UserManagement.Application.Organizations.CommandHandlers
 {
     public class DeleteOrganizationCommandHandler : IRequestHandler<DeleteOrganizationCommand, ResponseEntity<bool>>
     {
-        private readonly IOrganizationRepository _repository;
+        private readonly IOrganizationRepository _organizationRepository;
 
-        public DeleteOrganizationCommandHandler(IOrganizationRepository repository)
+        public DeleteOrganizationCommandHandler(IOrganizationRepository organizationRepository)
         {
-            _repository = repository;
+            _organizationRepository = organizationRepository;
         }
 
         public async Task<ResponseEntity<bool>> Handle(DeleteOrganizationCommand request, CancellationToken cancellationToken)
         {
-            var response = new ResponseEntity<bool>();
 
             try
             {
-                var success = await _repository.DeleteOrganizationAsync(request.ExtId);
-                response.Result = success;
-                response.Success = success;
-                response.StatusCode = success ? StatusCodes.Status200OK : StatusCodes.Status404NotFound;
-                response.Message = success ? "Organization deleted successfully." : "Organization not found.";
+                var success = await _organizationRepository.DeleteOrganizationByExtIdAsync(request.ExtId);
+                return new ResponseEntity<bool>
+                {
+                    Result = success,
+                    Success = success,
+                    StatusCode = success ? StatusCodes.Status200OK : StatusCodes.Status404NotFound,
+                    Message = success ? "Organization deleted successfully." : "Organization not found."
+                };
             }
             catch (Exception ex)
             {
-                response.Result = false;
-                response.Success = false;
-                response.StatusCode = StatusCodes.Status500InternalServerError;
-                response.Message = $"Error occurred: {ex.Message}";
+                return new ResponseEntity<bool>
+                {
+                    Result = false,
+                    Success = false,
+                    StatusCode = StatusCodes.Status500InternalServerError,
+                    Message = $"Error occurred while deleting organization: {ex.Message}"
+                };
             }
-            return response;
         }
     }
 }
