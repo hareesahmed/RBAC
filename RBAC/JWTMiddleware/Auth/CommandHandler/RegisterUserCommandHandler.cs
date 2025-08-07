@@ -2,7 +2,6 @@
 using MediatR;
 using Microsoft.Extensions.Configuration;
 using Npgsql;
-using UserManagement.Domain.IRepository.Auth;
 using UserManagement.Domain.Models.Entity;
 using System;
 using System.Collections.Generic;
@@ -11,12 +10,12 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using UserManagement.Domain.IRepository.UserRoles;
-using UserManagement.Infrastructure.Shared.Shared.JWTMiddleware.Services;
-using UserManagement.Infrastructure.Shared.Shared.JWTMiddleware.Auth.Command;
+using JWTMiddleware.Auth.Command;
+using AuthenticationMiddleware.Services;
 
 namespace JWTMiddleware.Auth.CommandHandler
 {
-    public class RegisterUserCommandHandler : IRequestHandler<RegisterUserCommand, Guid>
+    public class RegisterUserCommandHandler : IRequestHandler<RegisterUserCommand, int>
     {
         private readonly IAuthorizationService _repo;
         private readonly IEmailService _emailService;
@@ -31,14 +30,14 @@ namespace JWTMiddleware.Auth.CommandHandler
             _roleRepository = userRoleRepository;
         }
 
-        public async Task<Guid> Handle(RegisterUserCommand request, CancellationToken cancellationToken)
+        public async Task<int> Handle(RegisterUserCommand request, CancellationToken cancellationToken)
         {
             var user = new User
             {
-                organization_id = request.OrganizationId,
+                OrganizationId = request.OrganizationId,
                 Username = request.Username,
                 Email = request.Email,
-                password_hash = request.Password,
+                PasswordHash = request.Password,
                 FirstName = request.FirstName,
                 LastName = request.LastName,
                 Phone = request.Phone,
@@ -49,13 +48,12 @@ namespace JWTMiddleware.Auth.CommandHandler
             var userId = await _repo.RegisterUserAsync(user);
             var userRole = new UserRole
             {
-                Id = Guid.NewGuid(),
+                ExtId = Guid.NewGuid(),
                 UserId = userId,
-                RoleId = Guid.Parse("22222222-2222-2222-2222-222222222222"), // user role
+                RoleId = 5, // user role
                 AssignedAt = DateTime.UtcNow,
                 AssignedBy = null,
                 ExpiresAt = null,
-                IsActive = true,
                 AssignmentContext = "{}",
                 IsDeleted = false,
                 DeletedAt = null

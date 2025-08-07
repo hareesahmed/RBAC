@@ -12,18 +12,18 @@ namespace AuthenticationMiddleware.Services
     public interface IAuthorizationService
     {
         Task<IEnumerable<string>> GetUserPermissionsAsync(Guid userId);
-        Task<IEnumerable<string>> GetUserRolesAsync(Guid userId);
+        Task<IEnumerable<string>> GetUserRolesAsync(Guid extId);
         Task<User> GetUserByIdAsync(Guid UserId);
         Task UpdatePasswordAsync(Guid userId, string newPasswordHash);
-        Task<Guid> RegisterUserAsync(User user);
+        Task<int> RegisterUserAsync(User user);
         Task UpdateUserVerificationStatusAsync(Guid userId);
         Task<User> GetUserByUsernameAsync(string username);
         Task<UserDto> ValidateUserAsync(string username, string password, string role);
         Task UpdateFailedLoginAsync(Guid userId, int attempts, DateTime? lockUntil);
-        Task ResetFailedLoginAsync(Guid userId);
-        Task<Guid> CreateUserSessionAsync(Guid userId, string sessionToken, string? refreshToken);
-        Task<bool> RbacAuditlog(Guid OrgainzationId, Guid UserId, string Action, Guid sessionId);
-        Task<UserSession?> GetUserSessionAsync(Guid userId, string accessToken, string refreshToken);
+        Task ResetFailedLoginAsync(int userId, Guid extId);
+        Task<Guid> CreateUserSessionAsync(int userId, string sessionToken, string? refreshToken);
+        Task<bool> RbacAuditlog(int OrgainzationId, int UserId, string Action, int sessionId);
+        Task<UserSession?> GetUserSessionAsync(int userId, string accessToken, string refreshToken);
         Task<User> GetActiveUserByUsernameAsync(Guid extId);
     }
 }

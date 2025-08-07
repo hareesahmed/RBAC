@@ -6,7 +6,6 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.IdentityModel.Tokens;
 using System.ComponentModel.DataAnnotations;
 using System.Security.Claims;
-using UserManagement.Domain.IRepository.Auth;
 using UserManagement.Domain.IRepository.Users;
 using UserManagement.Domain.Models.Requests;
 using UserManagement.Domain.Models.Responses;
@@ -116,8 +115,8 @@ namespace UserManagement.API.Controllers
                 if (user == null)
                     return NotFound(new { message = "User not found" });
 
-                var roles = await _authService.GetUserRolesAsync(user.id);
-                var permissions = await _authService.GetUserPermissionsAsync(user.id);
+                var roles = await _authService.GetUserRolesAsync(user.ExtId);
+                var permissions = await _authService.GetUserPermissionsAsync(user.ExtId);
 
                 var userInfo = new UserInfoResponse
                 {

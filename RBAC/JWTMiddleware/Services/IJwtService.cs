@@ -14,7 +14,7 @@ namespace AuthenticationMiddleware.Services
         string GenerateRefreshToken();
         ClaimsPrincipal? GetPrincipalFromExpiredToken(string token);
         bool ValidateToken(string token);
-        string GenerateEmailVerificationToken(Guid userId);
+        string GenerateEmailVerificationToken(int userId);
         Guid? ValidateEmailVerificationToken(string token);
     }
 }

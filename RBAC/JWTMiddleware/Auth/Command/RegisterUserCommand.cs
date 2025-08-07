@@ -7,9 +7,9 @@ using System.Threading.Tasks;
 
 namespace JWTMiddleware.Auth.Command
 {
-    public class RegisterUserCommand : IRequest<Guid>
+    public class RegisterUserCommand : IRequest<int>
     {
-        public Guid OrganizationId { get; set; }
+        public int OrganizationId { get; set; }
         public string Username { get; set; } = string.Empty;
         public string Email { get; set; } = string.Empty;
         public string Password { get; set; } = string.Empty;
@@ -17,6 +17,6 @@ namespace JWTMiddleware.Auth.Command
         public string LastName { get; set; } = string.Empty;
         public string? Phone { get; set; }
         public string? AvatarUrl { get; set; }
-        public Guid? CreatedBy { get; set; }
+        public int? CreatedBy { get; set; }
     }
 }

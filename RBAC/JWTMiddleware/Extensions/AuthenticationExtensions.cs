@@ -1,17 +1,17 @@
-﻿using Microsoft.AspNetCore.Authentication.JwtBearer;
+﻿using AuthenticationMiddleware.Configuration;
+using AuthenticationMiddleware.Services;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using Microsoft.VisualStudio.Web.CodeGeneration.Design;
+using Shared.JWTMiddleware.Middleware;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using UserManagement.Domain.IRepository.Auth;
-using UserManagement.Infrastructure.Repository.Auth;
-using UserManagement.Infrastructure.Shared.Shared.JWTMiddleware.Configuration;
 
 namespace AuthenticationMiddleware.Extensions
 {

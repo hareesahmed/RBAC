@@ -1,12 +1,11 @@
-﻿using MediatR;
-using UserManagement.Domain.IRepository.Auth;
+﻿using AuthenticationMiddleware.Services;
+using JWTMiddleware.Auth.Command;
+using MediatR;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using UserManagement.Infrastructure.Shared.Shared.JWTMiddleware.Services;
-using UserManagement.Infrastructure.Shared.Shared.JWTMiddleware.Auth.Command;
 
 namespace JWTMiddleware.Auth.CommandHandler
 {

@@ -1,4 +1,6 @@
-﻿using MediatR;
+﻿using AuthenticationMiddleware.Services;
+using JWTMiddleware.Auth.Command;
+using MediatR;
 using Microsoft.Extensions.Logging;
 using Microsoft.IdentityModel.Tokens;
 using System;
@@ -9,8 +11,6 @@ using System.Text;
 using System.Threading.Tasks;
 using UserManagement.Domain.Models.Common;
 using UserManagement.Domain.Models.Responses;
-using UserManagement.Infrastructure.Shared.Shared.JWTMiddleware.Auth.Command;
-using UserManagement.Infrastructure.Shared.Shared.JWTMiddleware.Services;
 
 namespace JWTMiddleware.Auth.CommandHandler
 {
@@ -80,7 +80,7 @@ namespace JWTMiddleware.Auth.CommandHandler
                 }
 
                 // Validate tokens against DB
-                var session = await _authService.GetUserSessionAsync(user.id, request.AccessToken, request.RefreshToken);
+                var session = await _authService.GetUserSessionAsync(user.Id, request.AccessToken, request.RefreshToken);
                 if (session == null ||
                     session.SessionToken != request.AccessToken ||
                     session.RefreshToken != request.RefreshToken)
@@ -94,8 +94,8 @@ namespace JWTMiddleware.Auth.CommandHandler
                 }
 
                 //  Generate new tokens
-                var roles = await _authService.GetUserRolesAsync(user.id);
-                var permissions = await _authService.GetUserPermissionsAsync(user.id);
+                var roles = await _authService.GetUserRolesAsync(user.ExtId);
+                var permissions = await _authService.GetUserPermissionsAsync(user.ExtId);
                 var newAccessToken = _jwtService.GenerateAccessToken(user, roles, permissions);
                 var newRefreshToken = _jwtService.GenerateRefreshToken();
 

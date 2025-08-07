@@ -108,7 +108,7 @@ namespace AuthenticationMiddleware.Services
             }
         }
 
-        public string GenerateEmailVerificationToken(Guid userId)
+        public string GenerateEmailVerificationToken(int userId)
         {
             var claims = new[]
             {

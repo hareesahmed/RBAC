@@ -7,11 +7,10 @@ using System.Threading.Tasks;
 namespace UserManagement.Domain.DTO
 {
     public class UserDto
-    {      
-            public Guid user_id { get; set; }
-            public string username { get; set; } = string.Empty;
-            public string email { get; set; } = string.Empty;
-            public string role_name { get; set; } = string.Empty;
-        
+    {
+        public Guid UserId { get; set; }
+        public string UserName { get; set; } = string.Empty;
+        public string Email { get; set; } = string.Empty;
+        public string RoleName { get; set; } = string.Empty;
     }
 }

@@ -38,9 +38,6 @@ namespace UserManagement.Infrastructure
     {
         public static void AddInfrastructureServices(this IServiceCollection services)
         {
-            services.AddScoped<IAuthRepository, AuthRepository>();
-            services.AddScoped<IJwtService, JwtService>();
-            services.AddScoped<IEmailService, EmailService>();
             services.AddScoped<IMenuItemRepository, MenuItemRepository>();
             services.AddScoped<IRoleRepository, RoleRepository>();
             services.AddScoped<IUserRoleRepository, UserRoleRepository>();

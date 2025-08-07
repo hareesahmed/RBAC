@@ -13,6 +13,7 @@ using UserManagement.Domain.DTO;
 using UserManagement.Domain.Models.Entity;
 using UserManagement.Domain.Models.Requests;
 using UserManagement.Infrastructure.DbConnection;
+using static Microsoft.EntityFrameworkCore.DbLoggerCategory;
 
 namespace AuthenticationMiddleware.Services
 {
@@ -105,53 +106,44 @@ namespace AuthenticationMiddleware.Services
                 return Enumerable.Empty<string>();
             }
         }
-        public async Task<User> GetUserByIdAsync(Guid UserId)
+        public async Task<User> GetUserByIdAsync(Guid extId)
         {
-            string sql = "SELECT username,password_hash,id FROM manage_users.users WHERE id = @Id";
-            return await _db.QueryFirstOrDefaultAsync<User>(sql, new { Id = UserId });
+            string sql = "SELECT username,password_hash,id FROM manage_users.users WHERE ext_id = @ExtId";
+            return await _db.QueryFirstOrDefaultAsync<User>(sql, new { ExtId = extId });
         }
 
-        public async Task UpdatePasswordAsync(Guid userId, string newPasswordHash)
+        public async Task UpdatePasswordAsync(Guid extId, string newPasswordHash)
         {
-            string sql = "UPDATE manage_users.users SET password_hash = @PasswordHash, updated_at = NOW(),password_changed_at=NOW() WHERE id = @Id";
-            await _db.ExecuteAsync(sql, new { PasswordHash = newPasswordHash, Id = userId });
+            string sql = "UPDATE manage_users.users SET password_hash = @PasswordHash, updated_at = NOW(),password_changed_at=NOW() WHERE ext_id = @ExtId";
+            await _db.ExecuteAsync(sql, new { PasswordHash = newPasswordHash, ExtId = extId });
         }
 
-        public async Task<Guid> RegisterUserAsync(User user)
+        public async Task<int> RegisterUserAsync(User user)
         {
             var hash = BCrypt.Net.BCrypt.HashPassword(user.PasswordHash);
 
             const string sql = @"
-            SELECT manage_users.register_user(
-                @Organization_Id,
-                @Username,
-                @Email,
-                @PasswordHash,
-                @FirstName,
-                @LastName,
-                @Phone,
-                @AvatarUrl,
-                @CreatedBy
-            );";
+            INSERT INTO manage_users.users (
+                        organization_id, username, email, password_hash,
+                        first_name, last_name, phone, avatar_url, is_active,
+                        is_verified, preferences, created_by, updated_by
+                    )
+                    VALUES (
+                        @OrganizationId, @Username, @Email, @PasswordHash,
+                        @FirstName, @LastName, @Phone, @AvatarUrl, @IsActive,
+                        @IsVerified, @Preferences::jsonb, @CreatedBy, @UpdatedBy
+                    )
+                    RETURNING id;";
 
-            return await _db.ExecuteScalarAsync<Guid>(sql, new
-            {
-                user.OrganizationId,
-                user.Username,
-                user.Email,
-                PasswordHash = hash,
-                user.FirstName,
-                user.LastName,
-                user.Phone,
-                user.AvatarUrl,
-                user.CreatedBy
-            });
+            using var connection = await Dappercontext.GetOpenConnectionAsync();
+            var newUserId = await connection.QuerySingleAsync<int>(sql, user);
+            return newUserId;
         }
 
-        public async Task UpdateUserVerificationStatusAsync(Guid userId)
+        public async Task UpdateUserVerificationStatusAsync(Guid extId)
         {
-            string sql = "UPDATE manage_users.users SET is_verified = true, updated_at = NOW() WHERE id = @Id";
-            await _db.ExecuteAsync(sql, new { Id = userId });
+            string sql = "UPDATE manage_users.users SET is_verified = true, updated_at = NOW() WHERE ext_id = @ExtId";
+            await _db.ExecuteAsync(sql, new { ExtId = extId });
         }
         public async Task<User> GetUserByUsernameAsync(string username)
         {
@@ -165,41 +157,47 @@ namespace AuthenticationMiddleware.Services
         {
             using var connection = CreateConnection();
             return await connection.QueryFirstOrDefaultAsync<UserDto>(
-                "SELECT * FROM manage_users.sp_validate_user(@Username, @Password, @Role)",
-                new { Username = username, Password = password, Role = role });
+                @"SELECT u.id as UserId, u.username as UserName, u.email as Email, u.first_name as FirstName, r.role_name as RoleName, u.is_active as IsActive
+          FROM manage_users.users u join manage_users.user_roles ur on u.id=ur.user_id
+		  join manage_users.roles r on ur.role_id=r.id
+          WHERE u.username = @Username
+            AND u.password_hash = @PasswordHash
+            AND r.role_name = @Role
+            AND u.is_active = TRUE",
+                new { Username = username, PasswordHash = password, Role = role });
         }
-
         public async Task UpdateFailedLoginAsync(Guid extId, int attempts, DateTime? lockUntil)
         {
             using var connection = CreateConnection();
             await connection.ExecuteAsync(
                 @"UPDATE manage_users.users 
               SET failed_login_attempts = @Attempts, locked_until = @LockUntil, updated_at = @Now 
-              WHERE id = @UserId",
+              WHERE ext_id = @ExtId",
                 new
                 {
                     Attempts = attempts,
                     LockUntil = lockUntil,
                     Now = DateTime.UtcNow,
-                    UserId = extId
+                    ExtId = extId
                 });
         }
 
-        public async Task ResetFailedLoginAsync(Guid userId)
+        public async Task ResetFailedLoginAsync(int userId,Guid extId)
         {
             using var connection = CreateConnection();
             await connection.ExecuteAsync(
                 @"UPDATE manage_users.users 
               SET failed_login_attempts = 0, locked_until = NULL, 
                   last_login_at = @Now, updated_at = @Now, updated_by = @UserId 
-              WHERE id = @UserId",
+              WHERE ext_id = @ExtId",
                 new
                 {
                     Now = DateTime.UtcNow,
-                    UserId = userId
+                    UserId = userId,
+                    ExtId=extId
                 });
         }
-        public async Task<Guid> CreateUserSessionAsync(Guid userId, string sessionToken, string? refreshToken)
+        public async Task<Guid> CreateUserSessionAsync(int userId, string sessionToken, string? refreshToken)
         {
             using var connection = CreateConnection();
             var sessionId = Guid.NewGuid();
@@ -229,7 +227,7 @@ namespace AuthenticationMiddleware.Services
             return sessionId;
         }
 
-        public async Task<bool> RbacAuditlog(Guid OrgainzationId, Guid UserId, string Action, Guid sessionId)
+        public async Task<bool> RbacAuditlog(int OrgainzationId, int UserId, string Action, int sessionId)
         {
 
             using var connection = CreateConnection();
@@ -268,7 +266,7 @@ namespace AuthenticationMiddleware.Services
             return rowsAffected > 0;
         }
 
-        public async Task<UserSession?> GetUserSessionAsync(Guid userId, string accessToken, string refreshToken)
+        public async Task<UserSession?> GetUserSessionAsync(int userId, string accessToken, string refreshToken)
         {
             var sql = @"
                 SELECT 
@@ -294,10 +292,10 @@ namespace AuthenticationMiddleware.Services
                 RefreshToken = refreshToken
             });
         }
-        public async Task<User> GetActiveUserByUsernameAsync(Guid userId)
+        public async Task<User> GetActiveUserByUsernameAsync(Guid extId)
         {
-            string sql = "SELECT username,password_hash,id FROM manage_users.users WHERE id = @UserId";
-            return await _db.QueryFirstOrDefaultAsync<User>(sql, new { UserId = userId });
+            string sql = "SELECT username,password_hash,id FROM manage_users.users WHERE ext_id = @ExtId";
+            return await _db.QueryFirstOrDefaultAsync<User>(sql, new { ExtId = extId });
         }
     }
 }
