@@ -25,7 +25,7 @@ namespace UserManagement.Application.ScreenActions.QueryHandlers
         {
             try
             {
-                var result = await _repository.GetByIdScreenActionsAsync(request.ExtId);
+                var result = await _repository.GetScreenActionsByExtIdAsync(request.ExtId);
 
                 return new ResponseEntity<ScreenAction>
                 {

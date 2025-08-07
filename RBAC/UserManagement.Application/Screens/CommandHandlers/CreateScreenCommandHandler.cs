@@ -9,11 +9,10 @@ namespace UserManagement.Application.Screens.CommandHandlers
 {
     public class CreateScreenCommandHandler : IRequestHandler<CreateScreenCommand, ResponseEntity<Guid>>
     {
-        private readonly IScreenRepository _repository;
-
-        public CreateScreenCommandHandler(IScreenRepository repository)
+        private readonly IScreenRepository _screenRepository;
+        public CreateScreenCommandHandler(IScreenRepository screenRepository)
         {
-            _repository = repository;
+            _screenRepository = screenRepository;
         }
         public async Task<ResponseEntity<Guid>> Handle(CreateScreenCommand request, CancellationToken cancellationToken)
         {
@@ -38,7 +37,7 @@ namespace UserManagement.Application.Screens.CommandHandlers
                     CreatedAt = DateTime.UtcNow,
                     UpdatedAt = DateTime.UtcNow
                 };
-                var result = await _repository.CreateScreensAsync(screen);
+                var result = await _screenRepository.CreateScreensAsync(screen);
                 return new ResponseEntity<Guid>
                 {
                     Result = result,

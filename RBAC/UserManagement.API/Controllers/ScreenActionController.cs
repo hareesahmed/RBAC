@@ -8,8 +8,9 @@ using UserManagement.Domain.Models.Entity;
 
 namespace UserManagement.API.Controllers
 {
-    [Route("api/v1/[controller]")]
     [ApiController]
+    [Route("api/v1/screenaction")]
+    [Tags("Screen Action")]
     public class ScreenActionController : ControllerBase
     {
         private readonly IMediator _mediator;

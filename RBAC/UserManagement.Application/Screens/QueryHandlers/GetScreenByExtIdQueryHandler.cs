@@ -1,6 +1,5 @@
 ﻿using MediatR;
-using System.Security.Authentication.ExtendedProtection;
-using UserManagement.Application.RolesPermissions.Queries;
+using Microsoft.AspNetCore.Http;
 using UserManagement.Application.Screens.Queries;
 using UserManagement.Domain.IRepository;
 using UserManagement.Domain.Models.Common;
@@ -10,18 +9,18 @@ namespace UserManagement.Application.Screens.QueryHandlers
 {
     public class GetScreenByExtIdQueryHandler : IRequestHandler<GetScreenByExtIdQuery, ResponseEntity<Screen>>
     {
-        private readonly IScreenRepository _repository;
-        public GetScreenByExtIdQueryHandler(IScreenRepository repository) => _repository = repository;
+        private readonly IScreenRepository _screenRepository;
+        public GetScreenByExtIdQueryHandler(IScreenRepository screenRepository) => _screenRepository = screenRepository;
 
         public async Task<ResponseEntity<Screen>> Handle(GetScreenByExtIdQuery request, CancellationToken cancellationToken)
         {
-            var result = await _repository.GetByIdScreensAsync(request.ExtId);
+            var result = await _screenRepository.GetScreensByExtIdAsync(request.ExtId);
             if (result == null)
             {
                 return new ResponseEntity<Screen>
                 {
                     Result = null,
-                    StatusCode = 404,
+                    StatusCode = StatusCodes.Status404NotFound,
                     Success = false,
                     Message = $"Screen with ID '{request.ExtId}' not found."
                 };
@@ -30,7 +29,7 @@ namespace UserManagement.Application.Screens.QueryHandlers
             return new ResponseEntity<Screen>
             {
                 Result = result,
-                StatusCode = 200,
+                StatusCode = StatusCodes.Status200OK,
                 Success = true,
                 Message = "Screen retrieved successfully."
             };

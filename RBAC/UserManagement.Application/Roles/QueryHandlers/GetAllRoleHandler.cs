@@ -22,7 +22,7 @@ namespace UserManagement.Application.Roles.QueryHandlers
 
         public async Task<IEnumerable<Role>> Handle(GetAllRoleQuery request, CancellationToken cancellationToken)
         {
-           return await _repository.GetRole();
+           return await _repository.GetAllRole();
         }
     }
 }

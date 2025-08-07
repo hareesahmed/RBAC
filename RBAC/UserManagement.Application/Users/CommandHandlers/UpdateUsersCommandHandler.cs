@@ -1,10 +1,5 @@
 ﻿using MediatR;
 using Microsoft.AspNetCore.Http;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using UserManagement.Application.Users.Commands;
 using UserManagement.Domain.IRepository.Users;
 using UserManagement.Domain.Models.Common;
@@ -15,7 +10,6 @@ namespace UserManagement.Application.Users.Handlers
     public class UpdateUsersCommandHandler : IRequestHandler<UpdateUsersCommand, ResponseEntity<bool>>
     {
         private readonly IUsersRepository _userRepo;
-
         public UpdateUsersCommandHandler(IUsersRepository userRepo)
         {
             _userRepo = userRepo;

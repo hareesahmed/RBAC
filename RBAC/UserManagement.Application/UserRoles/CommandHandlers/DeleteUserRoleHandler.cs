@@ -1,11 +1,5 @@
 ﻿using MediatR;
 using Microsoft.AspNetCore.Http;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using UserManagement.Application.Roles.Commands;
 using UserManagement.Application.UserRoles.Commands;
 using UserManagement.Domain.IRepository.UserRoles;
 using UserManagement.Domain.Models.Common;
@@ -14,27 +8,34 @@ namespace UserManagement.Application.UserRoles.CommandHandlers
 {
     public class DeleteUserRoleHandler : IRequestHandler<DeleteUserRoleCommand, ResponseEntity<bool>>
     {
-        private readonly IUserRoleRepository _repository;
-
-        public DeleteUserRoleHandler(IUserRoleRepository repository)
+        private readonly IUserRoleRepository _userRoleRepository;
+        public DeleteUserRoleHandler(IUserRoleRepository userRoleRepository)
         {
-            _repository = repository;
+            _userRoleRepository = userRoleRepository;
         }
 
         public async Task<ResponseEntity<bool>> Handle(DeleteUserRoleCommand request, CancellationToken cancellationToken)
         {
-            var isdeleted= await _repository.DeleteUserRole(request.ExtId);
-            if (!isdeleted)
-            {                
-                    throw new KeyNotFoundException("User not found or already deleted");                
+            try {
+                var isdeleted = await _userRoleRepository.DeleteUserRoleByExtId(request.ExtId);
+                return new ResponseEntity<bool>
+                {
+                    Result = true,
+                    Success = true,
+                    StatusCode = StatusCodes.Status200OK,
+                    Message = "User Role deleted successfully"
+                };
             }
-            return new ResponseEntity<bool>
+            catch (Exception ex)
             {
-                Result = true,
-                Success = true,
-                StatusCode = StatusCodes.Status200OK,
-                Message = "User deleted successfully"
-            };
+                return new ResponseEntity<bool>
+                {
+                    Result = false,
+                    StatusCode = 500,
+                    Success = false,
+                    Message = $"Error Deleting User Role: {ex.Message}"
+                };
+            }
         }
     }
 }

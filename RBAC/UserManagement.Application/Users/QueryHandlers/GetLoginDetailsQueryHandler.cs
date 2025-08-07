@@ -1,9 +1,4 @@
 ﻿using MediatR;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using UserManagement.Application.Users.Queries;
 using UserManagement.Domain.IRepository.Users;
 using UserManagement.Domain.Models.Common;
@@ -14,7 +9,6 @@ namespace UserManagement.Application.Users.QueryHandlers
     public class GetLoginDetailsQueryHandler : IRequestHandler<GetLoginDetailsQuery, ResponseEntity<LoginDTO>>
     {
         private readonly IUsersRepository _userRepository;
-
         public GetLoginDetailsQueryHandler(IUsersRepository userRepository)
         {
             _userRepository = userRepository;
@@ -23,10 +17,9 @@ namespace UserManagement.Application.Users.QueryHandlers
         public async Task<ResponseEntity<LoginDTO>> Handle(GetLoginDetailsQuery request, CancellationToken cancellationToken)
         {
             var response = new ResponseEntity<LoginDTO>();
-
             try
             {
-                var dto = await _userRepository.GetLoginDetailsByUserIdAsync(request.UserId);
+                var dto = await _userRepository.GetLoginDetailsByUserExtIdAsync(request.UserId);
                 response.Result = dto;
                 response.Success = true;
                 response.StatusCode = 200;

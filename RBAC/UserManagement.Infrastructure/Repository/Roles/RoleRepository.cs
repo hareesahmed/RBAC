@@ -1,14 +1,9 @@
-﻿using Npgsql;
-using UserManagement.Domain.Models.Entity;
-using System;
-using System.Collections.Generic;
-using System.Data;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using Dapper;
 using Microsoft.Extensions.Configuration;
-using Dapper;
+using Npgsql;
+using System.Data;
 using UserManagement.Domain.IRepository.Roles;
+using UserManagement.Domain.Models.Entity;
 
 namespace UserManagement.Infrastructure.Repository.Roles
 {
@@ -21,10 +16,10 @@ namespace UserManagement.Infrastructure.Repository.Roles
             _dbConnection = new NpgsqlConnection(configuration.GetConnectionString("PostgresConnection"));
         }
 
-        public async Task<IEnumerable<Role>> GetRole()
+        public async Task<IEnumerable<Role>> GetAllRole()
         {
-            var sql = @"SELECT 
-                    ext_id, 
+            var getAllRoleQuery = @"SELECT 
+                    ext_id as ExtId, 
                     organization_id As OrganizationId, 
                     role_name as Name, 
                     role_code as Code, 
@@ -40,12 +35,12 @@ namespace UserManagement.Infrastructure.Repository.Roles
                 FROM manage_users.roles
                 WHERE is_active = true AND is_deleted = false";
 
-            return await _dbConnection.QueryAsync<Role>(sql);
+            return await _dbConnection.QueryAsync<Role>(getAllRoleQuery);
         }
 
-        public async Task<Role> GetRoleById(Guid ExtId)
+        public async Task<Role> GetRoleByExtId(Guid extId)
         {
-            var sql = @"SELECT 
+            var getByIdRoleQuery = @"SELECT 
                     ext_id As ext_id, 
                     organization_id As OrganizationId, 
                     role_name as Role, 
@@ -61,12 +56,12 @@ namespace UserManagement.Infrastructure.Repository.Roles
                     updated_by AS updated_by
                 FROM manage_users.roles WHERE ext_id= @ExtId";
 
-            return await _dbConnection.QueryFirstOrDefaultAsync<Role>(sql, new {ExtId = ExtId });
+            return await _dbConnection.QueryFirstOrDefaultAsync<Role>(getByIdRoleQuery, new {ExtId = extId });
         }
 
         public async Task InsertRoleAsync(Role role)
         {
-            var sql = @"
+            var insertRoleQuery = @"
                      INSERT INTO manage_users.roles (
                          ext_id, organization_id, role_name, role_code, description, role_type,
                          is_active, is_system_role, parent_role_id,
@@ -78,12 +73,12 @@ namespace UserManagement.Infrastructure.Repository.Roles
                          @CreatedAt, @UpdatedAt, @CreatedBy, @UpdatedBy,@IsDeleted
                      )";
 
-            await _dbConnection.ExecuteAsync(sql, role);
+            await _dbConnection.ExecuteAsync(insertRoleQuery, role);
         }
 
         public async Task UpdateRoleAsync(Role role)
         {
-            var sql = @"
+            var updateRoleQuery = @"
                      UPDATE manage_users.roles SET
                          organization_id = @OrganizationId,
                          role_name = @Name,
@@ -97,14 +92,14 @@ namespace UserManagement.Infrastructure.Repository.Roles
                          updated_by = @UpdatedBy
                      WHERE ext_id = @ExtId";
 
-            await _dbConnection.ExecuteAsync(sql, role);
+            await _dbConnection.ExecuteAsync(updateRoleQuery, role);
         }
 
-        public async Task<bool> DeleteRole(Guid ExtId)
+        public async Task<bool> DeleteRoleByExtId(Guid extId)
         {
-            var sql = @"update manage_users.roles set is_deleted=true WHERE ext_id = @ExtId";
-            var affectedRows = await _dbConnection.ExecuteAsync(sql, new { ExtId });
-            return affectedRows > 0;
+            var deleteRoleQuery = @"update manage_users.roles set is_deleted=true WHERE ext_id = @ExtId";
+            var response = await _dbConnection.ExecuteAsync(deleteRoleQuery, new { extId });
+            return response > 0;
         }
     }
 }

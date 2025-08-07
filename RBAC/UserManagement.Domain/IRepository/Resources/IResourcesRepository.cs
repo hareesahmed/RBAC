@@ -10,7 +10,7 @@ namespace UserManagement.Domain.IRepository.Resources
     public interface IResourcesRepository
     {
         Task<List<Resource>> GetAllResourcesAsync();
-        Task<Resource?> GetByIdResourceAsync(Guid extId);
+        Task<Resource?> GetResourceByExtIdAsync(Guid extId);
         Task<Guid> CreateResourcesAsync(Resource resource);
         Task<bool> UpdateResourcesAsync(Resource resource);
         Task<bool> DeleteResourcesAsync(Guid extId);

@@ -11,8 +11,8 @@ namespace UserManagement.Domain.IRepository.Roles
     {
         Task InsertRoleAsync(Role role);
         Task UpdateRoleAsync(Role role);
-        Task<IEnumerable<Role>> GetRole();
-        Task<Role> GetRoleById(Guid ExtId);
-        Task<bool> DeleteRole(Guid ExtId);
+        Task<IEnumerable<Role>> GetAllRole();
+        Task<Role> GetRoleByExtId(Guid ExtId);
+        Task<bool> DeleteRoleByExtId(Guid ExtId);
     }
 }

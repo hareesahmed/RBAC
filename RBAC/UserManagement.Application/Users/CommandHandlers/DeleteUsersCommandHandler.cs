@@ -1,14 +1,8 @@
 ﻿using MediatR;
 using Microsoft.AspNetCore.Http;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using UserManagement.Application.Users.Commands;
 using UserManagement.Domain.IRepository.Users;
 using UserManagement.Domain.Models.Common;
-using UserManagement.Domain.Models.Entity;
 
 namespace UserManagement.Application.Users.Handlers
 {
@@ -23,21 +17,28 @@ namespace UserManagement.Application.Users.Handlers
 
         public async Task<ResponseEntity<bool>> Handle(DeleteUserCommand request, CancellationToken cancellationToken)
         {
-            var user = new User
+            try
             {
-                ExtId = request.ExtId
+                var deletedUser = await _userRepo.DeleteUsersByExtIdAsync(request.ExtId);
 
-            };
-
-            var deleted = await _userRepo.DeleteUsersAsync(user.ExtId);
-          
-            return new ResponseEntity<bool>
+                return new ResponseEntity<bool>
+                {
+                    Result = deletedUser,
+                    Success = true,
+                    StatusCode = StatusCodes.Status200OK,
+                    Message = "User deleted successfully"
+                };
+            }
+            catch(Exception ex)
             {
-                Result = true,
-                Success = true,
-                StatusCode = StatusCodes.Status200OK,
-                Message = "User deleted successfully"
-            };
+                return new ResponseEntity<bool>
+                {
+                    Result = false,
+                    StatusCode = 500,
+                    Success = false,
+                    Message = $"Error deleting users: {ex.Message}"
+                };
+            }
         }
     }
 

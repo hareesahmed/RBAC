@@ -1,27 +1,22 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using Dapper;
 using UserManagement.Domain.IRepository.RolesPermissions;
-using Dapper;
-using UserManagement.Infrastructure.DbConnection;
 using UserManagement.Domain.Models.Entity;
+using UserManagement.Infrastructure.DbConnection;
 
 namespace UserManagement.Infrastructure.Repository.RolesPermissions
 {
     public class RolePermissionRepository : IRolePermissionRepository
     {
-        private readonly DapperContext _dbConnectionFactory;
+        private readonly DapperContext _dapperContext;
 
-        public RolePermissionRepository(DapperContext dbConnectionFactory)
+        public RolePermissionRepository(DapperContext dapperContext)
         {
-            _dbConnectionFactory = dbConnectionFactory;
+            _dapperContext = dapperContext;
         }
 
         public async Task<Guid> CreateRolePermissionAsync(RolePermission rolePermission)
         {
-            const string sql = @"
+            const string insertRolePermissionQuery = @"
             INSERT INTO manage_users.role_permissions (
                 role_id, permission_id, granted_at, granted_by
             )
@@ -30,13 +25,13 @@ namespace UserManagement.Infrastructure.Repository.RolesPermissions
             )
             RETURNING ext_id;";
 
-            using var connection = await _dbConnectionFactory.GetOpenConnectionAsync();
-            return await connection.ExecuteScalarAsync<Guid>(sql, rolePermission);
+            using var connection = await _dapperContext.GetOpenConnectionAsync();
+            return await connection.ExecuteScalarAsync<Guid>(insertRolePermissionQuery, rolePermission);
         }
 
-        public async Task<RolePermission?> GetRolePermissionByExtIdAsync(Guid ExtId)
+        public async Task<RolePermission?> GetRolePermissionByExtIdAsync(Guid extId)
         {
-            const string sql = @"
+            const string getByExtIdRolePermissionQuery = @"
             SELECT 
             id AS Id,
             role_id as RoleId, 
@@ -53,8 +48,8 @@ namespace UserManagement.Infrastructure.Repository.RolesPermissions
             FROM manage_users.role_permissions
             WHERE ext_id = @ExtId";
 
-            using var connection = await _dbConnectionFactory.GetOpenConnectionAsync();
-            return await connection.QueryFirstOrDefaultAsync<RolePermission>(sql, new { ExtId = ExtId });
+            using var connection = await _dapperContext.GetOpenConnectionAsync();
+            return await connection.QueryFirstOrDefaultAsync<RolePermission>(getByExtIdRolePermissionQuery, new { ExtId = extId });
         }
     }
 }

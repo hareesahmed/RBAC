@@ -24,7 +24,7 @@ namespace UserManagement.Application.Resources.QueryHandlers
         {
             try
             {
-                var result = await _resourcesRepository.GetByIdResourceAsync(request.ExtId);
+                var result = await _resourcesRepository.GetResourceByExtIdAsync(request.ExtId);
 
                 return result != null
                     ? new ResponseEntity<Resource?>

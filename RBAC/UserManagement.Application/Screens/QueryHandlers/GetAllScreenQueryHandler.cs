@@ -10,15 +10,14 @@ namespace UserManagement.Application.Screens.QueryHandlers
 {
     public class GetAllScreenQueryHandler : IRequestHandler<GetAllScreenQuery, ResponseEntity<IEnumerable<Screen>>>
     {
-        private readonly IScreenRepository _repository;
-        public GetAllScreenQueryHandler(IScreenRepository repository) => _repository = repository;
+        private readonly IScreenRepository _screenRepository;
+        public GetAllScreenQueryHandler(IScreenRepository screenRepository) => _screenRepository = screenRepository;
 
         public async Task<ResponseEntity<IEnumerable<Screen>>> Handle(GetAllScreenQuery request, CancellationToken cancellationToken) 
         {
             try
             {
-                var result = await _repository.GetAllScreensAsync();
-
+                var result = await _screenRepository.GetAllScreensAsync();
                 return new ResponseEntity<IEnumerable<Screen>>
                 {
                     Result = result,

@@ -1,10 +1,5 @@
 ﻿using MediatR;
 using Microsoft.AspNetCore.Http;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using UserManagement.Application.ScreenActions.Commands;
 using UserManagement.Domain.IRepository;
 using UserManagement.Domain.Models.Common;
@@ -13,18 +8,18 @@ namespace UserManagement.Application.ScreenActions.CommandHandlers
 {
     public class DeleteScreenActionCommandHandler : IRequestHandler<DeleteScreenActionCommand, ResponseEntity<bool>>
     {
-        private readonly IScreenActionRepository _repository;
+        private readonly IScreenActionRepository _screenActionRepository;
 
-        public DeleteScreenActionCommandHandler(IScreenActionRepository repository)
+        public DeleteScreenActionCommandHandler(IScreenActionRepository screenActionRepository)
         {
-            _repository = repository;
+            _screenActionRepository = screenActionRepository;
         }
 
         public async Task<ResponseEntity<bool>> Handle(DeleteScreenActionCommand request, CancellationToken cancellationToken)
         {
             try
             {
-                var result = await _repository.DeleteScreenActionsAsync(request.ExtId);
+                var result = await _screenActionRepository.DeleteScreenActionsByExtIdAsync(request.ExtId);
 
                 return new ResponseEntity<bool>
                 {

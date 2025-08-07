@@ -6,9 +6,9 @@ namespace UserManagement.Application.Screens.Commands
     public class CreateScreenCommand : IRequest<ResponseEntity<Guid>>
     {
         public int MicroserviceId { get; set; }
-        public string Name { get; set; }
-        public string Code { get; set; }
-        public string DisplayName { get; set; }
+        public required  string Name { get; set; }
+        public required string Code { get; set; }
+        public required string DisplayName { get; set; }
         public string? Description { get; set; }
         public string ScreenType { get; set; } = "page";
         public string? RoutePath { get; set; }

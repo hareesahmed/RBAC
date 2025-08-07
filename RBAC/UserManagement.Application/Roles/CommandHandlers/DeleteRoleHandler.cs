@@ -20,7 +20,7 @@ namespace UserManagement.Application.Roles.CommandHandlers
 
         public async Task<bool> Handle(DeleteRoleCommand request, CancellationToken cancellationToken)
         {
-            return await _repository.DeleteRole(request.ExtId);
+            return await _repository.DeleteRoleByExtId(request.ExtId);
         }
     }
 }

@@ -1,9 +1,4 @@
 ﻿using MediatR;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using UserManagement.Application.ScreenActions.Commands;
 using UserManagement.Domain.IRepository;
 using UserManagement.Domain.Models.Common;
@@ -13,11 +8,11 @@ namespace UserManagement.Application.ScreenActions.CommandHandlers
 {
     public class CreateScreenActionCommandHandler : IRequestHandler<CreateScreenActionCommand, ResponseEntity<Guid>>
     {
-        private readonly IScreenActionRepository _repository;
+        private readonly IScreenActionRepository _screenActionRepository;
 
-        public CreateScreenActionCommandHandler(IScreenActionRepository repository)
+        public CreateScreenActionCommandHandler(IScreenActionRepository screenActionRepository)
         {
-            _repository = repository;
+            _screenActionRepository = screenActionRepository;
         }
 
         public async Task<ResponseEntity<Guid>> Handle(CreateScreenActionCommand request, CancellationToken cancellationToken)
@@ -41,7 +36,7 @@ namespace UserManagement.Application.ScreenActions.CommandHandlers
                     CreatedAt = DateTime.UtcNow,
                     UpdatedAt = DateTime.UtcNow
                 };
-                var id = await _repository.CreateScreenActionsAsync(screen);
+                var id = await _screenActionRepository.CreateScreenActionsAsync(screen);
                 return new ResponseEntity<Guid>
                 {
                     Success = true,

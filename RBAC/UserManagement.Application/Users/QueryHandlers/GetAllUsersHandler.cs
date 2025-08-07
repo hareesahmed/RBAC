@@ -32,7 +32,7 @@ namespace UserManagement.Application.Users.QueryHandlers
                 Result = user,
                 Success = true,
                 StatusCode = StatusCodes.Status200OK,
-                Message = "Success"
+                Message = "Users retrieved successfully!"
             };
         }
     }

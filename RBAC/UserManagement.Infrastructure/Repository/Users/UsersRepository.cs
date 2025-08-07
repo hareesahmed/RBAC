@@ -1,9 +1,5 @@
 ﻿using Dapper;
-using MediatR;
 using Microsoft.AspNetCore.Http;
-using Microsoft.Extensions.Configuration;
-using Npgsql;
-using System.Text.Json;
 using UserManagement.Domain.IRepository.Users;
 using UserManagement.Domain.Models.Entity;
 using UserManagement.Domain.Models.Responses;
@@ -13,31 +9,31 @@ namespace UserManagement.Infrastructure.Repository.Users
 {
     public class UsersRepository : IUsersRepository
     {
-        private readonly DapperContext _dbConnectionFactory;
+        private readonly DapperContext _dapperContext;
         private readonly IHttpContextAccessor _httpContextAccessor;
 
-        public UsersRepository(DapperContext dbConnectionFactory, IHttpContextAccessor httpContextAccessor)
+        public UsersRepository(DapperContext dapperContext, IHttpContextAccessor httpContextAccessor)
         {
-            _dbConnectionFactory = dbConnectionFactory;
+            _dapperContext = dapperContext;
             _httpContextAccessor = httpContextAccessor;
         }
 
         public async Task<IEnumerable<User>> GetAllUsersAsync()
         {
-            const string sql = "SELECT organization_id as OrganizationId,username as Username,email as Email,password_hash as PasswordHash,first_name as FirstName,last_name as LastName, phone as Phone,avatar_url as AvatarUrl,is_active as IsActive,is_verified as IsVerified,preferences as Preferences,created_at as CreatedAt,created_by as CreatedBy ,updated_at as UpdatedAt,updated_by as UpdatedBy FROM manage_users.users;";
-            using var connection = await _dbConnectionFactory.GetOpenConnectionAsync();
-            return await connection.QueryAsync<User>(sql);
+            const string getAllUserQuery = "SELECT organization_id as OrganizationId,username as Username,email as Email,password_hash as PasswordHash,first_name as FirstName,last_name as LastName, phone as Phone,avatar_url as AvatarUrl,is_active as IsActive,is_verified as IsVerified,preferences as Preferences,created_at as CreatedAt,created_by as CreatedBy ,updated_at as UpdatedAt,updated_by as UpdatedBy FROM manage_users.users;";
+            using var connection = await _dapperContext.GetOpenConnectionAsync();
+            return await connection.QueryAsync<User>(getAllUserQuery);
         }
 
-        public async Task<User> GetByIdUsersAsync(Guid ExtId)
+        public async Task<User> GetUsersByExtIdAsync(Guid extId)
         {
-            const string sql = "SELECT organization_id as OrganizationId,username as Username,email as Email,password_hash as PasswordHash,first_name as FirstName,last_name as LastName, phone as Phone,avatar_url as AvatarUrl,is_active as IsActive,is_verified as IsVerified,preferences as Preferences,created_at as CreatedAt,created_by as CreatedBy ,updated_at as UpdatedAt,updated_by as UpdatedBy FROM manage_users.users WHERE ext_id = @ExtId;";
-            using var connection = await _dbConnectionFactory.GetOpenConnectionAsync();
-            return await connection.QueryFirstOrDefaultAsync<User>(sql, new { ExtId = ExtId });
+            const string getByIdUserQuery = "SELECT organization_id as OrganizationId,username as Username,email as Email,password_hash as PasswordHash,first_name as FirstName,last_name as LastName, phone as Phone,avatar_url as AvatarUrl,is_active as IsActive,is_verified as IsVerified,preferences as Preferences,created_at as CreatedAt,created_by as CreatedBy ,updated_at as UpdatedAt,updated_by as UpdatedBy FROM manage_users.users WHERE ext_id = @ExtId;";
+            using var connection = await _dapperContext.GetOpenConnectionAsync();
+            return await connection.QueryFirstOrDefaultAsync<User>(getByIdUserQuery, new { ExtId = extId });
         }
         public async Task<Guid> CreateUsersAsync(User user)
         {
-            const string query = @"
+            const string createUserQuery = @"
                     INSERT INTO manage_users.users (
                         organization_id, username, email, password_hash,
                         first_name, last_name, phone, avatar_url, is_active,
@@ -51,27 +47,15 @@ namespace UserManagement.Infrastructure.Repository.Users
                     RETURNING ext_id;";
 
 
-            using var connection = await _dbConnectionFactory.GetOpenConnectionAsync();
-            user.ExtId = Guid.NewGuid();
-            var result = await connection.ExecuteAsync(query, user);
+            using var connection = await _dapperContext.GetOpenConnectionAsync();
+            var result = await connection.ExecuteAsync(createUserQuery, user);
             return result > 0 ? user.ExtId : Guid.Empty;
         }
-        public async Task<bool> DeleteUsersAsync(Guid extId)
-        {
-            var query = @"
-                    UPDATE manage_users.users 
-                    SET is_deleted = true,
-                        updated_at = CURRENT_TIMESTAMP
-                    WHERE ext_id = @ExtId;";
-
-            using var connection = await _dbConnectionFactory.GetOpenConnectionAsync();
-            var affectedRows = await connection.ExecuteAsync(query, new { ExtId = extId });
-            return affectedRows > 0;
-        }
+        
         public async Task<bool> UpdateUsersAsync(User user)
         {
-            using var connection = await _dbConnectionFactory.GetOpenConnectionAsync();
-            const string query = @"
+            using var connection = await _dapperContext.GetOpenConnectionAsync();
+            const string updateUserQuery = @"
                   UPDATE manage_users.users
                   SET
                       username = @Username,
@@ -87,18 +71,30 @@ namespace UserManagement.Infrastructure.Repository.Users
                       preferences = @Preferences::jsonb
                   WHERE ext_id = @ExtId;";
 
-            var result = await connection.ExecuteAsync(query, user);
+            var result = await connection.ExecuteAsync(updateUserQuery, user);
             return result > 0;
         }
 
-       
-        public async Task<LoginDTO> GetLoginDetailsByUserIdAsync(Guid userId)
+        public async Task<bool> DeleteUsersByExtIdAsync(Guid extId)
         {
-            const string sql = "SELECT manage_users.get_user_login_details(@UserId)";
+            var deleteUserQuery = @"
+                    UPDATE manage_users.users 
+                    SET is_deleted = true,
+                        updated_at = CURRENT_TIMESTAMP
+                    WHERE ext_id = @ExtId;";
 
-            using var connection = await _dbConnectionFactory.GetOpenConnectionAsync();
+            using var connection = await _dapperContext.GetOpenConnectionAsync();
+            var result = await connection.ExecuteAsync(deleteUserQuery, new { ExtId = extId });
+            return result > 0;
+        }
 
-            var json = await connection.ExecuteScalarAsync<string>(sql, new { UserId = userId });
+        public async Task<LoginDTO> GetLoginDetailsByUserExtIdAsync(Guid extId)
+        {
+            const string getLoginDetailQuery = "SELECT manage_users.get_user_login_details(@ExtId)";
+
+            using var connection = await _dapperContext.GetOpenConnectionAsync();
+
+            var json = await connection.ExecuteScalarAsync<string>(getLoginDetailQuery, new { ExtId = extId });
 
             return Newtonsoft.Json.JsonConvert.DeserializeObject<LoginDTO>(json);
         }

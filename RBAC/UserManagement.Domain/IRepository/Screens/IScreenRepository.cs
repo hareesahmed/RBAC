@@ -11,9 +11,9 @@ namespace UserManagement.Domain.IRepository
     public interface IScreenRepository
     {
         Task<IEnumerable<Screen>> GetAllScreensAsync();
-        Task<Screen?> GetByIdScreensAsync(Guid ExtId);
+        Task<Screen?> GetScreensByExtIdAsync(Guid ExtId);
         Task<Guid> CreateScreensAsync(Screen screen);
         Task<bool> UpdateScreensAsync(Screen screen);
-        Task<bool> DeleteScreensAsync(Guid ExtId);
+        Task<bool> DeleteScreensByExtIdAsync(Guid ExtId);
     }
 }

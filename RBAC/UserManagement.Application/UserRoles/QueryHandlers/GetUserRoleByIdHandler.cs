@@ -9,26 +9,38 @@ namespace UserManagement.Application.UserRoles.QueryHandlers
 {
     public class GetUserRoleByIdHandler : IRequestHandler<GetUserRoleByIdQuery, ResponseEntity<UserRole>>
     {
-        private readonly IUserRoleRepository _repository;
+        private readonly IUserRoleRepository _userRoleRepository;
 
-        public GetUserRoleByIdHandler(IUserRoleRepository repository)
+        public GetUserRoleByIdHandler(IUserRoleRepository userRoleRepository)
         {
-            _repository = repository;
+            _userRoleRepository = userRoleRepository;
         }
 
         public async Task<ResponseEntity<UserRole>> Handle(GetUserRoleByIdQuery request, CancellationToken cancellationToken)
         {
-            var result=await _repository.GetUserRoleById(request.ExtId);
-            if(result==null)
-                throw new KeyNotFoundException("Roles not found Against this User");
-
-            return new ResponseEntity<UserRole>
+            try
             {
-                Result = result,
-                Success = true,
-                StatusCode = StatusCodes.Status200OK,
-                Message = "Fetched the Roles of the User"
-            };
+                var result = await _userRoleRepository.GetUserRoleByExtId(request.extId);
+
+                return new ResponseEntity<UserRole>
+                {
+                    Result = result,
+                    Success = result != null,
+                    StatusCode = StatusCodes.Status200OK,
+                    Message = result!=null? $"Fetched the Role of the User with ExtId: {request.extId}": $"Roles of the User with ExtId: {request.extId} not exist"
+                };
+            }
+            catch(Exception ex)
+            {
+                return new ResponseEntity<UserRole>
+                {
+                    Result = null,
+                    Success = false,
+                    StatusCode = StatusCodes.Status500InternalServerError,
+                    Message = $"Error fetching user roles: {ex.Message}"
+                };
+            }
+          
         }
     }
 }

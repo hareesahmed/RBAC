@@ -9,15 +9,14 @@ namespace UserManagement.Application.Screens.CommandHandlers
 {
     public class UpdateScreenCommandHandler : IRequestHandler<UpdateScreenCommand,ResponseEntity<bool>>
     {
-        private readonly IScreenRepository _repository;
-        public UpdateScreenCommandHandler(IScreenRepository repository) => _repository = repository;
+        private readonly IScreenRepository _screenRepository;
+        public UpdateScreenCommandHandler(IScreenRepository screenRepository) => _screenRepository = screenRepository;
         public async Task<ResponseEntity<bool>> Handle(UpdateScreenCommand request, CancellationToken cancellationToken)
         {
             try
             {
                 var entity = new Screen
                 {
-
                     ExtId = request.ExtId,
                     MicroserviceId = request.MicroserviceId,
                     Name = request.Name,
@@ -34,7 +33,7 @@ namespace UserManagement.Application.Screens.CommandHandlers
                     Metadata = request.Metadata,
                     UpdatedBy = request.UpdatedBy
                 };
-                var result = await _repository.UpdateScreensAsync(entity);
+                var result = await _screenRepository.UpdateScreensAsync(entity);
 
                 return new ResponseEntity<bool>
                 {

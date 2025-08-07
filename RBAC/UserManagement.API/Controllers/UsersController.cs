@@ -1,14 +1,12 @@
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.Extensions.Logging;
-using UserManagement.Application.UserRoles.Commands;
 using UserManagement.Application.Users.Commands;
 using UserManagement.Application.Users.Queries;
 
 namespace UserManagement.API.Controllers
 {
     [ApiController]
-    [Route("api/v1/[controller]")]
+    [Route("api/v1/users")]
     public class UsersController : ControllerBase
     {
         private readonly IMediator _mediator;
@@ -18,46 +16,6 @@ namespace UserManagement.API.Controllers
         {
             _mediator = mediator;
             _logger = logger;
-        }
-
-        [HttpPost("CreateUsers")]
-        public async Task<IActionResult> Create([FromBody] CreateUsersCommand command)
-        {
-            _logger.LogInformation("Create user request received: {@Command}", command);
-            var result = await _mediator.Send(command);
-            _logger.LogInformation("User created successfully with ID: {UserId}", result);
-            return StatusCode(result.StatusCode, result);
-        }
-
-        [HttpPut("UpdateUserByExtId")]
-        public async Task<IActionResult> UpdateUserByExtId(Guid ExtId, [FromBody] UpdateUsersCommand command)
-        {
-            _logger.LogInformation("Update user request received for ID: {UserId} with data: {@Command}", ExtId, command);
-
-            command.ExtId = ExtId;
-            var result = await _mediator.Send(command);
-
-            _logger.LogInformation("User updated successfully with ID: {UserId}", ExtId);
-
-            return Ok(result);
-        }
-
-        [HttpDelete("DeleteUserByExtId")]
-        public async Task<IActionResult> DeleteUserByExtId(Guid extId)
-        {
-            var result = await _mediator.Send(new DeleteUserCommand { ExtId = extId });
-            return Ok(result);
-        }
-
-        [HttpGet("GetUserByExtId")]
-        public async Task<IActionResult> GetUserByExtId(Guid ExtId)
-        {
-            _logger.LogInformation("Get user by ID request received: {UserId}", ExtId);
-
-            var response = await _mediator.Send(new GetUsersByIdQuery { ExtId = ExtId });
-
-            _logger.LogInformation("User retrieved successfully: {UserId}", ExtId);
-            return StatusCode(response.StatusCode, response);
         }
 
         [HttpGet("GetUsers")]
@@ -70,6 +28,46 @@ namespace UserManagement.API.Controllers
             _logger.LogInformation("Retrieved {Count} users", response?.Result?.Count() ?? 0);
 
             return StatusCode(response.StatusCode, response);
+        }
+
+        [HttpGet("GetUserByExtId")]
+        public async Task<IActionResult> GetUserByExtId(Guid extId)
+        {
+            _logger.LogInformation("Get user by ID request received: {UserId}", extId);
+
+            var response = await _mediator.Send(new GetUsersByIdQuery { ExtId = extId });
+
+            _logger.LogInformation("User retrieved successfully: {UserId}", extId);
+            return StatusCode(response.StatusCode, response);
+        }
+
+        [HttpPost("CreateUsers")]
+        public async Task<IActionResult> CreateUsers([FromBody] CreateUsersCommand command)
+        {
+            _logger.LogInformation("Create user request received: {@Command}", command);
+            var result = await _mediator.Send(command);
+            _logger.LogInformation("User created successfully with ID: {UserId}", result);
+            return StatusCode(result.StatusCode, result);
+        }
+
+        [HttpPut("UpdateUserByExtId")]
+        public async Task<IActionResult> UpdateUserByExtId(Guid extId, [FromBody] UpdateUsersCommand command)
+        {
+            _logger.LogInformation("Update user request received for ID: {UserId} with data: {@Command}", extId, command);
+
+            command.ExtId = extId;
+            var result = await _mediator.Send(command);
+
+            _logger.LogInformation("User updated successfully with ID: {UserId}", extId);
+
+            return Ok(result);
+        }
+
+        [HttpDelete("DeleteUserByExtId")]
+        public async Task<IActionResult> DeleteUserByExtId(Guid extId)
+        {
+            var result = await _mediator.Send(new DeleteUserCommand { ExtId = extId });
+            return Ok(result);
         }
 
         [HttpGet("GetLoginDetailsByUserId")]

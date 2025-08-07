@@ -1,26 +1,22 @@
 ﻿using Dapper;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
 using UserManagement.Domain.IRepository.Resources;
-using UserManagement.Infrastructure.DbConnection;
 using UserManagement.Domain.Models.Entity;
+using UserManagement.Infrastructure.DbConnection;
 
 namespace UserManagement.Infrastructure.Repository.Resources
 {
     public class ResourcesRepository : IResourcesRepository
     {
-        private readonly DapperContext _dbConnectionFactory;
+        private readonly DapperContext _dapperContext;
 
-        public ResourcesRepository(DapperContext dbConnectionFactory)
+        public ResourcesRepository(DapperContext dapperContext)
         {
-            _dbConnectionFactory = dbConnectionFactory;
+            _dapperContext = dapperContext;
         }
 
         public async Task<Guid> CreateResourcesAsync(Resource resource)
         {
-            const string sql = @"
+            const string insertResourceQuery = @"
         INSERT INTO manage_users.resources (
             ext_id, microservice_id, screen_id, resource_name, resource_code, 
             resource_type, resource_path, http_method, description, is_protected, 
@@ -33,14 +29,14 @@ namespace UserManagement.Infrastructure.Repository.Resources
             @CreatedAt, 0, @UpdatedAt
         )";
 
-            using var connection = await _dbConnectionFactory.GetOpenConnectionAsync();
-            var result = await connection.ExecuteAsync(sql, resource);
+            using var connection = await _dapperContext.GetOpenConnectionAsync();
+            var result = await connection.ExecuteAsync(insertResourceQuery, resource);
             return result > 0 ? resource.ExtId : Guid.Empty;
         }
 
         public async Task<List<Resource>> GetAllResourcesAsync()
         {
-            const string sql = @"
+            const string getAllResourceQuery = @"
             SELECT id, ext_id AS ExtId, microservice_id AS MicroserviceId, screen_id AS ScreenId,
                    resource_name AS Name, resource_code AS Code, resource_type AS ResourceType,
                    resource_path AS ResourcePath, http_method AS HttpMethod, description AS Description,
@@ -49,14 +45,14 @@ namespace UserManagement.Infrastructure.Repository.Resources
             FROM manage_users.resources
             ORDER BY created_at DESC;";
 
-            using var connection = await _dbConnectionFactory.GetOpenConnectionAsync();
-            var result = await connection.QueryAsync<Resource>(sql);
+            using var connection = await _dapperContext.GetOpenConnectionAsync();
+            var result = await connection.QueryAsync<Resource>(getAllResourceQuery);
             return result.ToList();
         }
 
-        public async Task<Resource?> GetByIdResourceAsync(Guid extId)
+        public async Task<Resource?> GetResourceByExtIdAsync(Guid extId)
         {
-            const string sql = @"
+            const string getResourceByExtIdQuery = @"
             SELECT id, ext_id AS ExtId, microservice_id AS MicroserviceId, screen_id AS ScreenId,
                    resource_name AS Name, resource_code AS Code, resource_type AS ResourceType,
                    resource_path AS ResourcePath, http_method AS HttpMethod, description AS Description,
@@ -65,13 +61,13 @@ namespace UserManagement.Infrastructure.Repository.Resources
             FROM manage_users.resources
             WHERE ext_id = @ExtId;";
 
-            using var connection = await _dbConnectionFactory.GetOpenConnectionAsync();
-            return await connection.QueryFirstOrDefaultAsync<Resource>(sql, new { ExtId = extId });
+            using var connection = await _dapperContext.GetOpenConnectionAsync();
+            return await connection.QueryFirstOrDefaultAsync<Resource>(getResourceByExtIdQuery, new { ExtId = extId });
         }
 
         public async Task<bool> UpdateResourcesAsync(Resource resource)
         {
-            const string sql = @"
+            const string updateResourceQuery = @"
             UPDATE manage_users.resources SET
                 microservice_id = @MicroserviceId,
                 screen_id = @ScreenId,
@@ -88,21 +84,18 @@ namespace UserManagement.Infrastructure.Repository.Resources
                 created_at = @CreatedAt,
                 updated_at = @UpdatedAt
             WHERE ext_id = @ExtId;";
-
-            resource.UpdatedAt = DateTime.UtcNow;
-
-            using var connection = await _dbConnectionFactory.GetOpenConnectionAsync();
-            var rowsAffected = await connection.ExecuteAsync(sql, resource);
-            return rowsAffected > 0;
+            using var connection = await _dapperContext.GetOpenConnectionAsync();
+            var result = await connection.ExecuteAsync(updateResourceQuery, resource);
+            return result > 0;
         }
 
         public async Task<bool> DeleteResourcesAsync(Guid extId)
         {
-            const string sql = @"DELETE FROM manage_users.resources WHERE ext_id = @ExtId;";
+            const string deleteByExtIdQuery = @"DELETE FROM manage_users.resources WHERE ext_id = @ExtId;";
 
-            using var connection = await _dbConnectionFactory.GetOpenConnectionAsync();
-            var rowsAffected = await connection.ExecuteAsync(sql, new { ExtId = extId });
-            return rowsAffected > 0;
+            using var connection = await _dapperContext.GetOpenConnectionAsync();
+            var result = await connection.ExecuteAsync(deleteByExtIdQuery, new { ExtId = extId });
+            return result > 0;
         }
     }
 }
