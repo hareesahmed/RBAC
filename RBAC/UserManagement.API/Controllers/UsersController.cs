@@ -80,7 +80,6 @@ namespace UserManagement.API.Controllers
 
             if (!response.Success)
                 return StatusCode(response.StatusCode, response);
-
             return Ok(response);
         }
     }

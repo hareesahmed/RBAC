@@ -35,3 +35,11 @@
 /RBAC/.vs/AwalERP/CopilotIndices/17.14.878.3237
 /RBAC/UserManagement.API/logs
 /RBAC/Shared.JWTMiddleware/obj
+/RBAC/Shared/obj
+
+# Ignore Visual Studio folders
+.vs/
+
+# Ignore all bin and obj folders across all projects
+**/bin/
+**/obj/
