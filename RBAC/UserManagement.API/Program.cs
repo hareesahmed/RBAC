@@ -14,7 +14,7 @@ using UserManagement.Infrastructure;
 using UserManagement.Infrastructure.IRepository.Auth;
 using UserManagement.Infrastructure.Repository.Auth;
 using UserManagement.Infrastructure.Repository.MenuItems;
-using Shared.Middleware.ExceptionMiddleware.GlobalExceptionMiddleware;
+using UserManagement.Infrastructure.Shared.Shared.JWTMiddleware.Middleware;
 
 
 var builder = WebApplication.CreateBuilder(args);

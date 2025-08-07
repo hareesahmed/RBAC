@@ -31,6 +31,7 @@ using UserManagement.Infrastructure.Repository.RolesPermissions;
 using UserManagement.Infrastructure.Repository.Users;
 using UserManagement.Domain.IRepository;
 using UserManagement.Infrastructure.Repository;
+using UserManagement.Infrastructure.Shared.Shared.JWTMiddleware.Services;
 
 namespace UserManagement.Infrastructure
 {

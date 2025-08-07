@@ -13,6 +13,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using UserManagement.Domain.IRepository.UserRoles;
+using UserManagement.Infrastructure.Shared.Shared.JWTMiddleware.Services;
 
 namespace UserManagement.Application.Auth.CommandHandlers
 {

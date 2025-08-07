@@ -7,6 +7,7 @@ using System.Net;
 using System.Text;
 using System.Threading.Tasks;
 using Microsoft.Extensions.Configuration;
+using UserManagement.Infrastructure.Shared.Shared.JWTMiddleware.Services;
 
 namespace UserManagement.Infrastructure.Repository.Auth
 {
