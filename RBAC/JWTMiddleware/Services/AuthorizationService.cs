@@ -307,7 +307,7 @@ namespace AuthenticationMiddleware.Services
         }
         public async Task<User> GetActiveUserByUsernameAsync(Guid extId)
         {
-            string sql = "SELECT username,password_hash,id FROM manage_users.users WHERE ext_id = @ExtId";
+            string sql = "SELECT ext_id as ExtId, username,password_hash as PasswordHash,id FROM manage_users.users WHERE ext_id = @ExtId";
             return await _db.QueryFirstOrDefaultAsync<User>(sql, new { ExtId = extId });
         }
     }

@@ -25,11 +25,12 @@ namespace JWTMiddleware.Auth.CommandHandler
             if (user == null)
                 throw new UnauthorizedAccessException("User not found");
 
-            if (!BCrypt.Net.BCrypt.Verify(request.OldPassword, user.PasswordHash))
+            // Compare plain text passwords
+            if (user.PasswordHash != request.OldPassword)
                 throw new UnauthorizedAccessException("Old password is incorrect");
 
-            string newHashed = BCrypt.Net.BCrypt.HashPassword(request.NewPassword);
-            await _userRepository.UpdatePasswordAsync(user.ExtId, newHashed);
+            // Update password directly
+            await _userRepository.UpdatePasswordAsync(user.ExtId, request.NewPassword);
 
             return Unit.Value;
         }

@@ -13,7 +13,7 @@ using UserManagement.Domain.Models.Responses;
 
 namespace UserManagement.API.Controllers
 {
-    [Route("api/[controller]")]
+    [Route("api/v1/[controller]")]
     [ApiController]
     [Tags("Authentication")]
     public class AuthController : ControllerBase
@@ -34,7 +34,7 @@ namespace UserManagement.API.Controllers
             _mediator = mediator;
         }
 
-        [HttpPost("register")]
+        [HttpPost("Register")]
         public async Task<IActionResult> Register(RegisterUserCommand command)
         {
             try
@@ -54,8 +54,8 @@ namespace UserManagement.API.Controllers
                 return StatusCode(500, new { message = "An unexpected error occurred.", details = ex.Message });
             }
         }
-        [AllowAnonymous]
-        [HttpGet("verify-email")]
+
+        [HttpGet("VerifyEmail")]
         public async Task<IActionResult> VerifyEmail([FromQuery] string token)
         {
             var command = new VerifyEmailCommand { Token = token };
@@ -72,33 +72,11 @@ namespace UserManagement.API.Controllers
             return StatusCode(response.StatusCode, response);
         }
 
-        [HttpPost("refresh")]
-        [AllowAnonymous]
+        [HttpPost("Refresh")]
         public async Task<IActionResult> RefreshToken([FromBody] RefreshTokenCommand command)
         {
             var response = await _mediator.Send(command);
             return StatusCode(response.StatusCode, response);
-        }
-
-        [HttpPost("logout")]
-        [Authorize]
-        public async Task<IActionResult> Logout()
-        {
-            try
-            {
-                var userIdClaim = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
-                if (Guid.TryParse(userIdClaim, out var userId))
-                {
-                    _logger.LogInformation("User {UserId} logged out", userId);
-                }
-
-                return Ok(new { message = "Logged out successfully" });
-            }
-            catch (Exception ex)
-            {
-                _logger.LogError(ex, "Error during logout");
-                return StatusCode(500, new { message = "Internal server error" });
-            }
         }
 
         //[HttpGet("me")]
