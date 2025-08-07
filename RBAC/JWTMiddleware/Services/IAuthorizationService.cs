@@ -11,12 +11,12 @@ namespace AuthenticationMiddleware.Services
 {
     public interface IAuthorizationService
     {
-        Task<IEnumerable<string>> GetUserPermissionsAsync(Guid userId);
+        Task<IEnumerable<string>> GetUserPermissionsAsync(Guid extId);
         Task<IEnumerable<string>> GetUserRolesAsync(Guid extId);
-        Task<User> GetUserByIdAsync(Guid UserId);
+        Task<User> GetUserByIdAsync(Guid extId);
         Task UpdatePasswordAsync(Guid extId, string newPasswordHash);
         Task<int> RegisterUserAsync(User user);
-        Task UpdateUserVerificationStatusAsync(Guid userId);
+        Task UpdateUserVerificationStatusAsync(int id);
         Task<User> GetUserByUsernameAsync(string username);
         Task<UserDto> ValidateUserAsync(string username, string password, string role);
         Task UpdateFailedLoginAsync(Guid userId, int attempts, DateTime? lockUntil);

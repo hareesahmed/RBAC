@@ -140,10 +140,10 @@ namespace AuthenticationMiddleware.Services
             return newUserId;
         }
 
-        public async Task UpdateUserVerificationStatusAsync(Guid extId)
+        public async Task UpdateUserVerificationStatusAsync(int id)
         {
-            string sql = "UPDATE manage_users.users SET is_verified = true, updated_at = NOW() WHERE ext_id = @ExtId";
-            await _db.ExecuteAsync(sql, new { ExtId = extId });
+            string sql = "UPDATE manage_users.users SET is_verified = true, updated_at = NOW() WHERE id = @Id";
+            await _db.ExecuteAsync(sql, new { Id = id });
         }
         public async Task<User> GetUserByUsernameAsync(string username)
         {

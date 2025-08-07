@@ -128,7 +128,7 @@ namespace AuthenticationMiddleware.Services
             return new JwtSecurityTokenHandler().WriteToken(token);
         }
 
-        public Guid? ValidateEmailVerificationToken(string token)
+        public int? ValidateEmailVerificationToken(string token)
         {
             var tokenHandler = new JwtSecurityTokenHandler();
             var key = Encoding.UTF8.GetBytes(_config["Jwt:Key"]);
@@ -149,7 +149,7 @@ namespace AuthenticationMiddleware.Services
                     return null;
 
                 var userIdClaim = principal.FindFirst(ClaimTypes.NameIdentifier);
-                return Guid.Parse(userIdClaim!.Value);
+                return int.Parse(userIdClaim!.Value);
             }
             catch
             {
