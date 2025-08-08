@@ -1,5 +1,4 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
-using UserManagement.Domain.IRepository.Auth;
 using UserManagement.Domain.IRepository.MenuItems;
 using UserManagement.Domain.IRepository.NavigationMenus;
 using UserManagement.Domain.IRepository.Organizations;
@@ -8,8 +7,6 @@ using UserManagement.Domain.IRepository.Resources;
 using UserManagement.Domain.IRepository.Roles;
 using UserManagement.Domain.IRepository.UserRoles;
 using UserManagement.Infrastructure.DbConnection;
-using UserManagement.Infrastructure.IRepository.Auth;
-using UserManagement.Infrastructure.Repository.Auth;
 using UserManagement.Infrastructure.Repository.MenuItems;
 using UserManagement.Infrastructure.Repository.NavigationMenus;
 using UserManagement.Infrastructure.Repository.Organizations;
@@ -38,9 +35,6 @@ namespace UserManagement.Infrastructure
     {
         public static void AddInfrastructureServices(this IServiceCollection services)
         {
-            services.AddScoped<IAuthRepository, AuthRepository>();
-            services.AddScoped<IJwtService, JwtService>();
-            services.AddScoped<IEmailService, EmailService>();
             services.AddScoped<IMenuItemRepository, MenuItemRepository>();
             services.AddScoped<IRoleRepository, RoleRepository>();
             services.AddScoped<IUserRoleRepository, UserRoleRepository>();
