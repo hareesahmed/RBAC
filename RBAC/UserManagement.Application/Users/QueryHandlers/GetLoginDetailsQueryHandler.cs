@@ -11,7 +11,8 @@ using UserManagement.Domain.Models.Responses;
 
 namespace UserManagement.Application.Users.QueryHandlers
 {
-    public class GetLoginDetailsQueryHandler : IRequestHandler<GetLoginDetailsQuery, ResponseEntity<LoginDTO>>
+    public class GetLoginDetailsQueryHandler
+        : IRequestHandler<GetLoginDetailsQuery, ResponseEntity<LoginDTO>>
     {
         private readonly IUsersRepository _userRepository;
 
@@ -22,24 +23,36 @@ namespace UserManagement.Application.Users.QueryHandlers
 
         public async Task<ResponseEntity<LoginDTO>> Handle(GetLoginDetailsQuery request, CancellationToken cancellationToken)
         {
-            var response = new ResponseEntity<LoginDTO>();
-
             try
             {
+                if (request.UserId == Guid.Empty)
+                {
+                    return new ResponseEntity<LoginDTO>
+                    {
+                        Success = false,
+                        StatusCode = 400,
+                        Message = "Invalid user ID in token."
+                    };
+                }
+
                 var dto = await _userRepository.GetLoginDetailsByUserIdAsync(request.UserId);
-                response.Result = dto;
-                response.Success = true;
-                response.StatusCode = 200;
-                response.Message = "Login details fetched successfully.";
+                return new ResponseEntity<LoginDTO>
+                {
+                    Result = dto,
+                    StatusCode = dto != null ? 200 : 404,
+                    Success = dto != null,
+                    Message = dto != null ? "Login details fetched successfully." : "User not found."
+                };
             }
             catch (Exception ex)
             {
-                response.Result = null;
-                response.Success = false;
-                response.StatusCode = 500;
-                response.Message = $"Error fetching login details: {ex.Message}";
+                return new ResponseEntity<LoginDTO>
+                {
+                    Success = false,
+                    StatusCode = 500,
+                    Message = $"Error fetching login details: {ex.Message}"
+                };
             }
-            return response;
         }
     }
 }

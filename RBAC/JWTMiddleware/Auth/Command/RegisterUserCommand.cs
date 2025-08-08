@@ -4,10 +4,11 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using UserManagement.Domain.Models.Common;
 
 namespace JWTMiddleware.Auth.Command
 {
-    public class RegisterUserCommand : IRequest<int>
+    public class RegisterUserCommand : IRequest<ResponseEntity<int>>
     {
         public int OrganizationId { get; set; }
         public string Username { get; set; } = string.Empty;

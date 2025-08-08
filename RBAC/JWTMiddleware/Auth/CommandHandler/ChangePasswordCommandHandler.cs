@@ -1,38 +1,94 @@
 ﻿using AuthenticationMiddleware.Services;
 using JWTMiddleware.Auth.Command;
 using MediatR;
+using Microsoft.AspNetCore.Http;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Security.Claims;
 using System.Text;
 using System.Threading.Tasks;
+using UserManagement.Domain.Models.Common;
 
 namespace JWTMiddleware.Auth.CommandHandler
 {
-    public class ChangePasswordCommandHandler : IRequestHandler<ChangePasswordCommand, Unit>
+    public class ChangePasswordCommandHandler
+        : IRequestHandler<ChangePasswordCommand, ResponseEntity<bool>>
     {
         private readonly IAuthorizationService _userRepository;
+        private readonly IHttpContextAccessor _httpContextAccessor;
 
-        public ChangePasswordCommandHandler(IAuthorizationService userRepository)
+        public ChangePasswordCommandHandler(
+            IAuthorizationService userRepository,
+            IHttpContextAccessor httpContextAccessor)
         {
             _userRepository = userRepository;
+            _httpContextAccessor = httpContextAccessor;
         }
 
-        public async Task<Unit> Handle(ChangePasswordCommand request, CancellationToken cancellationToken)
+        public async Task<ResponseEntity<bool>> Handle(ChangePasswordCommand request, CancellationToken cancellationToken)
         {
-            var user = await _userRepository.GetActiveUserByUsernameAsync(request.UserId);
+            try
+            {
+                var httpUser = _httpContextAccessor.HttpContext?.User;
+                var userIdStr = httpUser?.FindFirst(ClaimTypes.NameIdentifier)?.Value
+                             ?? httpUser?.FindFirst(ClaimTypes.Name)?.Value
+                             ?? httpUser?.FindFirst("sub")?.Value;
 
-            if (user == null)
-                throw new UnauthorizedAccessException("User not found");
+                if (!Guid.TryParse(userIdStr, out var userId))
+                {
+                    return new ResponseEntity<bool>
+                    {
+                        Success = false,
+                        StatusCode = 401,
+                        Message = "Invalid user identity",
+                        Result = false
+                    };
+                }
 
-            // Compare plain text passwords
-            if (user.PasswordHash != request.OldPassword)
-                throw new UnauthorizedAccessException("Old password is incorrect");
+                var user = await _userRepository.GetActiveUserByUsernameAsync(userId);
+                if (user == null)
+                {
+                    return new ResponseEntity<bool>
+                    {
+                        Success = false,
+                        StatusCode = 404,
+                        Message = "User not found",
+                        Result = false
+                    };
+                }
 
-            // Update password directly
-            await _userRepository.UpdatePasswordAsync(user.ExtId, request.NewPassword);
+                if (user.PasswordHash != request.OldPassword)
+                {
+                    return new ResponseEntity<bool>
+                    {
+                        Success = false,
+                        StatusCode = 401,
+                        Message = "Old password is incorrect",
+                        Result = false
+                    };
+                }
 
-            return Unit.Value;
+                await _userRepository.UpdatePasswordAsync(user.ExtId, request.NewPassword);
+
+                return new ResponseEntity<bool>
+                {
+                    Success = true,
+                    StatusCode = 200,
+                    Message = "Password changed successfully",
+                    Result = true
+                };
+            }
+            catch (Exception ex)
+            {
+                return new ResponseEntity<bool>
+                {
+                    Success = false,
+                    StatusCode = 500,
+                    Message = $"Error changing password: {ex.Message}",
+                    Result = false
+                };
+            }
         }
     }
 }

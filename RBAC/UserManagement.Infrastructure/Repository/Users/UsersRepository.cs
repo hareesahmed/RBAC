@@ -90,8 +90,7 @@ namespace UserManagement.Infrastructure.Repository.Users
             var result = await connection.ExecuteAsync(query, user);
             return result > 0;
         }
-
-       
+      
         public async Task<LoginDTO> GetLoginDetailsByUserIdAsync(Guid userId)
         {
             const string sql = "SELECT manage_users.get_user_login_details(@UserId)";

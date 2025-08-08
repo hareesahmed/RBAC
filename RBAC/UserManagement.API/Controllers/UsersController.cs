@@ -72,15 +72,5 @@ namespace UserManagement.API.Controllers
             return StatusCode(response.StatusCode, response);
         }
 
-        [HttpGet("GetLoginDetailsByUserId")]
-        public async Task<IActionResult> GetLoginDetails(Guid userId)
-        {
-            var query = new GetLoginDetailsQuery(userId);
-            var response = await _mediator.Send(query);
-
-            if (!response.Success)
-                return StatusCode(response.StatusCode, response);
-            return Ok(response);
-        }
     }
 }
