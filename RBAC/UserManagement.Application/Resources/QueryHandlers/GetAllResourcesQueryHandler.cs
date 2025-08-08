@@ -1,11 +1,5 @@
 ﻿using MediatR;
 using Microsoft.AspNetCore.Http;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using UserManagement.Application.Permissions.Queries;
 using UserManagement.Application.Resources.Queries;
 using UserManagement.Domain.IRepository.Resources;
 using UserManagement.Domain.Models.Common;
@@ -16,7 +10,6 @@ namespace UserManagement.Application.Resources.QueryHandlers
     public class GetAllResourcesQueryHandler : IRequestHandler<GetAllResourcesQuery, ResponseEntity<IEnumerable<Resource>>>
     {
         private readonly IResourcesRepository _resourcesRepository;
-
         public GetAllResourcesQueryHandler(IResourcesRepository resourcesRepository) =>
             _resourcesRepository = resourcesRepository;
 
@@ -24,10 +17,10 @@ namespace UserManagement.Application.Resources.QueryHandlers
         {
             try
             {
-                var result = await _resourcesRepository.GetAllResourcesAsync();
+                var response = await _resourcesRepository.GetAllResourcesAsync();
                     return new ResponseEntity<IEnumerable<Resource>>
                     {
-                        Result = result,
+                        Result = response,
                         Success = true,
                         Message = "Resources fetched successfully.",
                         StatusCode = StatusCodes.Status200OK

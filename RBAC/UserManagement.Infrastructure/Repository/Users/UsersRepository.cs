@@ -20,7 +20,7 @@ namespace UserManagement.Infrastructure.Repository.Users
 
         public async Task<IEnumerable<User>> GetAllUsersAsync()
         {
-            const string getAllUserQuery = "SELECT organization_id as OrganizationId,username as Username,email as Email,password_hash as PasswordHash,first_name as FirstName,last_name as LastName, phone as Phone,avatar_url as AvatarUrl,is_active as IsActive,is_verified as IsVerified,preferences as Preferences,created_at as CreatedAt,created_by as CreatedBy ,updated_at as UpdatedAt,updated_by as UpdatedBy FROM manage_users.users;";
+            const string getAllUserQuery = "SELECT id,ext_id as ExtId, organization_id as OrganizationId,username as Username,email as Email,password_hash as PasswordHash,first_name as FirstName,last_name as LastName, phone as Phone,avatar_url as AvatarUrl,is_active as IsActive,is_verified as IsVerified,preferences as Preferences,created_at as CreatedAt,created_by as CreatedBy ,updated_at as UpdatedAt,updated_by as UpdatedBy FROM manage_users.users;";
             using var connection = await _dapperContext.GetOpenConnectionAsync();
             return await connection.QueryAsync<User>(getAllUserQuery);
         }

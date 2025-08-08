@@ -9,7 +9,7 @@ namespace UserManagement.Domain.IRepository.Microservices
 {
     public interface IMicroserviceRepository
     {
-        Task AddMicroserviceAsync(Microservice microservice);
+        Task CreateMicroserviceAsync(Microservice microservice);
         Task<List<Microservice>> GetAllMicroserviceAsync();
         Task<Microservice?> GetMicroserviceByExtIdAsync(Guid ExtId);
         Task<bool> UpdateMicroserviceAsync(Microservice microservice);

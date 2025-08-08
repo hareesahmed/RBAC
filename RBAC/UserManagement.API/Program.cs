@@ -1,27 +1,23 @@
+using AuthenticationMiddleware.Extensions;
+using AuthenticationMiddleware.Services;
+using JWTMiddleware.Auth.Command;
 using MediatR;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
 using Npgsql;
 using Serilog;
+using Shared.JWTMiddleware.Middleware;
 using System.Data;
-using System.Reflection;
 using System.Text;
-using UserManagement.Application.Auth.Commands;
-using UserManagement.Application.Users.Handlers;
-using UserManagement.Domain.IRepository.Auth;
-using UserManagement.Domain.IRepository.MenuItems;
+using UserManagement.Application.MenuItems.Commands;
 using UserManagement.Infrastructure;
-using UserManagement.Infrastructure.IRepository.Auth;
-using UserManagement.Infrastructure.Repository.Auth;
-using UserManagement.Infrastructure.Repository.MenuItems;
-using Shared.Middleware.ExceptionMiddleware.GlobalExceptionMiddleware;
-
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 
 builder.Services.AddControllers();
+builder.Services.AddCustomAuthentication(builder.Configuration);
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(c =>
@@ -52,42 +48,18 @@ builder.Services.AddSwaggerGen(c =>
         }
     });
 });
-builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
-    .AddJwtBearer(options =>
-    {
-        options.TokenValidationParameters = new TokenValidationParameters
-        {
-            ValidateIssuer = true,
-            ValidateAudience = true,
-            ValidateLifetime = true,
-            ValidateIssuerSigningKey = true,
-            ValidIssuer = builder.Configuration["Jwt:Issuer"],
-            ValidAudience = builder.Configuration["Jwt:Audience"],
-            IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(builder.Configuration["Jwt:Key"]))
-        };
-    });
-builder.Services.AddAuthorization(options =>
-{
-    options.AddPolicy("User", policy =>
-        policy.RequireRole("Admin", "User"));
 
-    options.AddPolicy("Admin", policy =>
-        policy.RequireRole("Admin"));
-});
+builder.Services.AddMediatR(typeof(CreateMenuItemCommand));
+builder.Services.AddMediatR(typeof(LoginUserCommand));
 builder.Services.AddScoped<IDbConnection>(sp =>
     new NpgsqlConnection(builder.Configuration.GetConnectionString("PostgresConnection")));
-
-builder.Services.AddMediatR(typeof(RegisterUserCommand));
-
 builder.Services.AddInfrastructureServices();
 builder.Services.AddHttpContextAccessor();
+builder.Services.AddScoped<IJwtService, JwtService>();
+builder.Services.AddScoped<IAuthorizationService, AuthorizationService>();
+builder.Services.AddScoped<IPasswordService, PasswordService>();
+builder.Services.AddScoped<IEmailService, EmailService>();
 
-builder.Host.UseSerilog((context, services, configuration) => configuration
-    .ReadFrom.Configuration(context.Configuration)
-    .ReadFrom.Services(services)
-    .Enrich.FromLogContext()
-    .WriteTo.Console()
-    .WriteTo.File($"logs/log-.txt", rollingInterval: RollingInterval.Day));
 
 var app = builder.Build();
 
@@ -97,9 +69,9 @@ if (app.Environment.IsDevelopment())
     app.UseSwagger();
     app.UseSwaggerUI();
 }
+
 app.UseHttpsRedirection();
 app.UseRouting();
-app.UseGlobalExceptionMiddleware();
 app.UseAuthentication();
 app.UseAuthorization();
 

@@ -1,10 +1,5 @@
 ﻿using MediatR;
 using Microsoft.AspNetCore.Http;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using UserManagement.Application.Permissions.Commands;
 using UserManagement.Domain.IRepository.Permissions;
 using UserManagement.Domain.Models.Common;
@@ -18,7 +13,7 @@ namespace UserManagement.Application.Permissions.CommandHandlers
 
         public async Task<ResponseEntity<bool>> Handle(DeletePermissionCommand request, CancellationToken cancellationToken)
         {
-            var response = await _permissionRepository.DeletePermissionAsync(request.ExtId);
+            var response = await _permissionRepository.DeletePermissionByExtIdAsync(request.ExtId);
 
             if (!response)
             {

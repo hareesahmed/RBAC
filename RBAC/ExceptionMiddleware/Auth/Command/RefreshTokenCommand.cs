@@ -1,0 +1,16 @@
+﻿using MediatR;
+using System.ComponentModel.DataAnnotations;
+using UserManagement.Domain.Models.Common;
+using UserManagement.Domain.Models.Responses;
+
+namespace JWTMiddleware.Auth.Command
+{
+    public class RefreshTokenCommand : IRequest<ResponseEntity<RefreshTokenResponse>>
+    {
+        [Required]
+        public string AccessToken { get; set; } = string.Empty;
+
+        [Required]
+        public string RefreshToken { get; set; } = string.Empty;
+    }
+}

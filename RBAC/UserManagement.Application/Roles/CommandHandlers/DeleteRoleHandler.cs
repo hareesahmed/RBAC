@@ -8,18 +8,17 @@ namespace UserManagement.Application.Roles.CommandHandlers
 {
     public class DeleteRoleHandler : IRequestHandler<DeleteRoleCommand, ResponseEntity<bool>>
     {
-        private readonly IRoleRepository _repository;
-
-        public DeleteRoleHandler(IRoleRepository repository)
+        private readonly IRoleRepository _roleRepository;
+        public DeleteRoleHandler(IRoleRepository roleRepository)
         {
-            _repository = repository;
+            _roleRepository = roleRepository;
         }
 
         public async Task<ResponseEntity<bool>> Handle(DeleteRoleCommand request, CancellationToken cancellationToken)
         {
             try
             {
-                var response = await _repository.DeleteRoleByExtId(request.ExtId);
+                var response = await _roleRepository.DeleteRoleByExtId(request.ExtId);
                 return new ResponseEntity<bool>
                 {
                     Result = response,

@@ -9,7 +9,6 @@ namespace UserManagement.Application.ScreenActions.CommandHandlers
     public class CreateScreenActionCommandHandler : IRequestHandler<CreateScreenActionCommand, ResponseEntity<Guid>>
     {
         private readonly IScreenActionRepository _screenActionRepository;
-
         public CreateScreenActionCommandHandler(IScreenActionRepository screenActionRepository)
         {
             _screenActionRepository = screenActionRepository;

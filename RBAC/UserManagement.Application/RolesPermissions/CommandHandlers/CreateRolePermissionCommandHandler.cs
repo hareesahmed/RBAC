@@ -1,23 +1,18 @@
 ﻿using MediatR;
-using UserManagement.Domain.Models.Entity;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using UserManagement.Application.RolesPermissions.Commands;
 using UserManagement.Domain.IRepository.RolesPermissions;
 using UserManagement.Domain.Models.Common;
+using UserManagement.Domain.Models.Entity;
 
 namespace UserManagement.Application.RolesPermissions.CommandHandlers
 {
     public class CreateRolePermissionCommandHandler : IRequestHandler<CreateRolePermissionCommand, ResponseEntity<Guid>>
     {
-        private readonly IRolePermissionRepository _repository;
+        private readonly IRolePermissionRepository _rolePermissionRepository;
 
-        public CreateRolePermissionCommandHandler(IRolePermissionRepository repository)
+        public CreateRolePermissionCommandHandler(IRolePermissionRepository rolePermissionRepository)
         {
-            _repository = repository;
+            _rolePermissionRepository = rolePermissionRepository;
         }
 
         public async Task<ResponseEntity<Guid>> Handle(CreateRolePermissionCommand request, CancellationToken cancellationToken)
@@ -31,8 +26,7 @@ namespace UserManagement.Application.RolesPermissions.CommandHandlers
                 GrantedAt = DateTime.UtcNow
             };
 
-            var result = await _repository.CreateRolePermissionAsync(rolePermission);
-
+            var result = await _rolePermissionRepository.CreateRolePermissionAsync(rolePermission);
             return new ResponseEntity<Guid>
             {
                 Result = result,

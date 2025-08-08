@@ -8,7 +8,6 @@ namespace UserManagement.Infrastructure.Repository.Resources
     public class ResourcesRepository : IResourcesRepository
     {
         private readonly DapperContext _dapperContext;
-
         public ResourcesRepository(DapperContext dapperContext)
         {
             _dapperContext = dapperContext;
@@ -89,10 +88,9 @@ namespace UserManagement.Infrastructure.Repository.Resources
             return result > 0;
         }
 
-        public async Task<bool> DeleteResourcesAsync(Guid extId)
+        public async Task<bool> DeleteResourcesByExtIdAsync(Guid extId)
         {
-            const string deleteByExtIdQuery = @"DELETE FROM manage_users.resources WHERE ext_id = @ExtId;";
-
+            const string deleteByExtIdQuery = @"UPDATE manage_users.resources set is_deleted=true WHERE ext_id = @ExtId";
             using var connection = await _dapperContext.GetOpenConnectionAsync();
             var result = await connection.ExecuteAsync(deleteByExtIdQuery, new { ExtId = extId });
             return result > 0;

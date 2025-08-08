@@ -1,10 +1,5 @@
 ﻿using MediatR;
 using Microsoft.AspNetCore.Http;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using UserManagement.Application.Resources.Commands;
 using UserManagement.Domain.IRepository.Resources;
 using UserManagement.Domain.Models.Common;
@@ -23,7 +18,7 @@ namespace UserManagement.Application.Resources.CommandHandlers
         {
             try
             {
-                var entity = new Resource
+                var resourceEntity = new Resource
                 {
                     ExtId = Guid.NewGuid(),
                     MicroserviceId = request.MicroserviceId,
@@ -41,7 +36,7 @@ namespace UserManagement.Application.Resources.CommandHandlers
                     UpdatedAt = DateTime.UtcNow
                 };
 
-                var result = await _resourcesRepository.CreateResourcesAsync(entity);
+                var result = await _resourcesRepository.CreateResourcesAsync(resourceEntity);
 
                 return new ResponseEntity<Guid>
                 {

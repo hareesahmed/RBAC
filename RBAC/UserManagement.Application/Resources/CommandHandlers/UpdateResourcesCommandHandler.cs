@@ -1,10 +1,5 @@
 ﻿using MediatR;
 using Microsoft.AspNetCore.Http;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using UserManagement.Application.Resources.Commands;
 using UserManagement.Domain.IRepository.Resources;
 using UserManagement.Domain.Models.Common;
@@ -23,7 +18,7 @@ namespace UserManagement.Application.Resources.CommandHandlers
         {
             try
             {
-                var entity = new Resource
+                var resourceEntity = new Resource
                 {
                     ExtId = request.ExtId,
                     MicroserviceId = request.MicroserviceId,
@@ -37,11 +32,10 @@ namespace UserManagement.Application.Resources.CommandHandlers
                     IsProtected = request.IsProtected,
                     ParentResourceId = request.ParentResourceId,
                     Metadata = request.Metadata,
-                    CreatedAt = request.CreatedAt,
                     UpdatedAt = DateTime.UtcNow
                 };
 
-                var result = await _resourcesRepository.UpdateResourcesAsync(entity);
+                var result = await _resourcesRepository.UpdateResourcesAsync(resourceEntity);
 
                 return new ResponseEntity<bool>
                 {

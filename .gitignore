@@ -15,3 +15,11 @@
 /RBAC/UserManagement.Domain/obj
 /RBAC/UserManagement.Infrastructure/bin/Debug/net8.0
 /RBAC/UserManagement.Infrastructure/obj
+/RBAC/ExceptionMiddleware/bin
+/RBAC/UserManagement.API/bin/Release/net8.0
+/RBAC/UserManagement.Application/bin/Release/net8.0
+/RBAC/UserManagement.API/logs
+/RBAC/UserManagement.Domain/bin/Release/net8.0
+/RBAC/UserManagement.Infrastructure/bin/Release/net8.0
+/RBAC/UserManagement.UnitTesting/bin/Debug/net8.0
+/RBAC/UserManagement.UnitTesting/obj
