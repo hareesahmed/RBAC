@@ -70,10 +70,12 @@ namespace UserManagement.Infrastructure.Repository.Roles
                          @ExtId, @OrganizationId, @Name, @Code, @Description, @RoleType,
                          @IsActive, @IsSystemRole, @ParentRoleId,
                          @CreatedAt, @UpdatedAt, @CreatedBy, @UpdatedBy,@IsDeleted
-                     )";
-            return await connection.ExecuteScalarAsync<Guid>(insertRoleQuery, role);
+                     )  RETURNING ext_id;";
+            var result = await connection.ExecuteScalarAsync<Guid>(insertRoleQuery, role);
+            return result != Guid.Empty ? result : Guid.Empty;
+
         }
-      
+
         public async Task<bool> UpdateRoleAsync(Role role)
         {
             using var connection = _dapperContext.CreateConnection();
