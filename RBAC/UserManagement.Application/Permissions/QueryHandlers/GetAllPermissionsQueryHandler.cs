@@ -1,9 +1,4 @@
 ﻿using MediatR;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using UserManagement.Application.Permissions.Queries;
 using UserManagement.Domain.IRepository.Permissions;
 using UserManagement.Domain.Models.Common;
@@ -13,13 +8,12 @@ namespace UserManagement.Application.Permissions.QueryHandlers
 {
     public class GetAllPermissionsQueryHandler : IRequestHandler<GetAllPermissionsQuery, ResponseEntity<IEnumerable<Permission>>>
     {
-        private readonly IPermissionRepository _repository;
-
-        public GetAllPermissionsQueryHandler(IPermissionRepository repository) => _repository = repository;
+        private readonly IPermissionRepository _permissionRepository;
+        public GetAllPermissionsQueryHandler(IPermissionRepository permissionRepository) => _permissionRepository = permissionRepository;
 
         public async Task<ResponseEntity<IEnumerable<Permission>>> Handle(GetAllPermissionsQuery request, CancellationToken cancellationToken)
         {
-            var permissions = await _repository.GetAllPermissionsAsync();
+            var permissions = await _permissionRepository.GetAllPermissionsAsync();
 
             return new ResponseEntity<IEnumerable<Permission>>
             {

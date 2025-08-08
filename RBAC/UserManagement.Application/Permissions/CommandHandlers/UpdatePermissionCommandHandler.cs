@@ -25,7 +25,7 @@ namespace UserManagement.Application.Permissions.CommandHandlers
                 Action = request.Action,
                 Description = request.Description,
                 IsSystemPermission = request.IsSystemPermission,
-                CreatedAt = request.CreatedAt,
+                CreatedAt =DateTime.UtcNow,
                 UpdatedAt = DateTime.UtcNow
             };
 

@@ -8,18 +8,17 @@ namespace UserManagement.Application.Roles.CommandHandlers
 {
     public class CreateRoleHandler : IRequestHandler<CreateRoleCommand, ResponseEntity<Guid>>
     {
-        private readonly IRoleRepository _repository;
-
-        public CreateRoleHandler(IRoleRepository repository)
+        private readonly IRoleRepository _roleRepository;
+        public CreateRoleHandler(IRoleRepository roleRepository)
         {
-            _repository = repository;
+            _roleRepository = roleRepository;
         }
 
         public async Task<ResponseEntity<Guid>> Handle(CreateRoleCommand request, CancellationToken cancellationToken)
         {
             try
             {
-                var role = new Role
+                var roleEntity = new Role
                 {
                     ExtId = Guid.NewGuid(),
                     OrganizationId = request.OrganizationId,
@@ -37,7 +36,7 @@ namespace UserManagement.Application.Roles.CommandHandlers
                     IsDeleted = false,
                     DeletedAt = DateTime.UtcNow,
                 };
-                var roleId = await _repository.CreateRoleAsync(role);
+                var roleId = await _roleRepository.CreateRoleAsync(roleEntity);
                 return new ResponseEntity<Guid>
                 {
                     Result = roleId,

@@ -1,10 +1,5 @@
 ﻿using MediatR;
 using Microsoft.AspNetCore.Http;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using UserManagement.Application.Resources.Commands;
 using UserManagement.Domain.IRepository.Resources;
 using UserManagement.Domain.Models.Common;
@@ -22,14 +17,14 @@ namespace UserManagement.Application.Resources.CommandHandlers
         {
             try
             {
-                var result = await _resourcesRepository.DeleteResourcesByExtIdAsync(command.ExtId);
+                var response = await _resourcesRepository.DeleteResourcesByExtIdAsync(command.ExtId);
 
                 return new ResponseEntity<bool>
                 {
-                    Result = result,
-                    Success = result,
-                    Message = result ? "Resource deleted successfully." : "Resource not found or already deleted.",
-                    StatusCode = result ? StatusCodes.Status200OK : StatusCodes.Status404NotFound
+                    Result = response,
+                    Success = response,
+                    Message = response ? "Resource deleted successfully." : "Resource not found or already deleted.",
+                    StatusCode = response ? StatusCodes.Status200OK : StatusCodes.Status404NotFound
                 };
             }
             catch (Exception ex)

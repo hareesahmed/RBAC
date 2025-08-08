@@ -1,10 +1,5 @@
 ﻿using MediatR;
 using Microsoft.AspNetCore.Http;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using UserManagement.Application.Permissions.Commands;
 using UserManagement.Domain.IRepository.Permissions;
 using UserManagement.Domain.Models.Common;
