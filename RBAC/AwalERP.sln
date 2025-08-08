@@ -23,6 +23,8 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Middleware", "Middleware", 
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "AuthenticationMiddleware", "AuthenticationMiddleware", "{DCFD5668-3873-489C-9089-8A7C5676D01E}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UserManagement.UnitTesting", "UserManagement.UnitTesting\UserManagement.UnitTesting.csproj", "{F2E95890-3519-477D-8398-A79831A6B87C}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -49,6 +51,10 @@ Global
 		{165B7AE0-0B4B-45D9-AF13-D8EC29241C11}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{165B7AE0-0B4B-45D9-AF13-D8EC29241C11}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{165B7AE0-0B4B-45D9-AF13-D8EC29241C11}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F2E95890-3519-477D-8398-A79831A6B87C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F2E95890-3519-477D-8398-A79831A6B87C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F2E95890-3519-477D-8398-A79831A6B87C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F2E95890-3519-477D-8398-A79831A6B87C}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
