@@ -1,4 +1,5 @@
 ﻿using MediatR;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Logging;
 using Moq;
@@ -34,7 +35,7 @@ namespace UserManagement.UnitTesting.UnitTestCases.Users
             {
                 Result = users,
                 Success = true,
-                StatusCode = 200,
+                StatusCode = StatusCodes.Status200OK,
                 Message = "Success"
             };
 
@@ -55,7 +56,7 @@ namespace UserManagement.UnitTesting.UnitTestCases.Users
             {
                 Result = user,
                 Success = true,
-                StatusCode = 200,
+                StatusCode = StatusCodes.Status200OK,
                 Message = "Found"
             };
 
@@ -75,7 +76,7 @@ namespace UserManagement.UnitTesting.UnitTestCases.Users
             {
                 Result = Guid.NewGuid(),
                 Success = true,
-                StatusCode = 201,
+                StatusCode = StatusCodes.Status201Created,
                 Message = "Created"
             };
 
@@ -106,7 +107,7 @@ namespace UserManagement.UnitTesting.UnitTestCases.Users
             {
                 Result = true,
                 Success = true,
-                StatusCode = 200,
+                StatusCode = StatusCodes.Status200OK,
                 Message = "Updated"
             };
 
@@ -128,7 +129,7 @@ namespace UserManagement.UnitTesting.UnitTestCases.Users
             {
                 Result = true,
                 Success = true,
-                StatusCode = 200,
+                StatusCode = StatusCodes.Status200OK,
                 Message = "Deleted"
             };
 
