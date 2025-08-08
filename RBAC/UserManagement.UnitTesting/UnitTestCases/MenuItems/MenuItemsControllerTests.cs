@@ -1,4 +1,5 @@
 ﻿using MediatR;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Moq;
 using UserManagement.API.Controllers;
@@ -27,7 +28,7 @@ namespace UserManagement.UnitTesting.UnitTestCases
             var expectedResponse = new ResponseEntity<IEnumerable<MenuItem>>
             {
                 Result = new List<MenuItem>(),
-                StatusCode = 200,
+                StatusCode = StatusCodes.Status200OK,
                 Success = true
             };
 
@@ -64,7 +65,7 @@ namespace UserManagement.UnitTesting.UnitTestCases
                     BadgeText = "New",
                     Metadata = "{}"
                 },
-                StatusCode = 200,
+                StatusCode = StatusCodes.Status200OK,
                 Success = true
             };
 
@@ -101,7 +102,7 @@ namespace UserManagement.UnitTesting.UnitTestCases
             var expectedResponse = new ResponseEntity<Guid>
             {
                 Result = Guid.NewGuid(),
-                StatusCode = 201,
+                StatusCode = StatusCodes.Status201Created,
                 Success = true
             };
 
@@ -139,7 +140,7 @@ namespace UserManagement.UnitTesting.UnitTestCases
             var expectedResponse = new ResponseEntity<bool>
             {
                 Result = true,
-                StatusCode = 200,
+                StatusCode = StatusCodes.Status200OK,
                 Success = true
             };
 

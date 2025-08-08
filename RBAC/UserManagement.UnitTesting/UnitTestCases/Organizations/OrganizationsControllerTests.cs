@@ -1,7 +1,8 @@
-﻿using Moq;
-using Microsoft.Extensions.Logging;
+﻿using MediatR;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
-using MediatR;
+using Microsoft.Extensions.Logging;
+using Moq;
 using UserManagement.API.Controllers;
 using UserManagement.Application.Organizations.Commands;
 using UserManagement.Application.Organizations.Queries;
@@ -42,7 +43,7 @@ namespace UserManagement.UnitTesting.UnitTestCases
             var response = new ResponseEntity<IEnumerable<Organization>>
             {
                 Result = organizations,
-                StatusCode = 200,
+                StatusCode = StatusCodes.Status200OK,
                 Success = true
             };
 
@@ -71,7 +72,7 @@ namespace UserManagement.UnitTesting.UnitTestCases
             var response = new ResponseEntity<Organization?>
             {
                 Result = organization,
-                StatusCode = 200,
+                StatusCode = StatusCodes.Status200OK,
                 Success = true
             };
 
@@ -98,7 +99,7 @@ namespace UserManagement.UnitTesting.UnitTestCases
             var response = new ResponseEntity<Guid>
             {
                 Result = Guid.NewGuid(),
-                StatusCode = 201,
+                StatusCode = StatusCodes.Status201Created,
                 Success = true
             };
 
@@ -120,7 +121,7 @@ namespace UserManagement.UnitTesting.UnitTestCases
                 Name = "Updated Org",
                 Code = "UPDATED",
                 Status = "active",
-                MaxUsers = 200,
+                MaxUsers = StatusCodes.Status200OK,
                 Settings = "{}"
             };
 
@@ -147,7 +148,7 @@ namespace UserManagement.UnitTesting.UnitTestCases
             var response = new ResponseEntity<bool>
             {
                 Result = true,
-                StatusCode = 200,
+                StatusCode = StatusCodes.Status200OK,
                 Success = true
             };
 

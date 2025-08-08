@@ -1,4 +1,5 @@
 ﻿using MediatR;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Logging;
 using Moq;
@@ -44,7 +45,7 @@ namespace UserManagement.UnitTesting.UnitTestCases
                     }
                 },
                 Success = true,
-                StatusCode = 200,
+                StatusCode = StatusCodes.Status200OK,
                 Message = "Success"
             };
 
@@ -64,7 +65,7 @@ namespace UserManagement.UnitTesting.UnitTestCases
             var expectedResponse = new ResponseEntity<Microservice>
             {
                 Result = new Microservice { Name = "User Service", Code = "USER_SVC" },
-                StatusCode = 200,
+                StatusCode = StatusCodes.Status200OK,
                 Success = true
             };
 
@@ -95,7 +96,7 @@ namespace UserManagement.UnitTesting.UnitTestCases
             var expectedResponse = new ResponseEntity<Guid>
             {
                 Result = Guid.NewGuid(),
-                StatusCode = 201,
+                StatusCode = StatusCodes.Status201Created,
                 Success = true
             };
 
@@ -123,7 +124,7 @@ namespace UserManagement.UnitTesting.UnitTestCases
             var expectedResponse = new ResponseEntity<bool>
             {
                 Result = true,
-                StatusCode = 200,
+                StatusCode = StatusCodes.Status200OK,
                 Success = true
             };
 
@@ -144,7 +145,7 @@ namespace UserManagement.UnitTesting.UnitTestCases
             var expectedResponse = new ResponseEntity<bool>
             {
                 Result = true,
-                StatusCode = 200,
+                StatusCode = StatusCodes.Status200OK,
                 Success = true
             };
 

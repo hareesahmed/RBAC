@@ -1,4 +1,5 @@
 ﻿using MediatR;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Logging;
 using Moq;
@@ -30,7 +31,7 @@ namespace UserManagement.UnitTests.Controllers
             {
                 Result = new List<NavigationMenu>(),
                 Success = true,
-                StatusCode = 200
+                StatusCode = StatusCodes.Status200OK
             };
 
             _mediatorMock.Setup(m => m.Send(It.IsAny<GetAllNavigationMenusQuery>(), default))
@@ -60,7 +61,7 @@ namespace UserManagement.UnitTests.Controllers
                     IsActive = true
                 },
                 Success = true,
-                StatusCode = 200
+                StatusCode = StatusCodes.Status200OK
             };
 
             _mediatorMock.Setup(m => m.Send(It.Is<GetNavigationMenuByExtIdQuery>(q => q.ExtId == extId), default))
@@ -88,7 +89,7 @@ namespace UserManagement.UnitTests.Controllers
             {
                 Result = Guid.NewGuid(),
                 Success = true,
-                StatusCode = 201
+                StatusCode = StatusCodes.Status201Created,
             };
 
             _mediatorMock.Setup(m => m.Send(command, default))
@@ -117,7 +118,7 @@ namespace UserManagement.UnitTests.Controllers
             {
                 Result = true,
                 Success = true,
-                StatusCode = 200
+                StatusCode = StatusCodes.Status200OK
             };
 
             _mediatorMock.Setup(m => m.Send(command, default))
@@ -137,7 +138,7 @@ namespace UserManagement.UnitTests.Controllers
             {
                 Result = true,
                 Success = true,
-                StatusCode = 200
+                StatusCode = StatusCodes.Status200OK
             };
 
             _mediatorMock.Setup(m => m.Send(It.Is<DeleteNavigationMenuCommand>(cmd => cmd.ExtId == extId), default))
