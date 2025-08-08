@@ -1,15 +1,10 @@
 ﻿using JWTMiddleware.Auth.Command;
 using MediatR;
-using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.IdentityModel.Tokens;
-using System.ComponentModel.DataAnnotations;
 using System.Security.Claims;
 using UserManagement.Application.Users.Queries;
-using UserManagement.Domain.IRepository.Users;
 using UserManagement.Domain.Models.Requests;
-using UserManagement.Domain.Models.Responses;
 
 
 namespace UserManagement.API.Controllers
@@ -19,12 +14,10 @@ namespace UserManagement.API.Controllers
     [Tags("Authentication")]
     public class AuthController : ControllerBase
     {
-        private readonly ILogger<AuthController> _logger;
         private readonly IMediator _mediator;
 
-        public AuthController(ILogger<AuthController> logger, IMediator mediator)
+        public AuthController(IMediator mediator)
         {
-            _logger = logger;
             _mediator = mediator;
         }
 
@@ -44,15 +37,19 @@ namespace UserManagement.API.Controllers
         }
 
 
-        [HttpPost("login")]
+        [HttpPost("Login")]
         [AllowAnonymous]
         public async Task<IActionResult> Login([FromBody] LoginUserCommand command)
         {
             var response = await _mediator.Send(command);
+
+            if (response.StatusCode == StatusCodes.Status200OK)
+                return Ok(response);
+
             return StatusCode(response.StatusCode, response);
         }
 
-        [HttpPost("Refresh")]
+        [HttpPost("RefreshToken")]
         public async Task<IActionResult> RefreshToken([FromBody] RefreshTokenCommand command)
         {
             var response = await _mediator.Send(command);
@@ -69,14 +66,14 @@ namespace UserManagement.API.Controllers
             return StatusCode(response.StatusCode, response);
         }
 
-        [HttpPost("change-password")]
+        [HttpPost("ChangePassword")]
         [Authorize]
-        public async Task<IActionResult> ChangePassword(ChangePasswordRequest request)
+        public async Task<IActionResult> ChangePassword(ChangePasswordRequest command)
         {
             var response = await _mediator.Send(new ChangePasswordCommand
             {
-                OldPassword = request.CurrentPassword,
-                NewPassword = request.NewPassword
+                OldPassword = command.CurrentPassword,
+                NewPassword = command.NewPassword
             });
 
             return StatusCode(response.StatusCode, response);

@@ -1,22 +1,17 @@
 ﻿using AuthenticationMiddleware.Services;
 using JWTMiddleware.Auth.Command;
 using MediatR;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace JWTMiddleware.Auth.CommandHandler
 {
     public class VerifyEmailCommandHandler : IRequestHandler<VerifyEmailCommand, bool>
     {
-        private readonly IAuthorizationService _repo;
+        private readonly IAuthorizationService _authorizationService;
         private readonly IJwtService _jwtService;
 
-        public VerifyEmailCommandHandler(IAuthorizationService repo, IJwtService jwtService)
+        public VerifyEmailCommandHandler(IAuthorizationService authorizationService, IJwtService jwtService)
         {
-            _repo = repo;
+            _authorizationService = authorizationService;
             _jwtService = jwtService;
         }
 
@@ -25,7 +20,7 @@ namespace JWTMiddleware.Auth.CommandHandler
             var userId = _jwtService.ValidateEmailVerificationToken(request.Token);
             if (userId == null) return false;
 
-            await _repo.UpdateUserVerificationStatusAsync(userId.Value);
+            await _authorizationService.UpdateUserVerificationStatusAsync(userId.Value);
             return true;
         }
     }

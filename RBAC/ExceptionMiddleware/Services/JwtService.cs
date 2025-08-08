@@ -1,29 +1,24 @@
 ﻿using AuthenticationMiddleware.Configuration;
 using Microsoft.Extensions.Configuration;
 using Microsoft.IdentityModel.Tokens;
-using System;
-using System.Collections.Generic;
-using System.Data;
 using System.IdentityModel.Tokens.Jwt;
-using System.Linq;
 using System.Security.Claims;
 using System.Text;
-using System.Threading.Tasks;
 using UserManagement.Domain.Models.Entity;
 
 namespace AuthenticationMiddleware.Services
 {
     public class JwtService : IJwtService
     {
-        private readonly JwtConfiguration _jwtConfig;
+        private readonly JwtConfiguration _jwtConfiguration;
         private readonly JwtSecurityTokenHandler _tokenHandler;
-        private readonly IConfiguration _config;
+        private readonly IConfiguration _configuration;
 
-        public JwtService(JwtConfiguration jwtConfig,IConfiguration configuration)
+        public JwtService(JwtConfiguration jwtConfiguration,IConfiguration configuration)
         {
-            _jwtConfig = jwtConfig;
+            _jwtConfiguration = jwtConfiguration;
             _tokenHandler = new JwtSecurityTokenHandler();
-            _config = configuration;
+            _configuration = configuration;
         }
 
         public string GenerateAccessToken(User user, string roles, IEnumerable<string> permissions)
@@ -56,10 +51,10 @@ namespace AuthenticationMiddleware.Services
             var tokenDescriptor = new SecurityTokenDescriptor
             {
                 Subject = new ClaimsIdentity(claims),
-                Expires = DateTime.UtcNow.AddMinutes(_jwtConfig.ExpiryMinutes),
-                Issuer = _jwtConfig.Issuer,
-                Audience = _jwtConfig.Audience,
-                SigningCredentials = new SigningCredentials(_jwtConfig.GetSymmetricSecurityKey(), SecurityAlgorithms.HmacSha256)
+                Expires = DateTime.UtcNow.AddMinutes(_jwtConfiguration.ExpiryMinutes),
+                Issuer = _jwtConfiguration.Issuer,
+                Audience = _jwtConfiguration.Audience,
+                SigningCredentials = new SigningCredentials(_jwtConfiguration.GetSymmetricSecurityKey(), SecurityAlgorithms.HmacSha256)
             };
 
             var token = _tokenHandler.CreateToken(tokenDescriptor);
@@ -76,7 +71,7 @@ namespace AuthenticationMiddleware.Services
 
         public ClaimsPrincipal? GetPrincipalFromExpiredToken(string token)
         {
-            var tokenValidationParameters = _jwtConfig.GetTokenValidationParameters();
+            var tokenValidationParameters = _jwtConfiguration.GetTokenValidationParameters();
             tokenValidationParameters.ValidateLifetime = false; // Don't validate lifetime for refresh
 
             try
@@ -101,7 +96,7 @@ namespace AuthenticationMiddleware.Services
         {
             try
             {
-                _tokenHandler.ValidateToken(token, _jwtConfig.GetTokenValidationParameters(), out _);
+                _tokenHandler.ValidateToken(token, _jwtConfiguration.GetTokenValidationParameters(), out _);
                 return true;
             }
             catch
@@ -118,7 +113,7 @@ namespace AuthenticationMiddleware.Services
             new Claim("type", "emailVerification")
         };
 
-            var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_config["Jwt:Key"]));
+            var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_configuration["Jwt:Key"]));
             var creds = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);
 
             var token = new JwtSecurityToken(
@@ -133,7 +128,7 @@ namespace AuthenticationMiddleware.Services
         public int? ValidateEmailVerificationToken(string token)
         {
             var tokenHandler = new JwtSecurityTokenHandler();
-            var key = Encoding.UTF8.GetBytes(_config["Jwt:Key"]);
+            var key = Encoding.UTF8.GetBytes(_configuration["Jwt:Key"]);
 
             try
             {

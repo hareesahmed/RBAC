@@ -1,15 +1,6 @@
 ﻿using AuthenticationMiddleware.Services;
-using Dapper;
 using JWTMiddleware.Auth.Command;
 using MediatR;
-using Microsoft.Extensions.Configuration;
-using Npgsql;
-using System;
-using System.Collections.Generic;
-using System.Data;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using UserManagement.Domain.IRepository.UserRoles;
 using UserManagement.Domain.Models.Common;
 using UserManagement.Domain.Models.Entity;
@@ -18,21 +9,21 @@ namespace JWTMiddleware.Auth.CommandHandler
 {
     public class RegisterUserCommandHandler : IRequestHandler<RegisterUserCommand, ResponseEntity<int>>
     {
-        private readonly IAuthorizationService _repo;
+        private readonly IAuthorizationService _authorizationService;
         private readonly IEmailService _emailService;
         private readonly IJwtService _jwtService;
-        private readonly IUserRoleRepository _roleRepository;
+        private readonly IUserRoleRepository _userRoleRepository;
 
         public RegisterUserCommandHandler(
-            IAuthorizationService repo,
+            IAuthorizationService authorizationService,
             IEmailService emailService,
             IJwtService jwtService,
             IUserRoleRepository userRoleRepository)
         {
-            _repo = repo;
+            _authorizationService = authorizationService;
             _emailService = emailService;
             _jwtService = jwtService;
-            _roleRepository = userRoleRepository;
+            _userRoleRepository = userRoleRepository;
         }
 
         public async Task<ResponseEntity<int>> Handle(RegisterUserCommand request, CancellationToken cancellationToken)
@@ -55,7 +46,7 @@ namespace JWTMiddleware.Auth.CommandHandler
                     CreatedBy = request.CreatedBy
                 };
 
-                var userId = await _repo.RegisterUserAsync(user);
+                var userId = await _authorizationService.RegisterUserAsync(user);
 
                 var userRole = new UserRole
                 {
@@ -67,7 +58,7 @@ namespace JWTMiddleware.Auth.CommandHandler
                     IsDeleted = false
                 };
 
-                await _roleRepository.InsertUserRoleAsync(userRole);
+                await _userRoleRepository.InsertUserRoleAsync(userRole);
 
                 // Send email verification
                 var token = _jwtService.GenerateEmailVerificationToken(userId);

@@ -2,12 +2,7 @@
 using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
-using System;
-using System.Collections.Generic;
-using System.Linq;
 using System.Security.Claims;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Shared.JWTMiddleware.Middleware
 {
@@ -32,7 +27,7 @@ namespace Shared.JWTMiddleware.Middleware
 
                 if (!string.IsNullOrEmpty(token))
                 {
-                    // ✅ Resolve scoped service within InvokeAsync
+                    // Resolve scoped service within InvokeAsync
                     var jwtService = context.RequestServices.GetRequiredService<IJwtService>();
 
                     var principal = jwtService.GetPrincipalFromExpiredToken(token);

@@ -2,13 +2,6 @@
 using JWTMiddleware.Auth.Command;
 using MediatR;
 using Microsoft.Extensions.Logging;
-using Microsoft.IdentityModel.Tokens;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Security.Claims;
-using System.Text;
-using System.Threading.Tasks;
 using UserManagement.Domain.Models.Common;
 using UserManagement.Domain.Models.Responses;
 
@@ -17,16 +10,16 @@ namespace JWTMiddleware.Auth.CommandHandler
     public class RefreshTokenCommandHandler : IRequestHandler<RefreshTokenCommand, ResponseEntity<RefreshTokenResponse>>
     {
         private readonly IJwtService _jwtService;
-        private readonly IAuthorizationService _authService;
+        private readonly IAuthorizationService _authorizationService;
         private readonly ILogger<RefreshTokenCommandHandler> _logger;
 
         public RefreshTokenCommandHandler(
             IJwtService jwtService,
-            IAuthorizationService authService,
+            IAuthorizationService authorizationService,
             ILogger<RefreshTokenCommandHandler> logger)
         {
             _jwtService = jwtService;
-            _authService = authService;
+            _authorizationService = authorizationService;
             _logger = logger;
         }
 
@@ -44,7 +37,7 @@ namespace JWTMiddleware.Auth.CommandHandler
                     };
                 }
 
-                // 🔓 Extract user info from access token
+                // Extract user info from access token
                 var principal = _jwtService.GetPrincipalFromExpiredToken(request.AccessToken);
                 if (principal == null)
                 {
@@ -67,8 +60,8 @@ namespace JWTMiddleware.Auth.CommandHandler
                     };
                 }
 
-                // 🔍 Get user
-                var user = await _authService.GetUserByUsernameAsync(username);
+                // Get user
+                var user = await _authorizationService.GetUserByUsernameAsync(username);
                 if (user == null || !user.IsActive)
                 {
                     return new ResponseEntity<RefreshTokenResponse>
@@ -80,7 +73,7 @@ namespace JWTMiddleware.Auth.CommandHandler
                 }
 
                 // Validate tokens against DB
-                var session = await _authService.GetUserSessionAsync(user.Id, request.AccessToken, request.RefreshToken);
+                var session = await _authorizationService.GetUserSessionAsync(user.Id, request.AccessToken, request.RefreshToken);
                 if (session == null ||
                     session.SessionToken != request.AccessToken ||
                     session.RefreshToken != request.RefreshToken)
@@ -94,8 +87,8 @@ namespace JWTMiddleware.Auth.CommandHandler
                 }
 
                 //  Generate new tokens
-                var roles = await _authService.GetUserRolesAsync(user.ExtId);
-                var permissions = await _authService.GetUserPermissionsAsync(5,user.ExtId);
+                var roles = await _authorizationService.GetUserRolesAsync(user.ExtId);
+                var permissions = await _authorizationService.GetUserPermissionsAsync(5,user.ExtId);
                 var newAccessToken = _jwtService.GenerateAccessToken(user, "string", permissions);
                 var newRefreshToken = _jwtService.GenerateRefreshToken();
 

@@ -2,12 +2,7 @@
 using JWTMiddleware.Auth.Command;
 using MediatR;
 using Microsoft.AspNetCore.Http;
-using System;
-using System.Collections.Generic;
-using System.Linq;
 using System.Security.Claims;
-using System.Text;
-using System.Threading.Tasks;
 using UserManagement.Domain.Models.Common;
 
 namespace JWTMiddleware.Auth.CommandHandler
@@ -15,14 +10,14 @@ namespace JWTMiddleware.Auth.CommandHandler
     public class ChangePasswordCommandHandler
         : IRequestHandler<ChangePasswordCommand, ResponseEntity<bool>>
     {
-        private readonly IAuthorizationService _userRepository;
+        private readonly IAuthorizationService _authorizationService;
         private readonly IHttpContextAccessor _httpContextAccessor;
 
         public ChangePasswordCommandHandler(
-            IAuthorizationService userRepository,
+            IAuthorizationService authorizationService,
             IHttpContextAccessor httpContextAccessor)
         {
-            _userRepository = userRepository;
+            _authorizationService = authorizationService;
             _httpContextAccessor = httpContextAccessor;
         }
 
@@ -35,48 +30,26 @@ namespace JWTMiddleware.Auth.CommandHandler
                              ?? httpUser?.FindFirst(ClaimTypes.Name)?.Value
                              ?? httpUser?.FindFirst("sub")?.Value;
 
-                if (!Guid.TryParse(userIdStr, out var userId))
-                {
-                    return new ResponseEntity<bool>
-                    {
-                        Success = false,
-                        StatusCode = 401,
-                        Message = "Invalid user identity",
-                        Result = false
-                    };
-                }
+                var isValidGuid = Guid.TryParse(userIdStr, out var userId);
+                var user = isValidGuid ? await _authorizationService.GetActiveUserByUsernameAsync(userId) : null;
 
-                var user = await _userRepository.GetActiveUserByUsernameAsync(userId);
-                if (user == null)
-                {
-                    return new ResponseEntity<bool>
-                    {
-                        Success = false,
-                        StatusCode = 404,
-                        Message = "User not found",
-                        Result = false
-                    };
-                }
+                bool isValidUser = user != null && user.PasswordHash == request.OldPassword;
 
-                if (user.PasswordHash != request.OldPassword)
-                {
-                    return new ResponseEntity<bool>
-                    {
-                        Success = false,
-                        StatusCode = 401,
-                        Message = "Old password is incorrect",
-                        Result = false
-                    };
-                }
-
-                await _userRepository.UpdatePasswordAsync(user.ExtId, request.NewPassword);
+                if (isValidUser)
+                    await _authorizationService.UpdatePasswordAsync(user.ExtId, request.NewPassword);
 
                 return new ResponseEntity<bool>
                 {
-                    Success = true,
-                    StatusCode = 200,
-                    Message = "Password changed successfully",
-                    Result = true
+                    Result = isValidUser,
+                    StatusCode = !isValidGuid ? 401 : (user == null ? 404 : (isValidUser ? 200 : 401)),
+                    Success = isValidUser,
+                    Message = !isValidGuid
+                        ? "Invalid user identity"
+                        : (user == null
+                            ? "User not found"
+                            : (isValidUser
+                                ? "Password changed successfully"
+                                : "Old password is incorrect"))
                 };
             }
             catch (Exception ex)

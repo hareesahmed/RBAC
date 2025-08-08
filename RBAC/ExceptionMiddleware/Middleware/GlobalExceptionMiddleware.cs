@@ -1,11 +1,7 @@
 ﻿using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.Logging;
-using System;
-using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
-using System.Net.Http;
 using System.Text.Json;
-using System.Threading.Tasks;
 
 namespace Shared.JWTMiddleware.Middleware
 {
@@ -28,7 +24,7 @@ namespace Shared.JWTMiddleware.Middleware
             }
             catch (KeyNotFoundException ex)
             {
-                await HandleNotFoundExceptionAsync(context, ex); // <-- Add this
+                await HandleNotFoundExceptionAsync(context, ex); 
             }
             catch (ValidationException ex)
             {

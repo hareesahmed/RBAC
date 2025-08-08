@@ -1,26 +1,18 @@
 ﻿using Dapper;
-using Microsoft.AspNetCore.Connections;
 using Microsoft.Extensions.Caching.Memory;
 using Microsoft.Extensions.Logging;
-using System;
-using System.Collections.Generic;
 using System.Data;
-using System.Data.Entity.Infrastructure;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using UserManagement.Domain.DTO;
 using UserManagement.Domain.Models.Entity;
 using UserManagement.Domain.Models.Requests;
 using UserManagement.Infrastructure.DbConnection;
-using static Microsoft.EntityFrameworkCore.DbLoggerCategory;
 
 namespace AuthenticationMiddleware.Services
 {
     public class AuthorizationService : IAuthorizationService
     {
-        private readonly DapperContext Dappercontext;
-        private readonly IDbConnection _db;
+        private readonly DapperContext _dappercontext;
+        private readonly IDbConnection _dbConnection;
         private readonly IMemoryCache _cache;
         private readonly ILogger<AuthorizationService> _logger;
 
@@ -28,16 +20,16 @@ namespace AuthenticationMiddleware.Services
             DapperContext dbConnectionFactory,
             IMemoryCache cache,
             ILogger<AuthorizationService> logger,
-            IDbConnection db)
+            IDbConnection dbConnection)
         {
-            Dappercontext = dbConnectionFactory;
+            _dappercontext = dbConnectionFactory;
             _cache = cache;
             _logger = logger;
-            _db = db;
+            _dbConnection = dbConnection;
         }
         private IDbConnection CreateConnection()
         {
-            return Dappercontext.CreateConnection();
+            return _dappercontext.CreateConnection();
         }
 
         public async Task<IEnumerable<string>> GetUserPermissionsAsync(int roleId, Guid extId)
@@ -59,7 +51,7 @@ namespace AuthenticationMiddleware.Services
 
             try
             {
-                using var connection = await Dappercontext.GetOpenConnectionAsync();
+                using var connection = await _dappercontext.GetOpenConnectionAsync();
                 var permissions = await connection.QueryAsync<string>(sql, new { ExtId = extId });
 
                 var permissionList = permissions.ToList();
@@ -92,7 +84,7 @@ namespace AuthenticationMiddleware.Services
 
             try
             {
-                using var connection = await Dappercontext.GetOpenConnectionAsync();
+                using var connection = await _dappercontext.GetOpenConnectionAsync();
                 var roles = await connection.QueryAsync<string>(sql, new { ExtId = extId });
 
                 var roleList = roles.ToList();
@@ -109,13 +101,13 @@ namespace AuthenticationMiddleware.Services
         public async Task<User> GetUserByIdAsync(Guid extId)
         {
             string sql = "SELECT username,password_hash,id FROM manage_users.users WHERE ext_id = @ExtId";
-            return await _db.QueryFirstOrDefaultAsync<User>(sql, new { ExtId = extId });
+            return await _dbConnection.QueryFirstOrDefaultAsync<User>(sql, new { ExtId = extId });
         }
 
         public async Task UpdatePasswordAsync(Guid extId, string newPasswordHash)
         {
             string sql = "UPDATE manage_users.users SET password_hash = @PasswordHash, updated_at = NOW(),password_changed_at=NOW() WHERE ext_id = @ExtId";
-            await _db.ExecuteAsync(sql, new { PasswordHash = newPasswordHash, ExtId = extId });
+            await _dbConnection.ExecuteAsync(sql, new { PasswordHash = newPasswordHash, ExtId = extId });
         }
 
         public async Task<int> RegisterUserAsync(User user)
@@ -135,7 +127,7 @@ namespace AuthenticationMiddleware.Services
                     )
                     RETURNING id;";
 
-            using var connection = await Dappercontext.GetOpenConnectionAsync();
+            using var connection = await _dappercontext.GetOpenConnectionAsync();
             var newUserId = await connection.QuerySingleAsync<int>(sql, user);
             return newUserId;
         }
@@ -143,7 +135,7 @@ namespace AuthenticationMiddleware.Services
         public async Task UpdateUserVerificationStatusAsync(int id)
         {
             string sql = "UPDATE manage_users.users SET is_verified = true, updated_at = NOW() WHERE id = @Id";
-            await _db.ExecuteAsync(sql, new { Id = id });
+            await _dbConnection.ExecuteAsync(sql, new { Id = id });
         }
         public async Task<User> GetUserByUsernameAsync(string username)
         {
@@ -233,11 +225,11 @@ namespace AuthenticationMiddleware.Services
             catch (Exception ex)
             {
                 Console.WriteLine("Error while creating session: " + ex.Message);
-                throw; // This will help bubble the error to your API logger
+                throw; 
             }
         }
 
-        public async Task<bool> RbacAuditlog(int OrgainzationId, int UserId, string Action, int sessionId)
+        public async Task<bool> RbacAuditlog(int orgainzationId, int userId, string action, int sessionId)
         {
 
             using var connection = CreateConnection();
@@ -265,9 +257,9 @@ namespace AuthenticationMiddleware.Services
 
             var parameters = new
             {
-                OrganizationId = OrgainzationId,
-                UserId,
-                Action,
+                OrganizationId = orgainzationId,
+                userId,
+                action,
                 ResourceType = "EndPoint",
                 ResorceId=1,
                 Ext_id = Guid.NewGuid(),
@@ -308,7 +300,7 @@ namespace AuthenticationMiddleware.Services
         public async Task<User> GetActiveUserByUsernameAsync(Guid extId)
         {
             string sql = "SELECT ext_id as ExtId, username,password_hash as PasswordHash,id FROM manage_users.users WHERE ext_id = @ExtId";
-            return await _db.QueryFirstOrDefaultAsync<User>(sql, new { ExtId = extId });
+            return await _dbConnection.QueryFirstOrDefaultAsync<User>(sql, new { ExtId = extId });
         }
     }
 }

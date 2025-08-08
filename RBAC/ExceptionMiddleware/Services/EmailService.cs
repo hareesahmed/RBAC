@@ -1,10 +1,5 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Net.Mail;
+﻿using System.Net.Mail;
 using System.Net;
-using System.Text;
-using System.Threading.Tasks;
 using Microsoft.Extensions.Configuration;
 
 namespace AuthenticationMiddleware.Services
@@ -20,7 +15,7 @@ namespace AuthenticationMiddleware.Services
 
         public async Task SendVerificationEmailAsync(string email, string token)
         {
-            var verificationUrl = $"https://localhost:7125/api/auth/verify-email?token={token}";
+            var verificationUrl = $"https://localhost:7125/api/v1/Auth/VerifyEmail?token={token}";
             var body = $@"
             <p>Hello,</p>
             <p>Thank you for registering. Please verify your email by clicking the link below:</p>
