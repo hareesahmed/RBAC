@@ -1,27 +1,20 @@
 ﻿using Dapper;
-using Microsoft.Extensions.Configuration;
 using UserManagement.Domain.IRepository.MenuItems;
 using UserManagement.Domain.Models.Entity;
-using System;
-using System.Collections.Generic;
-using System.Data;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using UserManagement.Infrastructure.DbConnection;
 
 namespace UserManagement.Infrastructure.Repository.MenuItems
 {
     public class MenuItemRepository : IMenuItemRepository
     {
-        private readonly IDbConnection _dbConnection;
-
-        public MenuItemRepository(IDbConnection dbConnection)
+        private readonly DapperContext _dapperContext;
+        public MenuItemRepository(DapperContext dapperContext)
         {
-            _dbConnection = dbConnection;
+            _dapperContext = dapperContext;
         }
-
         public async Task<IEnumerable<MenuItem>> GetAllMenuItemAsync()
         {
+            using var connection = await _dapperContext.GetOpenConnectionAsync();
             var getAllMenuItemQuery = @"
                 SELECT 
                     id AS Id,
@@ -45,11 +38,11 @@ namespace UserManagement.Infrastructure.Repository.MenuItems
                 FROM manage_users.menu_items
                 WHERE is_active = true AND is_deleted = false;
             ";
-
-            return await _dbConnection.QueryAsync<MenuItem>(getAllMenuItemQuery);
+            return await connection.QueryAsync<MenuItem>(getAllMenuItemQuery);
         }
         public async Task<MenuItem?> GetMenuItemByExtId(Guid extId)
         {
+            using var connection = await _dapperContext.GetOpenConnectionAsync();
             var getMenuItemByExtIdQuery = @"
                   SELECT 
                       id AS Id,
@@ -71,15 +64,14 @@ namespace UserManagement.Infrastructure.Repository.MenuItems
                       updated_by AS UpdatedBy,
                       updated_at AS UpdatedAt
                   FROM manage_users.menu_items
-                  WHERE ext_id = @extId AND is_active = true AND is_deleted = false;
-              ";
-
-            return await _dbConnection.QueryFirstOrDefaultAsync<MenuItem>(getMenuItemByExtIdQuery, new { extId });
+                  WHERE ext_id = @extId AND is_active = true AND is_deleted = false;";
+            return await connection.QueryFirstOrDefaultAsync<MenuItem>(getMenuItemByExtIdQuery, new { extId });
         }
 
         public async Task<Guid> CreateMenuItemAsync(MenuItem menuItem)
         {
-            var sql = @"
+            using var connection = await _dapperContext.GetOpenConnectionAsync();
+            var insertMenuItemQuery = @"
                 INSERT INTO manage_users.menu_items (
                     ext_id, menu_id, screen_id, parent_item_id,
                     title, icon, sort_order, is_separator,
@@ -95,19 +87,13 @@ namespace UserManagement.Infrastructure.Repository.MenuItems
                     @IsActive, @IsDeleted,
                     @CreatedBy, @CreatedAt,
                     @UpdatedBy, @UpdatedAt
-                )
-                RETURNING ext_id;
-            ";
-
-            menuItem.ExtId = Guid.NewGuid();
-            menuItem.CreatedAt = DateTime.UtcNow;
-            menuItem.UpdatedAt = DateTime.UtcNow;
-
-            return await _dbConnection.ExecuteScalarAsync<Guid>(sql, menuItem);
+                )";
+            return await connection.ExecuteScalarAsync<Guid>(insertMenuItemQuery, menuItem);
         }
 
         public async Task<bool> UpdateMenuItemByExtIdAsync(MenuItem menuItem)
         {
+            using var connection = await _dapperContext.GetOpenConnectionAsync();
             var updateMenuItemQuery = @"
                  UPDATE manage_users.menu_items SET
                      screen_id = @ScreenId,
@@ -123,26 +109,19 @@ namespace UserManagement.Infrastructure.Repository.MenuItems
                      updated_at = @UpdatedAt
                  WHERE ext_id = @ExtId;
              ";
-
-            menuItem.UpdatedAt = DateTime.UtcNow;
-
-            var response = await _dbConnection.ExecuteAsync(updateMenuItemQuery, menuItem);
+            var response = await connection.ExecuteAsync(updateMenuItemQuery, menuItem);
             return response > 0;
         }
 
         public async Task<bool> DeleteMenuItemByExtIdAsync(Guid extId)
         {
+            using var connection = await _dapperContext.GetOpenConnectionAsync();
             var deleteMenuItemQuery = @"
                  UPDATE manage_users.menu_items
                  SET is_active = false, is_deleted = true,
-                     updated_at = @UpdatedAt
-                 WHERE ext_id = @ExtId;
-            ";
-            var response = await _dbConnection.ExecuteAsync(deleteMenuItemQuery, new
-            {
-                extId,
-                UpdatedAt = DateTime.UtcNow
-            });
+                     updated_at = Now()
+                 WHERE ext_id = @ExtId;";
+            var response = await connection.ExecuteAsync(deleteMenuItemQuery, new{ExtId= extId });
             return response > 0;
         }
     }

@@ -22,7 +22,7 @@ namespace UserManagement.Application.Resources.CommandHandlers
         {
             try
             {
-                var result = await _resourcesRepository.DeleteResourcesAsync(command.ExtId);
+                var result = await _resourcesRepository.DeleteResourcesByExtIdAsync(command.ExtId);
 
                 return new ResponseEntity<bool>
                 {

@@ -19,7 +19,7 @@ namespace UserManagement.Application.Permissions.QueryHandlers
 
         public async Task<ResponseEntity<Permission>> Handle(GetByExtIdPermissionQuery request, CancellationToken cancellationToken)
         {
-            var permission = await _repository.GetPermissionByIdAsync(request.ExtId);
+            var permission = await _repository.GetPermissionByExtIdAsync(request.ExtId);
             if (permission == null)
             {
                 return new ResponseEntity<Permission>

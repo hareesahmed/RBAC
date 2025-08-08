@@ -22,7 +22,7 @@ namespace UserManagement.Application.Organizations.QueryHandlers
         {
             try
             {
-                var response = await _organizationRepository.GetByIdOrganizationAsync(request.ExtId);
+                var response = await _organizationRepository.GetOrganizationByExtIdAsync(request.ExtId);
                 return new ResponseEntity<Organization?>
                 {
                     Result = response,

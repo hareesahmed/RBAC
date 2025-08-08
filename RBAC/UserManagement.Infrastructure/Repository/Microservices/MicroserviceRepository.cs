@@ -1,27 +1,21 @@
 ﻿using Dapper;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using UserManagement.Domain.IRepository.Microservices;
-using UserManagement.Infrastructure.DbConnection;
 using UserManagement.Domain.Models.Entity;
+using UserManagement.Infrastructure.DbConnection;
 
 namespace UserManagement.Infrastructure.Repository.Microservices
 {
     public class MicroserviceRepository : IMicroserviceRepository
     {
-        private readonly DapperContext _dbConnectionFactory;
-
-        public MicroserviceRepository(DapperContext dbConnectionFactory)
+        private readonly DapperContext _dapperContext;
+        public MicroserviceRepository(DapperContext dapperContext)
         {
-            _dbConnectionFactory = dbConnectionFactory;
+            _dapperContext = dapperContext;
         }
 
-        public async Task AddMicroserviceAsync(Microservice microservice)
+        public async Task CreateMicroserviceAsync(Microservice microservice)
         {
-            const string sql = @"
+            const string insertMicroserviceQuery = @"
             INSERT INTO manage_users.microservices (
                 ext_id, microservice_name, microservice_code, description, base_url, version,
                 health_check_endpoint, documentation_url, is_active, screen_id,
@@ -30,22 +24,16 @@ namespace UserManagement.Infrastructure.Repository.Microservices
             VALUES (
                 @ExtId, @Name, @Code, @Description, @BaseUrl, @Version,
                 @HealthCheckEndpoint, @DocumentationUrl, @IsActive, @ScreenId,
-                false, @CreatedBy, @CreatedAt, @UpdatedBy, @UpdatedAt
+                @IsDeleted, @CreatedBy, @CreatedAt, @UpdatedBy, @UpdatedAt
             );";
 
-            microservice.ExtId = Guid.NewGuid();
-            microservice.IsActive = true;
-            microservice.CreatedAt = DateTime.UtcNow;
-            microservice.UpdatedAt = DateTime.UtcNow;
-            microservice.IsDeleted = false;
-
-            using var connection = await _dbConnectionFactory.GetOpenConnectionAsync();
-            await connection.ExecuteAsync(sql, microservice);
+            using var connection = await _dapperContext.GetOpenConnectionAsync();
+            await connection.ExecuteAsync(insertMicroserviceQuery, microservice);
         }
 
         public async Task<List<Microservice>> GetAllMicroserviceAsync()
         {
-            const string sql = @"
+            const string getAllMicroserviceQuery = @"
             SELECT 
                 id AS Id,
                 ext_id AS ExtId,
@@ -67,14 +55,14 @@ namespace UserManagement.Infrastructure.Repository.Microservices
             WHERE is_deleted = false
             ORDER BY created_at DESC";
 
-            using var connection = await _dbConnectionFactory.GetOpenConnectionAsync();
-            var result = await connection.QueryAsync<Microservice>(sql);
+            using var connection = await _dapperContext.GetOpenConnectionAsync();
+            var result = await connection.QueryAsync<Microservice>(getAllMicroserviceQuery);
             return result.ToList();
         }
 
         public async Task<Microservice?> GetMicroserviceByExtIdAsync(Guid extId)
         {
-            const string sql = @"
+            const string getMicroserviceByExtIdQuery = @"
             SELECT 
                 id AS Id,
                 ext_id AS ExtId,
@@ -95,13 +83,13 @@ namespace UserManagement.Infrastructure.Repository.Microservices
             FROM manage_users.microservices
             WHERE ext_id = @ExtId AND is_deleted = false";
 
-            using var connection = await _dbConnectionFactory.GetOpenConnectionAsync();
-            return await connection.QueryFirstOrDefaultAsync<Microservice>(sql, new { ExtId = extId });
+            using var connection = await _dapperContext.GetOpenConnectionAsync();
+            return await connection.QueryFirstOrDefaultAsync<Microservice>(getMicroserviceByExtIdQuery, new { ExtId = extId });
         }
 
         public async Task<bool> UpdateMicroserviceAsync(Microservice microservice)
         {
-            const string sql = @"
+            const string updateMicroserviceQuery = @"
             UPDATE manage_users.microservices SET
                 microservice_name = @Name,
                 microservice_code = @Code,
@@ -115,31 +103,23 @@ namespace UserManagement.Infrastructure.Repository.Microservices
                 updated_by = @UpdatedBy,
                 updated_at = @UpdatedAt
             WHERE ext_id = @ExtId";
-
-            microservice.UpdatedAt = DateTime.UtcNow;
-
-            using var connection = await _dbConnectionFactory.GetOpenConnectionAsync();
-            var rowsAffected = await connection.ExecuteAsync(sql, microservice);
-            return rowsAffected > 0;
+            using var connection = await _dapperContext.GetOpenConnectionAsync();
+            var result = await connection.ExecuteAsync(updateMicroserviceQuery, microservice);
+            return result > 0;
         }
 
         public async Task<bool> DeleteMicroserviceAsync(Guid extId)
         {
-            const string sql = @"
+            const string deleteMicroserviceQuery = @"
             UPDATE manage_users.microservices
             SET is_deleted = true,
                 is_active = false,
-                updated_at = @UpdatedAt
+                updated_at =Now()
             WHERE ext_id = @ExtId";
 
-            using var connection = await _dbConnectionFactory.GetOpenConnectionAsync();
-            var rowsAffected = await connection.ExecuteAsync(sql, new
-            {
-                ExtId = extId,
-                UpdatedAt = DateTime.UtcNow
-            });
-
-            return rowsAffected > 0;
+            using var connection = await _dapperContext.GetOpenConnectionAsync();
+            var result = await connection.ExecuteAsync(deleteMicroserviceQuery, new { ExtId = extId });
+            return result > 0;
         }
     }
 

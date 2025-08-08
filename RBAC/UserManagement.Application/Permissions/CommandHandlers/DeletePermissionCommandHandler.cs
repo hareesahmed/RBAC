@@ -18,7 +18,7 @@ namespace UserManagement.Application.Permissions.CommandHandlers
 
         public async Task<ResponseEntity<bool>> Handle(DeletePermissionCommand request, CancellationToken cancellationToken)
         {
-            var response = await _permissionRepository.DeletePermissionAsync(request.ExtId);
+            var response = await _permissionRepository.DeletePermissionByExtIdAsync(request.ExtId);
 
             if (!response)
             {

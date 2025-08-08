@@ -20,18 +20,19 @@ namespace UserManagement.API.Controllers
             _logger = logger;
         }
 
-        [HttpPost("CreateRolePermissions")]
-        public async Task<ActionResult<ResponseEntity<Guid>>> CreateRolePermissions([FromBody] CreateRolePermissionCommand command)
-        {
-            var result = await _mediator.Send(command);
-            return StatusCode(result.StatusCode,result);
-        }
-
         [HttpGet("GetRolePermissionByExtId")]
         public async Task<ActionResult<ResponseEntity<RolePermission?>>> GetRolePermissionByExtId(Guid extId)
         {
             var result = await _mediator.Send(new GetRolePermissionsByExtIdQuery { ExtId = extId });
             return Ok(result);
         }
+
+        [HttpPost("CreateRolePermissions")]
+        public async Task<ActionResult<ResponseEntity<Guid>>> CreateRolePermissions([FromBody] CreateRolePermissionCommand command)
+        {
+            var result = await _mediator.Send(command);
+            return StatusCode(result.StatusCode, result);
+        }
+
     }
 }

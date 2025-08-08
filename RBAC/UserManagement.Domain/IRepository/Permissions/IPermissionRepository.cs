@@ -9,11 +9,11 @@ namespace UserManagement.Domain.IRepository.Permissions
 {
     public interface IPermissionRepository
     {
-        Task<Permission?> GetPermissionByIdAsync(Guid ExtId);
+        Task<Permission?> GetPermissionByExtIdAsync(Guid ExtId);
         Task<IEnumerable<Permission>> GetAllPermissionsAsync();
         Task<Guid> CreatePermissionAsync(Permission permission);
         Task<bool> UpdatePermissionAsync(Permission permission);
-        Task<bool> DeletePermissionAsync(Guid ExtId);
+        Task<bool> DeletePermissionByExtIdAsync(Guid ExtId);
     }
 
 }

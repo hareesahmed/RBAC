@@ -31,11 +31,12 @@ namespace UserManagement.Application.Microservices.CommandHandlers
                     IsActive = request.IsActive,
                     HealthCheckEndpoint = request.HealthCheckEndpoint,
                     DocumentationUrl = request.DocumentationUrl,
+                    IsDeleted = false,
                     CreatedAt = DateTime.UtcNow,
                     UpdatedAt = DateTime.UtcNow
                 };
 
-                await _microserviceRepository.AddMicroserviceAsync(microservice);
+                await _microserviceRepository.CreateMicroserviceAsync(microservice);
 
                 return new ResponseEntity<Guid>
                 {
