@@ -1,7 +1,6 @@
 ﻿using Core.Application.Discount.Commands;
 using Core.Application.Discount.Queries;
 using MediatR;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Core.API.Controllers

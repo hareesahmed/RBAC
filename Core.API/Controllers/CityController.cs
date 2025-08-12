@@ -18,36 +18,36 @@ namespace Core.API.Controllers
             _mediator = mediator;
         }
 
-        [HttpGet]
-        public async Task<ActionResult<ResponseEntity<IEnumerable<City>>>> GetAll()
+        [HttpGet("GetAllCity")]
+        public async Task<ActionResult<ResponseEntity<IEnumerable<City>>>> GetAllCity()
         {
             var result = await _mediator.Send(new GetAllCitiesQuery());
             return StatusCode(result.StatusCode, result);
         }
 
-        [HttpGet("{extId}")]
-        public async Task<IActionResult> GetById(Guid extId)
+        [HttpGet("GetCityByExtId")]
+        public async Task<IActionResult> GetCityByExtId(Guid extId)
         {
             var response = await _mediator.Send(new GetCityByIdQuery(extId));
             return StatusCode(response.StatusCode, response);
         }
 
-        [HttpPost]
-        public async Task<IActionResult> Create([FromBody] CreateCityCommand command)
+        [HttpPost("CreateCity")]
+        public async Task<IActionResult> CreateCity([FromBody] CreateCityCommand command)
         {
             var response = await _mediator.Send(command);
             return StatusCode(response.StatusCode, response);
         }
 
-        [HttpPut]
-        public async Task<ActionResult<ResponseEntity<bool>>> Update([FromBody] UpdateCityCommand command)
+        [HttpPut("UpdateCity")]
+        public async Task<ActionResult<ResponseEntity<bool>>> UpdateCity([FromBody] UpdateCityCommand command)
         {
             var result = await _mediator.Send(command);
             return StatusCode(result.StatusCode, result);
         }
 
-        [HttpDelete("{extId}")]
-        public async Task<ActionResult<ResponseEntity<bool>>> Delete(Guid extId)
+        [HttpDelete("DeleteCity")]
+        public async Task<ActionResult<ResponseEntity<bool>>> DeleteCity(Guid extId)
         {
             var result = await _mediator.Send(new DeleteCityCommand { ExtId = extId });
             return StatusCode(result.StatusCode, result);

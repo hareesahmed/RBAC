@@ -1,5 +1,6 @@
 ﻿using Core.Domain.IRepository.Cities;
 using Core.Domain.Models.Entity;
+using Core.Infrastructure.DbConnection;
 using Dapper;
 using System;
 using System.Collections.Generic;
@@ -10,11 +11,11 @@ namespace Core.Infrastructure.Repository.Cities
 {
     public class CityRepository : ICityRepository
     {
-        private readonly IDbConnection _db;
+        private readonly DapperContext _context;
 
-        public CityRepository(IDbConnection db)
+        public CityRepository(DapperContext context)
         {
-            _db = db;
+            _context = context;
         }
 
         public async Task<IEnumerable<City>> GetAllAsync()
@@ -39,7 +40,8 @@ namespace Core.Infrastructure.Repository.Cities
                 WHERE is_active = true AND is_deleted = false;
             ";
 
-            return await _db.QueryAsync<City>(sql);
+            using var connection = _context.CreateConnection();
+            return await connection.QueryAsync<City>(sql);
         }
 
         public async Task<City> GetByIdAsync(Guid extId)
@@ -64,7 +66,8 @@ namespace Core.Infrastructure.Repository.Cities
                 WHERE ext_id = @ExtId AND is_active = true AND is_deleted = false;
             ";
 
-            return await _db.QueryFirstOrDefaultAsync<City>(sql, new { ExtId = extId });
+            using var connection = _context.CreateConnection();
+            return await connection.ExecuteScalarAsync<City>(sql, extId);
         }
 
         public async Task<Guid> CreateAsync(City city)
@@ -79,7 +82,8 @@ namespace Core.Infrastructure.Repository.Cities
                 RETURNING ext_id;
             ";
 
-            return await _db.ExecuteScalarAsync<Guid>(sql, city);
+            using var connection = _context.CreateConnection();
+            return await connection.ExecuteScalarAsync<Guid>(sql, city);
         }
 
         public async Task<bool> UpdateAsync(City city)
@@ -98,9 +102,8 @@ namespace Core.Infrastructure.Repository.Cities
                     updated_at = @UpdatedAt
                 WHERE ext_id = @ExtId;
             ";
-
-            var rows = await _db.ExecuteAsync(sql, city);
-            return rows > 0;
+            using var connection = _context.CreateConnection();
+            return await connection.ExecuteScalarAsync<bool>(sql, city);
         }
 
         public async Task<bool> DeleteAsync(Guid extId)
@@ -112,8 +115,8 @@ namespace Core.Infrastructure.Repository.Cities
                 WHERE ext_id = @ExtId;
             ";
 
-            var rows = await _db.ExecuteAsync(sql, new { ExtId = extId });
-            return rows > 0;
+            using var connection = _context.CreateConnection();
+            return await connection.ExecuteScalarAsync<bool>(sql, extId);
         }
     }
 }
