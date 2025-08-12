@@ -37,7 +37,7 @@ namespace AwalUnitTesting.Controllers.Years
                 .ReturnsAsync(expectedResponse);
 
             // Act
-            var result = await _controller.GetAll();
+            var result = await _controller.GetAllYear();
 
             // Assert
             var objectResult = Assert.IsType<ObjectResult>(result.Result);
@@ -63,7 +63,7 @@ namespace AwalUnitTesting.Controllers.Years
                 .ReturnsAsync(expectedResponse);
 
             // Act
-            var result = await _controller.GetById(extId);
+            var result = await _controller.GetYearByExtId(extId);
 
             // Assert
             var objectResult = Assert.IsType<ObjectResult>(result);
@@ -89,7 +89,7 @@ namespace AwalUnitTesting.Controllers.Years
                 .ReturnsAsync(expectedResponse);
 
             // Act
-            var result = await _controller.Create(command);
+            var result = await _controller.CreateYear(command);
 
             // Assert
             var objectResult = Assert.IsType<ObjectResult>(result);
@@ -115,7 +115,7 @@ namespace AwalUnitTesting.Controllers.Years
                 .ReturnsAsync(expectedResponse);
 
             // Act
-            var result = await _controller.Update(command);
+            var result = await _controller.UpdateYearByExtId(command);
 
             // Assert
             var objectResult = Assert.IsType<ObjectResult>(result.Result);
@@ -141,7 +141,7 @@ namespace AwalUnitTesting.Controllers.Years
                 .ReturnsAsync(expectedResponse);
 
             // Act
-            var result = await _controller.Delete(extId);
+            var result = await _controller.DeleteYearByExtId(extId);
 
             // Assert
             var objectResult = Assert.IsType<ObjectResult>(result.Result);

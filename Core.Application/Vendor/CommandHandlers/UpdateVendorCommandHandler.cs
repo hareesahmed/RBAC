@@ -2,35 +2,30 @@
 using Core.Domain.IRepository.Vendor;
 using Core.Domain.Models.Common;
 using MediatR;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Core.Application.Vendor.CommandHandlers
 {
     public class UpdateVendorCommandHandler : IRequestHandler<UpdateVendorCommand, ResponseEntity<bool>>
     {
-        private readonly IVendorRepository _repository;
+        private readonly IVendorRepository _vendorRepository;
 
-        public UpdateVendorCommandHandler(IVendorRepository repository)
+        public UpdateVendorCommandHandler(IVendorRepository vendorRepository)
         {
-            _repository = repository;
+            _vendorRepository = vendorRepository;
         }
 
         public async Task<ResponseEntity<bool>> Handle(UpdateVendorCommand request, CancellationToken cancellationToken)
         {
             try
             {
-                var updated = await _repository.UpdateVendorAsync(request.ExtId, request);
+                var updateVendor = await _vendorRepository.UpdateVendorByExtIdAsync(request.ExtId, request);
 
                 return new ResponseEntity<bool>
                 {
-                    Result = updated,
-                    StatusCode = updated ? 200 : 404,
-                    Success = updated,
-                    Message = updated ? "Vendor updated successfully" : "Vendor not found"
+                    Result = updateVendor,
+                    StatusCode = updateVendor ? 200 : 404,
+                    Success = updateVendor,
+                    Message = updateVendor ? "Vendor updated successfully" : "Vendor not found"
                 };
             }
             catch (Exception ex)

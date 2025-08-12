@@ -1,22 +1,14 @@
-﻿using Core.Application.ShipmentMode.Queries;
-using Core.Application.Vendor.Queries;
+﻿using Core.Application.Vendor.Queries;
 using Core.Domain.IRepository.Vendor;
 using Core.Domain.Models.Common;
 using Core.Domain.Models.Entity;
-using Core.Domain.Models.Response;
 using MediatR;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Core.Application.Vendor.QueryHandlers
 {
     public class GetAllVendorQueryHandler : IRequestHandler<GetAllVendorQuery, ResponseEntity<IEnumerable<Vendors>>>
     {
         private readonly IVendorRepository _vendorRepository;
-
         public GetAllVendorQueryHandler(IVendorRepository vendorRepository)
         {
             _vendorRepository = vendorRepository;

@@ -7,47 +7,47 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace Core.API.Controllers
 {
-    [Route("api/v1/[controller]")]
-    [ApiController]
+    [ApiController]  
+    [Route("api/v1/currency")]
+    [Tags("Currency")]
     public class CurrencyController : ControllerBase
     {
         private readonly IMediator _mediator;
-
         public CurrencyController(IMediator mediator)
         {
             _mediator = mediator;
         }
 
-        [HttpGet]
-        public async Task<ActionResult<ResponseEntity<IEnumerable<Currency>>>> GetAll()
+        [HttpGet("GetAllCurrency")]
+        public async Task<ActionResult<ResponseEntity<IEnumerable<Currency>>>> GetAllCurrency()
         {
             var result = await _mediator.Send(new GetAllCurrencyQuery());
             return StatusCode(result.StatusCode, result);
         }
 
-        [HttpGet("{extId}")]
-        public async Task<IActionResult> GetById(Guid extId)
+        [HttpGet("GetCurrencyByExtId")]
+        public async Task<IActionResult> GetCurrencyByExtId(Guid extId)
         {
-            var response = await _mediator.Send(new GetCurrencyByExtIdQuery(extId));
-            return StatusCode(response.StatusCode, response);
+            var result = await _mediator.Send(new GetCurrencyByExtIdQuery(extId));
+            return StatusCode(result.StatusCode, result);
         }
 
-        [HttpPost]
-        public async Task<IActionResult> Create([FromBody] CreateCurrencyCommand command)
-        {
-            var response = await _mediator.Send(command);
-            return StatusCode(response.StatusCode, response);
-        }
-
-        [HttpPut]
-        public async Task<ActionResult<ResponseEntity<bool>>> Update([FromBody] UpdateCurrencyCommand command)
+        [HttpPost("CreateCurrency")]
+        public async Task<IActionResult> CreateCurrency([FromBody] CreateCurrencyCommand command)
         {
             var result = await _mediator.Send(command);
             return StatusCode(result.StatusCode, result);
         }
 
-        [HttpDelete("{extId}")]
-        public async Task<ActionResult<ResponseEntity<bool>>> Delete(Guid extId)
+        [HttpPut("UpdateCurrencyByExtId")]
+        public async Task<ActionResult<ResponseEntity<bool>>> UpdateCurrencyByExtId([FromBody] UpdateCurrencyCommand command)
+        {
+            var result = await _mediator.Send(command);
+            return StatusCode(result.StatusCode, result);
+        }
+
+        [HttpDelete("DeleteCurrencyByExtId")]
+        public async Task<ActionResult<ResponseEntity<bool>>> DeleteCurrencyByExtId(Guid extId)
         {
             var result = await _mediator.Send(new DeleteCurrencyCommand { ExtId = extId });
             return StatusCode(result.StatusCode, result);

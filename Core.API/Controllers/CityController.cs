@@ -7,12 +7,12 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace Core.API.Controllers
 {
-    [Route("api/v1/[controller]")]
     [ApiController]
+    [Route("api/v1/city")]
+    [Tags("City")]
     public class CityController : ControllerBase
     {
         private readonly IMediator _mediator;
-
         public CityController(IMediator mediator)
         {
             _mediator = mediator;
@@ -39,15 +39,15 @@ namespace Core.API.Controllers
             return StatusCode(response.StatusCode, response);
         }
 
-        [HttpPut("UpdateCity")]
-        public async Task<ActionResult<ResponseEntity<bool>>> UpdateCity([FromBody] UpdateCityCommand command)
+        [HttpPut("UpdateCityByExtId")]
+        public async Task<ActionResult<ResponseEntity<bool>>> UpdateCityByExtId([FromBody] UpdateCityCommand command)
         {
             var result = await _mediator.Send(command);
             return StatusCode(result.StatusCode, result);
         }
 
-        [HttpDelete("DeleteCity")]
-        public async Task<ActionResult<ResponseEntity<bool>>> DeleteCity(Guid extId)
+        [HttpDelete("DeleteCityByExtId")]
+        public async Task<ActionResult<ResponseEntity<bool>>> DeleteCityByExtId(Guid extId)
         {
             var result = await _mediator.Send(new DeleteCityCommand { ExtId = extId });
             return StatusCode(result.StatusCode, result);

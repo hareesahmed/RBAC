@@ -1,46 +1,42 @@
-﻿using Core.Application.ShipmentMode.Commands;
-using Core.Application.ShipmentMode.Queries;
-using Core.Application.Vendor.Commands;
+﻿using Core.Application.Vendor.Commands;
 using Core.Application.Vendor.Queries;
-using Core.Domain.Models.Response;
 using MediatR;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Core.API.Controllers
 {
-    [Route("api/v1/[controller]")]
     [ApiController]
+    [Route("api/v1/vendor")]
+    [Tags("Vendor")]
     public class VendorController : ControllerBase
     {
         private readonly IMediator _mediator;
-
         public VendorController(IMediator mediator)
         {
             _mediator = mediator;
         }
-        [HttpGet]
+        [HttpGet("GetAllVendors")]
         public async Task<IActionResult> GetAllVendors()
         {
             var result = await _mediator.Send(new GetAllVendorQuery());
             return StatusCode(result.StatusCode, result);
         }
-        [HttpGet("{extId}")]
-        public async Task<IActionResult> GetByIdVendors(Guid extId)
+        [HttpGet("GetVendorsByExtId")]
+        public async Task<IActionResult> GetVendorsByExtId(Guid extId)
         {
-            var result = await _mediator.Send(new GetByIdVendorQuery { ExtId = extId  });
+            var result = await _mediator.Send(new GetVendorByExtIdQuery { ExtId = extId  });
             return StatusCode(result.StatusCode, result);
         }
-        [HttpPost]
-        public async Task<IActionResult> CreateVendor([FromBody] CreateVendorCommand vendor)
+        [HttpPost("CreateVendors")]
+        public async Task<IActionResult> CreateVendors([FromBody] CreateVendorCommand command)
         {
-            var result = await _mediator.Send(vendor);
+            var result = await _mediator.Send(command);
             return StatusCode(result.StatusCode, result);
         }
-        [HttpPut]
-        public async Task<IActionResult> UpdateVendor([FromBody] UpdateVendorCommand vendor)
+        [HttpPut("UpdateVendorsByExtId")]
+        public async Task<IActionResult> UpdateVendorsByExtId([FromBody] UpdateVendorCommand command)
         {
-            var result =await _mediator.Send(vendor);
+            var result =await _mediator.Send(command);
             return StatusCode(result.StatusCode, result);
         }
         //[HttpPatch]
@@ -49,8 +45,8 @@ namespace Core.API.Controllers
         //    var result = await _mediator.Send(vendor);
         //    return StatusCode(result.StatusCode, result);
         //}
-        [HttpDelete("{extId}")]
-        public async Task<IActionResult> DeleteVendor(Guid extId)
+        [HttpDelete("DeleteVendorsByExtId")]
+        public async Task<IActionResult> DeleteVendorsByExtId(Guid extId)
         {
             var result = await _mediator.Send(new DeleteVendorCommand { ExtId = extId });
             return StatusCode(result.StatusCode, result);

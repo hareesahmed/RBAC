@@ -2,13 +2,6 @@
 using Core.Domain.IRepository.Vendor;
 using Core.Domain.Models.Common;
 using MediatR;
-using System;
-using System.Collections.Generic;
-using System.Data;
-using System.Linq;
-using System.Text;
-using System.Text.Json;
-using System.Threading.Tasks;
 
 namespace Core.Application.Vendor.CommandHandlers
 {
@@ -25,9 +18,7 @@ namespace Core.Application.Vendor.CommandHandlers
         {
             try
             {
-                var result = await _vendorRepository.PatchVendorAsync(request.ExtId, request.Vendor);
-
-
+                var result = await _vendorRepository.PatchVendorByExtIdAsync(request.ExtId, request.Vendor);
                 return new ResponseEntity<bool>
                 {
                     Result = result,

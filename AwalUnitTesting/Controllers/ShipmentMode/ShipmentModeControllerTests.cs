@@ -38,7 +38,7 @@ namespace AwalUnitTesting.Controllers.ShipmentMode
                 .ReturnsAsync(expectedResponse);
 
             // Act
-            var result = await _controller.GetAllShipment() as ObjectResult;
+            var result = await _controller.GetAllShipmentMode() as ObjectResult;
 
             // Assert
             Assert.NotNull(result);
@@ -67,7 +67,7 @@ namespace AwalUnitTesting.Controllers.ShipmentMode
                 .ReturnsAsync(expectedResponse);
 
             // Act
-            var result = await _controller.GetByIdShipment(extId) as ObjectResult;
+            var result = await _controller.GetShipmentModeByExtId(extId) as ObjectResult;
 
             // Assert
             Assert.NotNull(result);
@@ -91,7 +91,7 @@ namespace AwalUnitTesting.Controllers.ShipmentMode
                 .ReturnsAsync(expectedResponse);
 
             // Act
-            var result = await _controller.Create(command) as ObjectResult;
+            var result = await _controller.CreateShipmentMode(command) as ObjectResult;
 
             // Assert
             Assert.NotNull(result);
@@ -115,7 +115,7 @@ namespace AwalUnitTesting.Controllers.ShipmentMode
                 .ReturnsAsync(expectedResponse);
 
             // Act
-            var result = await _controller.Update(command) as ObjectResult;
+            var result = await _controller.UpdateShipmentModeByExtId(command) as ObjectResult;
 
             // Assert
             Assert.NotNull(result);
@@ -139,7 +139,7 @@ namespace AwalUnitTesting.Controllers.ShipmentMode
                 .ReturnsAsync(expectedResponse);
 
             // Act
-            var result = await _controller.Delete(extId) as ObjectResult;
+            var result = await _controller.DeleteShipmentModeByExtId(extId) as ObjectResult;
 
             // Assert
             Assert.NotNull(result);

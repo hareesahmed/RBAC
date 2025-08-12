@@ -5,47 +5,46 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace Core.API.Controllers
 {
-    [Route("api/v1/[controller]")]
+    [Route("api/v1/pricetype")]
     [ApiController]
+    [Tags("Price Type")]
     public class PriceTypeController : ControllerBase
     {
-            private readonly IMediator _mediator;
-
-            public PriceTypeController(IMediator mediator)
-            {
-                _mediator = mediator;
-            }
-
-        [HttpGet("{extId}")]
-        public async Task<IActionResult> GetByIdPriceType(Guid extId)
+        private readonly IMediator _mediator;
+        public PriceTypeController(IMediator mediator)
         {
-            var result = await _mediator.Send(new GetPriceTypeByIdQuery { ExtId = extId });
-            return StatusCode(result.StatusCode, result);
+            _mediator = mediator;
         }
 
-        [HttpGet]
+        [HttpGet("GetAllPriceType")]
         public async Task<IActionResult> GetAllPriceType()
         {
             var result = await _mediator.Send(new GetAllPriceTypesQuery());
             return StatusCode(result.StatusCode, result);
         }
 
-        [HttpPost]
+        [HttpGet("GetPriceTypeByExtId")]
+        public async Task<IActionResult> GetPriceTypeByExtId(Guid extId)
+        {
+            var result = await _mediator.Send(new GetPriceTypeByIdQuery { ExtId = extId });
+            return StatusCode(result.StatusCode, result);
+        }
+        [HttpPost("CreatePriceType")]
         public async Task<IActionResult> CreatePriceType([FromBody] CreatePriceTypeCommand command)
         {
             var result = await _mediator.Send(command);
             return StatusCode(result.StatusCode, result);
         }
 
-        [HttpPut]
-        public async Task<IActionResult> UpdatePriceType([FromBody] UpdatePriceTypeCommand command)
+        [HttpPut("UpdatePriceTypeByExtId")]
+        public async Task<IActionResult> UpdatePriceTypeByExtId([FromBody] UpdatePriceTypeCommand command)
         {
             var result = await _mediator.Send(command);
             return StatusCode(result.StatusCode, result);
         }
 
-        [HttpDelete("{extId}")]
-        public async Task<IActionResult> DeletePriceType(Guid extId)
+        [HttpDelete("DeletePriceTypeByExtId")]
+        public async Task<IActionResult> DeletePriceTypeByExtId(Guid extId)
         {
             var result = await _mediator.Send(new DeletePriceTypeCommand { ExtId = extId });
             return StatusCode(result.StatusCode, result);

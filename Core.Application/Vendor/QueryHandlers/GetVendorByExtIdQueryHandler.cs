@@ -2,30 +2,23 @@
 using Core.Domain.IRepository.Vendor;
 using Core.Domain.Models.Common;
 using Core.Domain.Models.Entity;
-using Core.Domain.Models.Response;
 using MediatR;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Core.Application.Vendor.QueryHandlers
 {
-    public class GetByIdVendorQueryHandler:IRequestHandler<GetByIdVendorQuery, ResponseEntity<Vendors>>
+    public class GetVendorByExtIdQueryHandler:IRequestHandler<GetVendorByExtIdQuery, ResponseEntity<Vendors>>
     {
         private readonly IVendorRepository _vendorRepository;
-        public GetByIdVendorQueryHandler(IVendorRepository vendorRepository) 
+        public GetVendorByExtIdQueryHandler(IVendorRepository vendorRepository) 
         { 
             _vendorRepository = vendorRepository;
         }
-        public async Task<ResponseEntity<Vendors>> Handle(GetByIdVendorQuery handler,CancellationToken cancellationToken)
+        public async Task<ResponseEntity<Vendors>> Handle(GetVendorByExtIdQuery request,CancellationToken cancellationToken)
         {
             try
             {
-                var result = await _vendorRepository.GetVendorByIdAsync(handler.ExtId);
-
-                if (result == null)
+                var getVendors = await _vendorRepository.GetVendorByExtIdAsync(request.ExtId);
+                if (getVendors == null)
                 {
                     return new ResponseEntity<Vendors>
                     {
@@ -35,10 +28,9 @@ namespace Core.Application.Vendor.QueryHandlers
                         Message = "Vendors not found."
                     };
                 }
-
                 return new ResponseEntity<Vendors>
                 {
-                    Result = result,
+                    Result = getVendors,
                     StatusCode = 200,
                     Success = true,
                     Message = "Vendors retrieved successfully."

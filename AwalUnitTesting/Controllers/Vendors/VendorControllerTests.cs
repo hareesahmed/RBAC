@@ -75,7 +75,7 @@ namespace AwalUnitTesting.Controllers.Vendor
             var vendorId = Guid.NewGuid();
 
             _mediatorMock
-                .Setup(m => m.Send(It.Is<GetByIdVendorQuery>(q => q.ExtId == vendorId), It.IsAny<CancellationToken>()))
+                .Setup(m => m.Send(It.Is<GetVendorByExtIdQuery>(q => q.ExtId == vendorId), It.IsAny<CancellationToken>()))
                 .ReturnsAsync(expectedResponse);
 
             // Act

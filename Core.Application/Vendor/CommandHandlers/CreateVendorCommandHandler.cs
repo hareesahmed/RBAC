@@ -1,36 +1,27 @@
-﻿using Core.Application.ShipmentMode.Commands;
-using Core.Application.Vendor.Commands;
+﻿using Core.Application.Vendor.Commands;
 using Core.Domain.IRepository.Vendor;
 using Core.Domain.Models.Common;
-using Core.Domain.Models.Response;
 using MediatR;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Text.Json;
-using System.Threading.Tasks;
 
 namespace Core.Application.Vendor.CommandHandlers
 {
     public class CreateVendorCommandHandler : IRequestHandler<CreateVendorCommand, ResponseEntity<Guid>>
     {
-        private readonly IVendorRepository _repository;
+        private readonly IVendorRepository _vendorRepository;
 
-        public CreateVendorCommandHandler(IVendorRepository repository)
+        public CreateVendorCommandHandler(IVendorRepository vendorRepository)
         {
-            _repository = repository;
+            _vendorRepository = vendorRepository;
         }
-
         public async Task<ResponseEntity<Guid>> Handle(CreateVendorCommand request, CancellationToken cancellationToken)
         {
             try
             {
-                var vendorId = await _repository.CreateVendorAsync(request);
+                var createVendor = await _vendorRepository.CreateVendorAsync(request);
 
                 return new ResponseEntity<Guid>
                 {
-                    Result = vendorId,
+                    Result = createVendor,
                     StatusCode = 201,
                     Success = true,
                     Message = "Vendor created successfully"

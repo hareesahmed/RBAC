@@ -35,7 +35,7 @@ namespace AwalUnitTesting.Controllers.PriceType
                 .Setup(m => m.Send(It.Is<GetPriceTypeByIdQuery>(q => q.ExtId == priceTypeId), It.IsAny<CancellationToken>()))
                 .ReturnsAsync(response);
 
-            var result = await _controller.GetByIdPriceType(priceTypeId);
+            var result = await _controller.GetPriceTypeByExtId(priceTypeId);
 
             var actionResult = Assert.IsType<ObjectResult>(result);
             Assert.Equal(200, actionResult.StatusCode);
@@ -103,7 +103,7 @@ namespace AwalUnitTesting.Controllers.PriceType
                 .Setup(m => m.Send(command, It.IsAny<CancellationToken>()))
                 .ReturnsAsync(response);
 
-            var result = await _controller.UpdatePriceType(command);
+            var result = await _controller.UpdatePriceTypeByExtId(command);
 
             var actionResult = Assert.IsType<ObjectResult>(result);
             Assert.Equal(200, actionResult.StatusCode);
@@ -125,7 +125,7 @@ namespace AwalUnitTesting.Controllers.PriceType
                 .Setup(m => m.Send(It.Is<DeletePriceTypeCommand>(c => c.ExtId == priceTypeId), It.IsAny<CancellationToken>()))
                 .ReturnsAsync(response);
 
-            var result = await _controller.DeletePriceType(priceTypeId);
+            var result = await _controller.DeletePriceTypeByExtId(priceTypeId);
 
             var actionResult = Assert.IsType<ObjectResult>(result);
             Assert.Equal(200, actionResult.StatusCode);

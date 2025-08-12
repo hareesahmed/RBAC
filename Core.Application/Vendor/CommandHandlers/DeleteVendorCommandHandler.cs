@@ -2,34 +2,29 @@
 using Core.Domain.IRepository.Vendor;
 using Core.Domain.Models.Common;
 using MediatR;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Core.Application.Vendor.CommandHandlers
 {
     public class DeleteVendorCommandHandler : IRequestHandler<DeleteVendorCommand, ResponseEntity<bool>>
     {
-        private readonly IVendorRepository _repository;
+        private readonly IVendorRepository _vendorRepository;
 
-        public DeleteVendorCommandHandler(IVendorRepository repository)
+        public DeleteVendorCommandHandler(IVendorRepository vendorRepository)
         {
-            _repository = repository;
+            _vendorRepository = vendorRepository;
         }
         public async Task<ResponseEntity<bool>> Handle(DeleteVendorCommand request, CancellationToken cancellationToken)
         {
             try
             {
-                var result = await _repository.DeleteVendorAsync(request.ExtId);
+                var deleteVendor = await _vendorRepository.DeleteVendorByExtIdAsync(request.ExtId);
 
                 return new ResponseEntity<bool>
                 {
-                    Result = result,
-                    StatusCode = result ? 200 : 404,
-                    Success = result,
-                    Message = result ? "Vendor deleted successfully." : "Vendor not found."
+                    Result = deleteVendor,
+                    StatusCode = deleteVendor ? 200 : 404,
+                    Success = deleteVendor,
+                    Message = deleteVendor ? "Vendor deleted successfully." : "Vendor not found."
                 };
             }
             catch (Exception ex)

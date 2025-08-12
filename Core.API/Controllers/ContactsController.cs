@@ -7,47 +7,47 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace Core.API.Controllers
 {
-    [Route("api/v1/[controller]")]
     [ApiController]
+    [Route("api/v1/contacts")]
+    [Tags("Contacts")]
     public class ContactsController : ControllerBase
     {
         private readonly IMediator _mediator;
-
         public ContactsController(IMediator mediator)
         {
             _mediator = mediator;
         }
 
-        [HttpGet]
-        public async Task<ActionResult<ResponseEntity<IEnumerable<Contacts>>>> GetAll()
+        [HttpGet("GetAllContacts")]
+        public async Task<ActionResult<ResponseEntity<IEnumerable<Contacts>>>> GetAllContacts()
         {
             var result = await _mediator.Send(new GetAllContactQuery());
             return StatusCode(result.StatusCode, result);
         }
 
-        [HttpGet("{extId}")]
-        public async Task<IActionResult> GetById(Guid extId)
+        [HttpGet("GetContactsByExtId")]
+        public async Task<IActionResult> GetContactsByExtId(Guid extId)
         {
             var response = await _mediator.Send(new GetContactByIdQuery(extId));
             return StatusCode(response.StatusCode, response);
         }
 
-        [HttpPost]
-        public async Task<IActionResult> Create([FromBody] CreateContactCommand command)
+        [HttpPost("CreateContacts")]
+        public async Task<IActionResult> CreateContacts([FromBody] CreateContactCommand command)
         {
             var response = await _mediator.Send(command);
             return StatusCode(response.StatusCode, response);
         }
 
-        [HttpPut]
-        public async Task<ActionResult<ResponseEntity<bool>>> Update([FromBody] UpdateContactCommand command)
+        [HttpPut("UpdateContactsByExtId")]
+        public async Task<ActionResult<ResponseEntity<bool>>> UpdateContactsByExtId([FromBody] UpdateContactCommand command)
         {
             var result = await _mediator.Send(command);
             return StatusCode(result.StatusCode, result);
         }
 
-        [HttpDelete("{extId}")]
-        public async Task<ActionResult<ResponseEntity<bool>>> Delete(Guid extId)
+        [HttpDelete("DeleteContactsByExtId")]
+        public async Task<ActionResult<ResponseEntity<bool>>> DeleteContactsByExtId(Guid extId)
         {
             var result = await _mediator.Send(new DeleteContactCommand { ExtId = extId });
             return StatusCode(result.StatusCode, result);
