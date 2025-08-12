@@ -26,7 +26,7 @@ namespace Core.Application.Cities.QueryHandler
 
             try
             {
-                var data = await _repository.GetByIdAsync(request.extId);
+                var data = await _repository.GetCityByExtIdAsync(request.extId);
 
                 if (data == null)
                     throw new Exception("City not found");

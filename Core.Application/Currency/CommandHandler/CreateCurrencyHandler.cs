@@ -35,7 +35,7 @@ namespace Core.Application.Currencies.CommandHandler
                     CreatedAt = DateTime.UtcNow,
                     UpdatedAt = DateTime.UtcNow
                 };
-                var id = await _repository.CreateAsync(entity);
+                var id = await _repository.CreateCurrencyAsync(entity);
                 return new ResponseEntity<Guid>
                 {
                     Result = id,

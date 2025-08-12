@@ -35,7 +35,7 @@ namespace AwalUnitTesting.Controllers.Customer
                 .Setup(m => m.Send(It.Is<GetCustomerByIdQuery>(q => q.ExtId == customerId), It.IsAny<CancellationToken>()))
                 .ReturnsAsync(response);
 
-            var result = await _controller.GetCustomerById(customerId);
+            var result = await _controller.GetCustomerByExtId(customerId);
 
             var actionResult = Assert.IsType<ObjectResult>(result);
             Assert.Equal(200, actionResult.StatusCode);
@@ -56,7 +56,7 @@ namespace AwalUnitTesting.Controllers.Customer
                 .Setup(m => m.Send(It.IsAny<GetAllCustomersQuery>(), It.IsAny<CancellationToken>()))
                 .ReturnsAsync(response);
 
-            var result = await _controller.GetAllCustomers();
+            var result = await _controller.GetAllCustomer();
 
             var actionResult = Assert.IsType<ObjectResult>(result);
             Assert.Equal(200, actionResult.StatusCode);
@@ -100,7 +100,7 @@ namespace AwalUnitTesting.Controllers.Customer
                 .Setup(m => m.Send(command, It.IsAny<CancellationToken>()))
                 .ReturnsAsync(response);
 
-            var result = await _controller.UpdateCustomer(command);
+            var result = await _controller.UpdateCustomerByExtId(command);
 
             var actionResult = Assert.IsType<ObjectResult>(result.Result);
             Assert.Equal(200, actionResult.StatusCode);
@@ -122,7 +122,7 @@ namespace AwalUnitTesting.Controllers.Customer
                 .Setup(m => m.Send(It.Is<DeleteCustomerCommand>(c => c.ExtId == customerId), It.IsAny<CancellationToken>()))
                 .ReturnsAsync(response);
 
-            var result = await _controller.DeleteCustomer(customerId);
+            var result = await _controller.DeleteCustomerByExtId(customerId);
 
             var actionResult = Assert.IsType<ObjectResult>(result.Result);
             Assert.Equal(200, actionResult.StatusCode);

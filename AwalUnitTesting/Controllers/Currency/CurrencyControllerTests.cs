@@ -39,7 +39,7 @@ namespace AwalUnitTesting.Controllers.Currencies
                 .ReturnsAsync(response);
 
             // Act
-            var result = await _controller.GetAll();
+            var result = await _controller.GetAllCurrency();
 
             // Assert
             var actionResult = Assert.IsType<ObjectResult>(result.Result);
@@ -62,7 +62,7 @@ namespace AwalUnitTesting.Controllers.Currencies
                 .Setup(m => m.Send(It.Is<GetCurrencyByExtIdQuery>(q => q.ExtId == currencyId), It.IsAny<CancellationToken>()))
                 .ReturnsAsync(response);
 
-            var result = await _controller.GetById(currencyId);
+            var result = await _controller.GetCurrencyByExtId(currencyId);
 
             var actionResult = Assert.IsType<ObjectResult>(result);
             Assert.Equal(200, actionResult.StatusCode);
@@ -84,7 +84,7 @@ namespace AwalUnitTesting.Controllers.Currencies
                 .Setup(m => m.Send(command, It.IsAny<CancellationToken>()))
                 .ReturnsAsync(response);
 
-            var result = await _controller.Create(command);
+            var result = await _controller.CreateCurrency(command);
 
             var actionResult = Assert.IsType<ObjectResult>(result);
             Assert.Equal(201, actionResult.StatusCode);
@@ -106,7 +106,7 @@ namespace AwalUnitTesting.Controllers.Currencies
                 .Setup(m => m.Send(command, It.IsAny<CancellationToken>()))
                 .ReturnsAsync(response);
 
-            var result = await _controller.Update(command);
+            var result = await _controller.UpdateCurrencyByExtId(command);
 
             var actionResult = Assert.IsType<ObjectResult>(result.Result);
             Assert.Equal(200, actionResult.StatusCode);
@@ -128,7 +128,7 @@ namespace AwalUnitTesting.Controllers.Currencies
                 .Setup(m => m.Send(It.Is<DeleteCurrencyCommand>(c => c.ExtId == currencyId), It.IsAny<CancellationToken>()))
                 .ReturnsAsync(response);
 
-            var result = await _controller.Delete(currencyId);
+            var result = await _controller.DeleteCurrencyByExtId(currencyId);
 
             var actionResult = Assert.IsType<ObjectResult>(result.Result);
             Assert.Equal(200, actionResult.StatusCode);

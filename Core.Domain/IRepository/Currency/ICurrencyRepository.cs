@@ -4,10 +4,10 @@ namespace IRepository.Currencies
 {
     public interface ICurrencyRepository
     {
-        Task<IEnumerable<Currency>> GetAllAsync();
-        Task<Currency?> GetByExtIdAsync(Guid extId);
-        Task<Guid> CreateAsync(Currency currency);
-        Task<bool> UpdateAsync(Currency currency);
-        Task<bool> DeleteAsync(Guid extId);
+        Task<IEnumerable<Currency>> GetAllCurrencyAsync();
+        Task<Currency?> GetCurrencyByExtIdAsync(Guid extId);
+        Task<Guid> CreateCurrencyAsync(Currency currency);
+        Task<bool> UpdateCurrencyByExtIdAsync(Currency currency);
+        Task<bool> DeleteCurrencyAsync(Guid extId);
     }
 }

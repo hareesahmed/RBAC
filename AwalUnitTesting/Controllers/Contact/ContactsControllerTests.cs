@@ -36,7 +36,7 @@ namespace AwalUnitTesting.Controllers.Contactss
                 .ReturnsAsync(response);
 
             // Act
-            var result = await _controller.GetAll();
+            var result = await _controller.GetAllContacts();
 
             // Assert
             var actionResult = Assert.IsType<ObjectResult>(result.Result);
@@ -59,7 +59,7 @@ namespace AwalUnitTesting.Controllers.Contactss
                 .Setup(m => m.Send(It.Is<GetContactByIdQuery>(q => q.extId == ContactsId), It.IsAny<CancellationToken>()))
                 .ReturnsAsync(response);
 
-            var result = await _controller.GetById(ContactsId);
+            var result = await _controller.GetContactsByExtId(ContactsId);
 
             var actionResult = Assert.IsType<ObjectResult>(result);
             Assert.Equal(200, actionResult.StatusCode);
@@ -81,7 +81,7 @@ namespace AwalUnitTesting.Controllers.Contactss
                 .Setup(m => m.Send(command, It.IsAny<CancellationToken>()))
                 .ReturnsAsync(response);
 
-            var result = await _controller.Create(command);
+            var result = await _controller.CreateContacts(command);
 
             var actionResult = Assert.IsType<ObjectResult>(result);
             Assert.Equal(201, actionResult.StatusCode);
@@ -103,7 +103,7 @@ namespace AwalUnitTesting.Controllers.Contactss
                 .Setup(m => m.Send(command, It.IsAny<CancellationToken>()))
                 .ReturnsAsync(response);
 
-            var result = await _controller.Update(command);
+            var result = await _controller.UpdateContactsByExtId(command);
 
             var actionResult = Assert.IsType<ObjectResult>(result.Result);
             Assert.Equal(200, actionResult.StatusCode);
@@ -125,7 +125,7 @@ namespace AwalUnitTesting.Controllers.Contactss
                 .Setup(m => m.Send(It.Is<DeleteContactCommand>(c => c.ExtId == ContactsId), It.IsAny<CancellationToken>()))
                 .ReturnsAsync(response);
 
-            var result = await _controller.Delete(ContactsId);
+            var result = await _controller.DeleteContactsByExtId(ContactsId);
 
             var actionResult = Assert.IsType<ObjectResult>(result.Result);
             Assert.Equal(200, actionResult.StatusCode);

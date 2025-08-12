@@ -19,7 +19,7 @@ namespace Core.Application.Contact.QueryHandler
             var response = new ResponseEntity<Contacts>();
             try
             {
-                var data = await _repository.GetByIdAsync(request.extId);
+                var data = await _repository.GetContactByExtIdAsync(request.extId);
 
                 if (data == null)
                     throw new Exception("Contacts not found");

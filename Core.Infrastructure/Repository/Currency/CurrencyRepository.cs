@@ -1,27 +1,21 @@
 ﻿using Core.Domain.Models.Entity;
+using Core.Infrastructure.DbConnection;
 using Dapper;
 using IRepository.Currencies;
-using System;
-using System.Collections.Generic;
-using System.Data;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Core.Infrastructure.Repository.Currencies
 {
     public class CurrencyRepository : ICurrencyRepository
     {
-        private readonly IDbConnection _db;
-
-        public CurrencyRepository(IDbConnection db)
+        private readonly DapperContext _dapperContext;
+        public CurrencyRepository(DapperContext dapperContext)
         {
-            _db = db;
+            _dapperContext = dapperContext;
         }
 
-        public async Task<IEnumerable<Currency>> GetAllAsync()
+        public async Task<IEnumerable<Currency>> GetAllCurrencyAsync()
         {
-            var sql = @"
+            var getAllCurrencyQuery = @"
                 SELECT id,ext_id as ExtId,
                     currency_code as CurrencyCode,
                     currency_name as CurrencyName,
@@ -32,12 +26,13 @@ namespace Core.Infrastructure.Repository.Currencies
                 FROM core_schema.currency 
                 WHERE is_deleted = false;
             ";
-            return await _db.QueryAsync<Currency>(sql);
+            using var connection = _dapperContext.CreateConnection();
+            return await connection.QueryAsync<Currency>(getAllCurrencyQuery);
         }
 
-        public async Task<Currency?> GetByExtIdAsync(Guid extId)
+        public async Task<Currency?> GetCurrencyByExtIdAsync(Guid extId)
         {
-            var sql = @"
+            var getCurrencyByExtIdQuery = @"
                 SELECT id,ext_id as ExtId,
                     currency_code as CurrencyCode,
                     currency_name as CurrencyName,
@@ -48,12 +43,13 @@ namespace Core.Infrastructure.Repository.Currencies
                 FROM core_schema.currency 
                 WHERE ext_id = @ExtId AND is_deleted = false;
             ";
-            return await _db.QueryFirstOrDefaultAsync<Currency>(sql, new { ExtId = extId });
+            using var connection = _dapperContext.CreateConnection();
+            return await connection.ExecuteScalarAsync<Currency>(getCurrencyByExtIdQuery, extId);
         }
 
-        public async Task<Guid> CreateAsync(Currency currency)
+        public async Task<Guid> CreateCurrencyAsync(Currency currency)
         {
-            var sql = @"
+            var createCurrencyQuery = @"
                 INSERT INTO core_schema.currency (
                     ext_id,
                     currency_code,
@@ -82,16 +78,13 @@ namespace Core.Infrastructure.Repository.Currencies
                     @UpdatedAt
                 ) RETURNING ext_id;
             ";
-
-            currency.ExtId = Guid.NewGuid();
-            currency.CreatedAt = currency.UpdatedAt = DateTime.UtcNow;
-
-            return await _db.ExecuteScalarAsync<Guid>(sql, currency);
+            using var connection = _dapperContext.CreateConnection();
+            return await connection.ExecuteScalarAsync<Guid>(createCurrencyQuery, currency);
         }
 
-        public async Task<bool> UpdateAsync(Currency currency)
+        public async Task<bool> UpdateCurrencyByExtIdAsync(Currency currency)
         {
-            var sql = @"
+            var updateCurrencyQuery = @"
                 UPDATE core_schema.currency SET
                     currency_code = @CurrencyCode,
                     currency_name = @CurrencyName,
@@ -104,26 +97,19 @@ namespace Core.Infrastructure.Repository.Currencies
                     updated_at = @UpdatedAt
                 WHERE ext_id = @ExtId;
             ";
-
-            currency.UpdatedAt = DateTime.UtcNow;
-
-            var rows = await _db.ExecuteAsync(sql, currency);
-            return rows > 0;
+            using var connection = _dapperContext.CreateConnection();
+            return await connection.ExecuteScalarAsync<bool>(updateCurrencyQuery, currency);
         }
 
-        public async Task<bool> DeleteAsync(Guid extId)
+        public async Task<bool> DeleteCurrencyAsync(Guid extId)
         {
-            var sql = @"
+            var deleteCurrencyQuery = @"
                 UPDATE core_schema.currency 
-                SET is_deleted = true,is_active=false, updated_at = @UpdatedAt 
+                SET is_deleted = true,is_active=false, updated_at = CURRENT_TIMESTAMP 
                 WHERE ext_id = @ExtId;
             ";
-            var rows = await _db.ExecuteAsync(sql, new
-            {
-                ExtId = extId,
-                UpdatedAt = DateTime.UtcNow
-            });
-            return rows > 0;
+            using var connection = _dapperContext.CreateConnection();
+            return await connection.ExecuteScalarAsync<bool>(deleteCurrencyQuery, extId);
         }
     }
 }

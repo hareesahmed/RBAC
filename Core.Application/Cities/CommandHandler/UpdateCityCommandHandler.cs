@@ -41,7 +41,7 @@ namespace Core.Application.Cities.CommandHandler
                     IsDeleted = request.IsDelete
                 };
 
-                var result = await _repository.UpdateAsync(entity);
+                var result = await _repository.UpdateCityByExtIdAsync(entity);
 
                 return new ResponseEntity<bool>
                 {

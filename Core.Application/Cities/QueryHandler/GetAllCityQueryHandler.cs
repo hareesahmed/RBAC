@@ -26,7 +26,7 @@ namespace Core.Application.Cities.QueryHandler
 
             try
             {
-                var data = await _repository.GetAllAsync();
+                var data = await _repository.GetAllCityAsync();
                 response.Result = data;
                 response.StatusCode = 200;
                 response.Success = true;

@@ -41,7 +41,7 @@ namespace Core.Application.Cities.CommandHandler
                     IsDeleted = false
                 };
 
-                var id = await _repository.CreateAsync(city);
+                var id = await _repository.CreateCityAsync(city);
 
                 return new ResponseEntity<Guid>
                 {

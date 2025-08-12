@@ -103,7 +103,7 @@ namespace AwalUnitTesting.Controllers.Cities
                 .Setup(m => m.Send(command, It.IsAny<CancellationToken>()))
                 .ReturnsAsync(response);
 
-            var result = await _controller.UpdateCity(command);
+            var result = await _controller.UpdateCityByExtId(command);
 
             var actionResult = Assert.IsType<ObjectResult>(result.Result);
             Assert.Equal(200, actionResult.StatusCode);
@@ -125,7 +125,7 @@ namespace AwalUnitTesting.Controllers.Cities
                 .Setup(m => m.Send(It.Is<DeleteCityCommand>(c => c.ExtId == cityId), It.IsAny<CancellationToken>()))
                 .ReturnsAsync(response);
 
-            var result = await _controller.DeleteCity(cityId);
+            var result = await _controller.DeleteCityByExtId(cityId);
 
             var actionResult = Assert.IsType<ObjectResult>(result.Result);
             Assert.Equal(200, actionResult.StatusCode);

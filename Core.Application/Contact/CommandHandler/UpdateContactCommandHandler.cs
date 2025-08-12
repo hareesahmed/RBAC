@@ -34,7 +34,7 @@ namespace Core.Application.Contact.CommandHandler
                     CreatedAt=request.CreatedAt,
                 };
 
-                var result = await _repository.UpdateAsync(entity);
+                var result = await _repository.UpdateContactByExtIdAsync(entity);
 
                 return new ResponseEntity<bool>
                 {

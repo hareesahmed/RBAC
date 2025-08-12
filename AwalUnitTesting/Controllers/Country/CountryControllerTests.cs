@@ -36,7 +36,7 @@ namespace AwalUnitTesting.Controllers.Countries
                 .ReturnsAsync(response);
 
             // Act
-            var result = await _controller.GetAll();
+            var result = await _controller.GetAllCountry();
 
             // Assert
             var actionResult = Assert.IsType<ObjectResult>(result.Result);
@@ -59,7 +59,7 @@ namespace AwalUnitTesting.Controllers.Countries
                 .Setup(m => m.Send(It.Is<GetCountryByIdQuery>(q => q.extId == countryId), It.IsAny<CancellationToken>()))
                 .ReturnsAsync(response);
 
-            var result = await _controller.GetById(countryId);
+            var result = await _controller.GetCountryByExtId(countryId);
 
             var actionResult = Assert.IsType<ObjectResult>(result);
             Assert.Equal(200, actionResult.StatusCode);
@@ -81,7 +81,7 @@ namespace AwalUnitTesting.Controllers.Countries
                 .Setup(m => m.Send(command, It.IsAny<CancellationToken>()))
                 .ReturnsAsync(response);
 
-            var result = await _controller.Create(command);
+            var result = await _controller.CreateCountry(command);
 
             var actionResult = Assert.IsType<ObjectResult>(result);
             Assert.Equal(201, actionResult.StatusCode);
@@ -103,7 +103,7 @@ namespace AwalUnitTesting.Controllers.Countries
                 .Setup(m => m.Send(command, It.IsAny<CancellationToken>()))
                 .ReturnsAsync(response);
 
-            var result = await _controller.Update(command);
+            var result = await _controller.UpdateCountryByExtId(command);
 
             var actionResult = Assert.IsType<ObjectResult>(result.Result);
             Assert.Equal(200, actionResult.StatusCode);
@@ -125,7 +125,7 @@ namespace AwalUnitTesting.Controllers.Countries
                 .Setup(m => m.Send(It.Is<DeleteCountryCommand>(c => c.ExtId == countryId), It.IsAny<CancellationToken>()))
                 .ReturnsAsync(response);
 
-            var result = await _controller.Delete(countryId);
+            var result = await _controller.DeleteCountryByExtId(countryId);
 
             var actionResult = Assert.IsType<ObjectResult>(result.Result);
             Assert.Equal(200, actionResult.StatusCode);

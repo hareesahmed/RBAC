@@ -24,7 +24,7 @@ namespace Core.Application.Customer.QueryHandler
         {
             try
             {
-                var customer = await _repository.GetCustomerByIdAsync(request.ExtId);
+                var customer = await _repository.GetCustomerByExtIdAsync(request.ExtId);
 
                 return new ResponseEntity<Customers>
                 {

@@ -41,7 +41,7 @@ namespace Core.Application.Countries.CommandHandler
                     UpdatedAt = request.UpdatedAt
                 };
 
-                var id = await _repository.CreateAsync(country);
+                var id = await _repository.CreateCountryAsync(country);
 
                 return new ResponseEntity<Guid>
                 {

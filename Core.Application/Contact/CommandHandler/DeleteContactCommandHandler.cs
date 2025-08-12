@@ -17,7 +17,7 @@ namespace Core.Application.Contact.CommandHandler
         {
             try
             {
-                var result = await _repository.DeleteAsync(request.ExtId);
+                var result = await _repository.DeleteContactByExtIdAsync(request.ExtId);
 
                 return new ResponseEntity<bool>
                 {

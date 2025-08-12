@@ -1,24 +1,21 @@
 ﻿using Core.Domain.IRepository.Contact;
 using Core.Domain.Models.Entity;
+using Core.Infrastructure.DbConnection;
 using Dapper;
-using System.Collections.Generic;
-using System.Data;
-using System.Threading.Tasks;
 
 namespace Core.Infrastructure.Repository.Contact
 {
     public class ContactRepository : IContactRepository
     {
-        private readonly IDbConnection _db;
-
-        public ContactRepository(IDbConnection db)
+        private readonly DapperContext _dapperContext;
+        public ContactRepository(DapperContext dapperContext)
         {
-            _db = db;
+            _dapperContext = dapperContext;
         }
 
-        public async Task<IEnumerable<Contacts>> GetAllAsync()
+        public async Task<IEnumerable<Contacts>> GetAllContactAsync()
         {
-            var sql = @"
+            var getAllContactQuery = @"
             SELECT 
                 id AS Id,
                 ext_id AS ExtId,
@@ -39,12 +36,13 @@ namespace Core.Infrastructure.Repository.Contact
             WHERE is_active = true AND is_deleted = false;
         ";
 
-            return await _db.QueryAsync<Contacts>(sql);
+            using var connection = _dapperContext.CreateConnection();
+            return await connection.QueryAsync<Contacts>(getAllContactQuery);
         }
 
-        public async Task<Contacts> GetByIdAsync(Guid extId)
+        public async Task<Contacts> GetContactByExtIdAsync(Guid extId)
         {
-            var sql = @"
+            var getContactbyExtIdQuery = @"
             SELECT 
                 id AS Id,
                 ext_id AS ExtId,
@@ -64,26 +62,26 @@ namespace Core.Infrastructure.Repository.Contact
             FROM core_schema.contact
             WHERE ext_id = @ExtId AND is_active = true AND is_deleted = false;
         ";
-
-            return await _db.QueryFirstOrDefaultAsync<Contacts>(sql, new { ExtId = extId });
+            using var connection = _dapperContext.CreateConnection();
+            return await connection.ExecuteScalarAsync<Contacts>(getContactbyExtIdQuery,extId);
         }
 
-        public async Task<Guid> CreateAsync(Contacts contact)
+        public async Task<Guid> CreateContactAsync(Contacts contact)
         {
-            var sql = @"
+            var createContectQuery = @"
             INSERT INTO core_schema.contact
             (ext_id, ""Contacts name"", ""Title"", ""Company"", ""CR Number"", ""Type"", ""Email"", is_active, is_deleted, screen_id, ""CreatedBy"", created_at, updated_by, updated_at)
             VALUES 
             (@ExtId, @ContactName, @Title, @Company, @CrNumber, @Type, @Email, @IsActive, @IsDeleted, @ScreenId, @CreatedBy, @CreatedAt, @UpdatedBy, @UpdatedAt)
             RETURNING ext_id;
         ";
-
-            return await _db.ExecuteScalarAsync<Guid>(sql, contact);
+            using var connection = _dapperContext.CreateConnection();
+            return await connection.ExecuteScalarAsync<Guid>(createContectQuery,contact);
         }
 
-        public async Task<bool> UpdateAsync(Contacts contact)
+        public async Task<bool> UpdateContactByExtIdAsync(Contacts contact)
         {
-            var sql = @"
+            var updateContactQuery = @"
             UPDATE core_schema.contact SET
                 ""Contacts name"" = @ContactName,
                 ""Title"" = @Title,
@@ -98,22 +96,20 @@ namespace Core.Infrastructure.Repository.Contact
                 updated_at = @UpdatedAt
             WHERE ext_id = @ExtId;
         ";
-
-            var rows = await _db.ExecuteAsync(sql, contact);
-            return rows > 0;
+            using var connection = _dapperContext.CreateConnection();
+            return await connection.ExecuteScalarAsync<bool>(updateContactQuery, contact);
         }
 
-        public async Task<bool> DeleteAsync(Guid extId)
+        public async Task<bool> DeleteContactByExtIdAsync(Guid extId)
         {
-            var sql = @"
+            var deleteContactQuery = @"
             UPDATE core_schema.contact SET
                 is_deleted = true,
                 is_active = false
             WHERE ext_id = @ExtId;
         ";
-
-            var rows = await _db.ExecuteAsync(sql, new { ExtId = extId });
-            return rows > 0;
+            using var connection = _dapperContext.CreateConnection();
+            return await connection.ExecuteScalarAsync<bool>(deleteContactQuery, extId);
         }
     }
 }

@@ -79,7 +79,7 @@ namespace AwalUnitTesting.Controllers.Vendor
                 .ReturnsAsync(expectedResponse);
 
             // Act
-            var result = await _controller.GetByIdVendors(vendorId);
+            var result = await _controller.GetVendorsByExtId(vendorId);
 
             // Assert
             var objectResult = Assert.IsType<ObjectResult>(result);
@@ -93,7 +93,7 @@ namespace AwalUnitTesting.Controllers.Vendor
             _mediatorMock.Setup(m => m.Send(It.IsAny<CreateVendorCommand>(), It.IsAny<CancellationToken>()))
                 .ReturnsAsync(response);
 
-            var result = await _controller.CreateVendor(new CreateVendorCommand());
+            var result = await _controller.CreateVendors(new CreateVendorCommand());
 
             var objectResult = Assert.IsType<ObjectResult>(result);
             Assert.Equal(201, objectResult.StatusCode);
@@ -110,7 +110,7 @@ namespace AwalUnitTesting.Controllers.Vendor
             _mediatorMock.Setup(m => m.Send(command, It.IsAny<CancellationToken>()))
                 .ReturnsAsync(response);
 
-            var result = await _controller.UpdateVendor(command);
+            var result = await _controller.UpdateVendorsByExtId(command);
 
             var objectResult = Assert.IsType<ObjectResult>(result);
             Assert.Equal(200, objectResult.StatusCode);
@@ -139,7 +139,7 @@ namespace AwalUnitTesting.Controllers.Vendor
             _mediatorMock.Setup(m => m.Send(It.IsAny<DeleteVendorCommand>(), It.IsAny<CancellationToken>()))
                 .ReturnsAsync(response);
 
-            var result = await _controller.DeleteVendor(Guid.NewGuid());
+            var result = await _controller.DeleteVendorsByExtId(Guid.NewGuid());
 
             var objectResult = Assert.IsType<ObjectResult>(result);
             Assert.Equal(204, objectResult.StatusCode);

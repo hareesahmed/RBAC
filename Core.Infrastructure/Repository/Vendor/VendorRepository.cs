@@ -45,7 +45,7 @@ namespace Core.Infrastructure.Repository.Vendor
             using var connection = _dapperContext.CreateConnection();
             var json = JsonSerializer.Serialize(vendor, new JsonSerializerOptions
             {
-                PropertyNamingPolicy = null, // preserve PascalCase for DB
+                PropertyNamingPolicy = null,
                 WriteIndented = false
             });
             var insertVendorQuery = "SELECT core_schema.create_vendor(@VendorJson::json);";

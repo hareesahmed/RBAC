@@ -31,7 +31,7 @@ namespace Core.Application.Countries.CommandHandler
                     UpdatedBy = request.UpdatedBy,
                     UpdatedAt = request.UpdatedAt
                 };
-                var result = await _repository.UpdateAsync(entity);
+                var result = await _repository.UpdateCountryByExtIdAsync(entity);
 
                 return new ResponseEntity<bool>
                 {

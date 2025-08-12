@@ -37,7 +37,7 @@ namespace AwalUnitTesting.Controllers.Discount
                 .ReturnsAsync(response);
 
             // Act
-            var result = await _controller.GetDiscountById(extId) as ObjectResult;
+            var result = await _controller.GetDiscountByExtId(extId) as ObjectResult;
 
             // Assert
             Assert.NotNull(result);
@@ -61,7 +61,7 @@ namespace AwalUnitTesting.Controllers.Discount
                 .ReturnsAsync(response);
 
             // Act
-            var result = await _controller.GetAllDiscounts() as ObjectResult;
+            var result = await _controller.GetAllDiscount() as ObjectResult;
 
             // Assert
             Assert.NotNull(result);
@@ -108,7 +108,7 @@ namespace AwalUnitTesting.Controllers.Discount
                 .ReturnsAsync(response);
 
             // Act
-            var result = await _controller.UpdateDiscount(command) as ObjectResult;
+            var result = await _controller.UpdateDiscountByExtId(command) as ObjectResult;
 
             // Assert
             Assert.NotNull(result);
@@ -132,7 +132,7 @@ namespace AwalUnitTesting.Controllers.Discount
                 .ReturnsAsync(response);
 
             // Act
-            var result = await _controller.DeleteDiscount(extId) as ObjectResult;
+            var result = await _controller.DeleteDiscountByExtId(extId) as ObjectResult;
 
             // Assert
             Assert.NotNull(result);

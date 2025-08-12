@@ -23,7 +23,7 @@ namespace Core.Application.Cities.CommandHandler
         {
             try
             {
-                var result = await _repository.DeleteAsync(request.ExtId);
+                var result = await _repository.DeleteCityByExtIdAsync(request.ExtId);
 
                 return new ResponseEntity<bool>
                 {

@@ -18,7 +18,7 @@ namespace Core.Application.Currencies.QueryHandler
 
         public async Task<ResponseEntity<Currency>> Handle(GetCurrencyByExtIdQuery request, CancellationToken cancellationToken)
         {
-            var data = await _repository.GetByExtIdAsync(request.ExtId);
+            var data = await _repository.GetCurrencyByExtIdAsync(request.ExtId);
             if (data == null)
             {
                 return new ResponseEntity<Currency> 

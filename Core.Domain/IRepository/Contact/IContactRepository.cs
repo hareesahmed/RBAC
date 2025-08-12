@@ -10,10 +10,10 @@ namespace Core.Domain.IRepository.Contact
 {
     public interface IContactRepository
     {
-        Task<IEnumerable<Contacts>> GetAllAsync();
-        Task<Contacts> GetByIdAsync(Guid extId);
-        Task<Guid> CreateAsync(Contacts businessType);
-        Task<bool> UpdateAsync(Contacts businessType);
-        Task<bool> DeleteAsync(Guid extId);
+        Task<IEnumerable<Contacts>> GetAllContactAsync();
+        Task<Contacts> GetContactByExtIdAsync(Guid extId);
+        Task<Guid> CreateContactAsync(Contacts businessType);
+        Task<bool> UpdateContactByExtIdAsync(Contacts businessType);
+        Task<bool> DeleteContactByExtIdAsync(Guid extId);
     }
 }

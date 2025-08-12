@@ -23,7 +23,7 @@ namespace Core.Application.Customer.CommandHandler
         {
             try
             {
-                var success = await _repository.DeleteCustomerAsync(request.ExtId);
+                var success = await _repository.DeleteCustomerByExtIdAsync(request.ExtId);
 
                 return new ResponseEntity<bool>
                 {

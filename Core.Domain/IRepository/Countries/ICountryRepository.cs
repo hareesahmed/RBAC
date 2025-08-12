@@ -10,10 +10,10 @@ namespace Core.Domain.IRepository.Countries
 {
     public interface ICountryRepository
     {
-        Task<IEnumerable<Country>> GetAllAsync();
-        Task<Country> GetByExtIdAsync(Guid extId);
-        Task<Guid> CreateAsync(Country country);
-        Task<bool> UpdateAsync(Country country);
-        Task<bool> DeleteAsync(Guid extId);
+        Task<IEnumerable<Country>> GetAllCountryAsync();
+        Task<Country> GetCountryByExtIdAsync(Guid extId);
+        Task<Guid> CreateCountryAsync(Country country);
+        Task<bool> UpdateCountryByExtIdAsync(Country country);
+        Task<bool> DeleteCountryByExtIdAsync(Guid extId);
     }
 }

@@ -32,7 +32,7 @@ namespace Core.Application.Currencies.CommandHandler
                     UpdatedBy = request.UpdatedBy,
                     UpdatedAt = DateTime.UtcNow
                 };
-                var success = await _repository.UpdateAsync(entity);
+                var success = await _repository.UpdateCurrencyByExtIdAsync(entity);
                 return new ResponseEntity<bool>
                 {
                     Result = success,

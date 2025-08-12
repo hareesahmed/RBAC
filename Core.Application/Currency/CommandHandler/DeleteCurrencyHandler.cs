@@ -19,7 +19,7 @@ namespace Core.Application.Currencies.CommandHandler
         {
             try
             {
-                var success = await _repository.DeleteAsync(request.ExtId);
+                var success = await _repository.DeleteCurrencyAsync(request.ExtId);
                 return new ResponseEntity<bool>
                 {
                     Result = success,

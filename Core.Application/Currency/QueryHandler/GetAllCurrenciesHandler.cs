@@ -16,7 +16,7 @@ namespace Core.Application.Currencies.QueryHandler
             var response = new ResponseEntity<IEnumerable<Currency>>();
             try
             {
-                var data = await _repository.GetAllAsync();
+                var data = await _repository.GetAllCurrencyAsync();
                 response.Result = data;
                 response.StatusCode = 200;
                 response.Success = true;

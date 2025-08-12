@@ -19,7 +19,7 @@ namespace Core.Application.Countries.QueryHandler
             var response = new ResponseEntity<Country>();
             try
             {
-                var data = await _repository.GetByExtIdAsync(request.extId);
+                var data = await _repository.GetCountryByExtIdAsync(request.extId);
 
                 if (data == null)
                     throw new Exception("Country not found");

@@ -18,7 +18,7 @@ namespace Core.Application.Contact.QueryHandler
         {
             try
             {
-                var data = await _repository.GetAllAsync();
+                var data = await _repository.GetAllContactAsync();
 
                 return new ResponseEntity<IEnumerable<Contacts>>
                 {

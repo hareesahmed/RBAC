@@ -43,7 +43,7 @@ namespace Core.Application.Customer.CommandHandler
                     UpdatedAt = DateTime.UtcNow
                 };
 
-                var success = await _repository.UpdateCustomerAsync(entity);
+                var success = await _repository.UpdateCustomerByExtIdAsync(entity);
 
                 return new ResponseEntity<bool>
                 {

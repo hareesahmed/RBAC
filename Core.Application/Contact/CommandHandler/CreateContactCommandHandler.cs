@@ -33,7 +33,7 @@ namespace Core.Application.Contact.CommandHandler
                     UpdatedAt = request.UpdatedAt,
                     IsActive=true
                 };
-                var id = await _repository.CreateAsync(entity);
+                var id = await _repository.CreateContactAsync(entity);
 
                 return new ResponseEntity<Guid>
                 {

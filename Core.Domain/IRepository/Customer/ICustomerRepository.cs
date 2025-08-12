@@ -10,9 +10,9 @@ namespace Core.Domain.IRepository.Customer
     public interface ICustomerRepository
     {
         Task<int> CreateCustomerAsync(Customers customer);
-        Task<Customers> GetCustomerByIdAsync(Guid extId);
+        Task<Customers> GetCustomerByExtIdAsync(Guid extId);
         Task<IEnumerable<Customers>> GetAllCustomersAsync();
-        Task<bool> UpdateCustomerAsync(Customers customer);
-        Task<bool> DeleteCustomerAsync(Guid extId);
+        Task<bool> UpdateCustomerByExtIdAsync(Customers customer);
+        Task<bool> DeleteCustomerByExtIdAsync(Guid extId);
     }
 }

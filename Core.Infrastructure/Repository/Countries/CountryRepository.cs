@@ -1,29 +1,21 @@
 ﻿using Core.Domain.IRepository.Countries;
-using Core.Domain.Models.Common;
 using Core.Domain.Models.Entity;
+using Core.Infrastructure.DbConnection;
 using Dapper;
-using System;
-using System.Collections.Generic;
-using System.Data;
-using System.Linq;
-using System.Net;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Core.Infrastructure.Repository.Countries
 {
     public class CountryRepository : ICountryRepository
     {
-        private readonly IDbConnection _db;
-
-        public CountryRepository(IDbConnection db)
+        private readonly DapperContext _dapperContext;
+        public CountryRepository(DapperContext dapperContext)
         {
-            _db = db;
+            _dapperContext = dapperContext;
         }
 
-        public async Task<IEnumerable<Country>> GetAllAsync()
+        public async Task<IEnumerable<Country>> GetAllCountryAsync()
         {
-            var sql = @"
+            var getAllCountryQuery = @"
                 SELECT 
                     id AS Id,
                     ext_id AS ExtId,
@@ -42,13 +34,13 @@ namespace Core.Infrastructure.Repository.Countries
                 FROM core_schema.country
                 WHERE is_deleted = false;
             ";
-
-            return await _db.QueryAsync<Country>(sql);
+            using var connection = _dapperContext.CreateConnection();
+            return await connection.QueryAsync<Country>(getAllCountryQuery);
         }
 
-        public async Task<Country> GetByExtIdAsync(Guid extId)
+        public async Task<Country> GetCountryByExtIdAsync(Guid extId)
         {
-            var sql = @"
+            var getCountryByExtIdQuery = @"
         SELECT 
             id AS Id,
             ext_id AS ExtId,
@@ -62,21 +54,18 @@ namespace Core.Infrastructure.Repository.Countries
             is_deleted AS IsDeleted,
             ""CreatedBy"",
             created_at AS CreatedAt,
-            updated_by AS UpdatedBy,
+            updated_by AS UpdatedBy, 
             updated_at AS UpdatedAt
         FROM core_schema.country
         WHERE ext_id = @ExtId AND is_deleted = false;
     ";
-
-            return await _db.QueryFirstOrDefaultAsync<Country>(sql, new { ExtId = extId });
+            using var connection = _dapperContext.CreateConnection();
+            return await connection.ExecuteScalarAsync<Country>(getCountryByExtIdQuery, extId);
         }
 
-        public async Task<Guid> CreateAsync(Country country)
+        public async Task<Guid> CreateCountryAsync(Country country)
         {
-            if (country.ExtId == Guid.Empty)
-                country.ExtId = Guid.NewGuid();
-
-            var sql = @"
+            var createCountryQuery = @"
         INSERT INTO core_schema.country
         (ext_id, country_id, dialing_code, currency_code, is_active, timezone_region, locale_code, screen_id,
          is_deleted, ""CreatedBy"", created_at, updated_by, updated_at)
@@ -86,12 +75,13 @@ namespace Core.Infrastructure.Repository.Countries
         RETURNING ext_id;
     ";
 
-            return await _db.ExecuteScalarAsync<Guid>(sql, country);
+            using var connection = _dapperContext.CreateConnection();
+            return await connection.ExecuteScalarAsync<Guid>(createCountryQuery, country);
         }
 
-        public async Task<bool> UpdateAsync(Country country)
+        public async Task<bool> UpdateCountryByExtIdAsync(Country country)
         {
-            var sql = @"
+            var updateCountryQuery = @"
         UPDATE core_schema.country SET
             country_id = @CountryId,
             dialing_code = @DialingCode,
@@ -104,23 +94,21 @@ namespace Core.Infrastructure.Repository.Countries
             updated_at = @UpdatedAt
         WHERE ext_id = @ExtId AND is_deleted = false;
     ";
-
-            var rows = await _db.ExecuteAsync(sql, country);
-            return rows > 0;
+            using var connection = _dapperContext.CreateConnection();
+            return await connection.ExecuteScalarAsync<bool>(updateCountryQuery, country);
         }
 
-        public async Task<bool> DeleteAsync(Guid extId)
+        public async Task<bool> DeleteCountryByExtIdAsync(Guid extId)
         {
-            var sql = @"
+            var deleteCountryQuery = @"
         UPDATE core_schema.country
         SET is_deleted = true,
             is_active = false,
             updated_at = @UpdatedAt
         WHERE ext_id = @ExtId;
-    ";
-
-            var rows = await _db.ExecuteAsync(sql, new { ExtId = extId, UpdatedAt = DateTime.UtcNow });
-            return rows > 0;
+            ";
+            using var connection = _dapperContext.CreateConnection();
+            return await connection.ExecuteScalarAsync<bool>(deleteCountryQuery, extId);
         }
     }
 }

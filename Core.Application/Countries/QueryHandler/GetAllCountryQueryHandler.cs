@@ -18,7 +18,7 @@ namespace Core.Application.Countries.QueryHandler
         {
             try
             {
-                var data = await _repository.GetAllAsync();
+                var data = await _repository.GetAllCountryAsync();
 
                 return new ResponseEntity<IEnumerable<Country>>
                 {
