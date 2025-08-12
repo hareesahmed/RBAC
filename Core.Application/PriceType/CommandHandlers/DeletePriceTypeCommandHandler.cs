@@ -23,7 +23,7 @@ namespace Core.Application.PriceType.CommandHandlers
         {
             try
             {
-                var result = await _repository.DeletePriceTypeAsync(request.ExtId);
+                var result = await _repository.DeletePriceTypeByExtIdAsync(request.ExtId);
 
                 return new ResponseEntity<bool>
                 {

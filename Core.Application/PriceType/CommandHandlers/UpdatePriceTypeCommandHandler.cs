@@ -40,7 +40,7 @@ namespace Core.Application.PriceType.CommandHandlers
                     UpdatedAt = DateTime.UtcNow
                 };
 
-                var result = await _repository.UpdatePriceTypeAsync(priceType);
+                var result = await _repository.UpdatePriceTypeByExtIdAsync(priceType);
 
                 return new ResponseEntity<bool>
                 {

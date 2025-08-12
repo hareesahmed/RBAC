@@ -10,9 +10,9 @@ namespace Core.Domain.IRepository.PriceType
     public interface IPriceTypeRepository
     {
         Task<int> CreatePriceTypeAsync(PriceTypes priceType);
-        Task<PriceTypes> GetPriceTypeByIdAsync(Guid extId);
+        Task<PriceTypes> GetPriceTypeByExtIdAsync(Guid extId);
         Task<IEnumerable<PriceTypes>> GetAllPriceTypesAsync();
-        Task<bool> UpdatePriceTypeAsync(PriceTypes priceType);
-        Task<bool> DeletePriceTypeAsync(Guid extId);
+        Task<bool> UpdatePriceTypeByExtIdAsync(PriceTypes priceType);
+        Task<bool> DeletePriceTypeByExtIdAsync(Guid extId);
     }
 }

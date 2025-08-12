@@ -10,10 +10,10 @@ namespace Core.Domain.IRepository.ShipmentMode
     public interface IShipmentModeRepository
     {
         Task<IEnumerable<ShipmentModes>> GetAllShipmentModeAsync();
-        Task<ShipmentModes> GetByIdShipmentModeAsync(Guid extId);
+        Task<ShipmentModes> GetShipmentModeByExtIdAsync(Guid extId);
         Task<int> CreateShipmentModeAsync(ShipmentModes mode);
-        Task<bool> UpdateShipmentModeAsync(ShipmentModes mode);
-        Task<bool> DeleteShipmentModeAsync(Guid extId);
+        Task<bool> UpdateShipmentModeByExtIdAsync(ShipmentModes mode);
+        Task<bool> DeleteShipmentModeByExtIdAsync(Guid extId);
     }
 
 }

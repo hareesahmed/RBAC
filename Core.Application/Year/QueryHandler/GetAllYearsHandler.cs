@@ -21,7 +21,7 @@ namespace Core.Application.Years.QueryHandler
             var response = new ResponseEntity<IEnumerable<Year>>();
             try
             {
-                var data = await _repository.GetAllAsync();
+                var data = await _repository.GetAllYearAsync();
                 response.Result = data;
                 response.StatusCode = 200;
                 response.Success = true;

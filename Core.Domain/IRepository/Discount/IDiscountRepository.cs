@@ -10,9 +10,9 @@ namespace Core.Domain.IRepository.Discount
     public interface IDiscountRepository
     {
         Task<int> CreateDiscountAsync(Discounts discount);
-        Task<Discounts> GetDiscountByIdAsync(Guid extId);
+        Task<Discounts> GetDiscountByExtIdAsync(Guid extId);
         Task<IEnumerable<Discounts>> GetAllDiscountsAsync();
-        Task<bool> UpdateDiscountAsync(Discounts discount);
-        Task<bool> DeleteDiscountAsync(Guid extId);
+        Task<bool> UpdateDiscountByExtIdAsync(Discounts discount);
+        Task<bool> DeleteDiscountByExtIdAsync(Guid extId);
     }
 }

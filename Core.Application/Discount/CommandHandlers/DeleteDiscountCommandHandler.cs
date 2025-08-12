@@ -23,7 +23,7 @@ namespace Core.Application.Discount.CommandHandlers
         {
             try
             {
-                var result = await _repository.DeleteDiscountAsync(request.ExtId);
+                var result = await _repository.DeleteDiscountByExtIdAsync(request.ExtId);
 
                 return new ResponseEntity<bool>
                 {

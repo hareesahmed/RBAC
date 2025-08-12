@@ -14,7 +14,7 @@ namespace Core.Application.Years.CommandHandler
         {
             try
             {
-                var success = await _repository.DeleteAsync(request.ExtId);
+                var success = await _repository.DeleteYearByExtIdAsync(request.ExtId);
                 return new ResponseEntity<bool>
                 {
                     Result = success,

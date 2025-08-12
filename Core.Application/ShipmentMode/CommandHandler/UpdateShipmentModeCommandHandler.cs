@@ -37,7 +37,7 @@ namespace Core.Application.ShipmentMode.CommandHandler
                     UpdatedAt = DateTime.UtcNow
                 };
 
-                var result = await _repository.UpdateShipmentModeAsync(entity);
+                var result = await _repository.UpdateShipmentModeByExtIdAsync(entity);
 
                 return new ResponseEntity<bool>
                 {

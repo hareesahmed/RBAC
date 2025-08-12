@@ -24,7 +24,7 @@ namespace Core.Application.Discount.QueryHandlers
         {
             try
             {
-                var discount = await _repository.GetDiscountByIdAsync(request.ExtId);
+                var discount = await _repository.GetDiscountByExtIdAsync(request.ExtId);
 
                 if (discount == null)
                 {

@@ -39,7 +39,7 @@ namespace Core.Application.Years.CommandHandler
                     CreatedAt = DateTime.UtcNow,
                     UpdatedAt = DateTime.UtcNow
                 };
-                var id = await _repository.CreateAsync(entity);
+                var id = await _repository.CreateYearAsync(entity);
                 return new ResponseEntity<Guid>
                 {
                     Result = id,

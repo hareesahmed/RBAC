@@ -24,7 +24,7 @@ namespace Core.Application.PriceType.QueryHandlers
         {
             try
             {
-                var priceType = await _repository.GetPriceTypeByIdAsync(request.ExtId);
+                var priceType = await _repository.GetPriceTypeByExtIdAsync(request.ExtId);
 
                 if (priceType == null)
                 {

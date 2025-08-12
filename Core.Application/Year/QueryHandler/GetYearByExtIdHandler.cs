@@ -20,7 +20,7 @@ namespace Core.Application.Years.QueryHandler
 
         public async Task<ResponseEntity<Year>> Handle(GetYearByExtIdQuery request, CancellationToken cancellationToken)
         {
-            var data = await _repository.GetByExtIdAsync(request.ExtId);
+            var data = await _repository.GetYearByExtIdAsync(request.ExtId);
             if (data == null)
             {
                 return new ResponseEntity<Year>

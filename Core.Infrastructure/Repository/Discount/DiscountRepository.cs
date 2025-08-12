@@ -2,26 +2,20 @@
 using Core.Domain.Models.Entity;
 using Core.Infrastructure.DbConnection;
 using Dapper;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Core.Infrastructure.Repository.Discount
 {
     public class DiscountRepository : IDiscountRepository
     {
-        private readonly DapperContext _context;
-
-        public DiscountRepository(DapperContext context)
+        private readonly DapperContext _dapperContext;
+        public DiscountRepository(DapperContext dapperContext)
         {
-            _context = context;
+            _dapperContext = dapperContext;
         }
 
         public async Task<int> CreateDiscountAsync(Discounts discount)
         {
-            const string sql = @"
+            const string insertDiscountQuery = @"
             INSERT INTO core_schema.discount (
                 ext_id, ""Customer_id"", ""Product_id"", ""Group"", ""Company"",
                ""Cash"", ""Credit Discount %"", ""Less By %"", ""Rs (Qty)"",
@@ -39,13 +33,13 @@ namespace Core.Infrastructure.Repository.Discount
             RETURNING id;
         ";
 
-            using var connection = _context.CreateConnection();
-            return await connection.ExecuteScalarAsync<int>(sql, discount);
+            using var connection = _dapperContext.CreateConnection();
+            return await connection.ExecuteScalarAsync<int>(insertDiscountQuery, discount);
         }
 
-        public async Task<Discounts> GetDiscountByIdAsync(Guid extId)
+        public async Task<Discounts> GetDiscountByExtIdAsync(Guid extId)
         {
-            const string sql = @"
+            const string getDiscountByExtIdQuery = @"
             SELECT 
                 id AS Id, ext_id AS ExtId, ""Customer_id"" AS CustomerId, ""Product_id"" AS ProductId,
                 ""Group"" AS ""Group"", ""Company"" AS Company, ""Cash"" AS Cash,
@@ -60,13 +54,13 @@ namespace Core.Infrastructure.Repository.Discount
             WHERE ext_id = @ExtId AND is_deleted = FALSE AND is_active = TRUE;
         ";
 
-            using var connection = _context.CreateConnection();
-            return await connection.QueryFirstOrDefaultAsync<Discounts>(sql, new { ExtId = extId });
+            using var connection = _dapperContext.CreateConnection();
+            return await connection.QueryFirstOrDefaultAsync<Discounts>(getDiscountByExtIdQuery, new { ExtId = extId });
         }
 
         public async Task<IEnumerable<Discounts>> GetAllDiscountsAsync()
         {
-            const string sql = @"
+            const string getAllDiscountQuery = @"
             SELECT 
                 id AS Id, ext_id AS ExtId, ""Customer_id"" AS CustomerId, ""Product_id"" AS ProductId,
                 ""Group"" AS Group, ""Company"" AS Company, ""Cash"" AS Cash,
@@ -81,13 +75,13 @@ namespace Core.Infrastructure.Repository.Discount
             WHERE is_deleted = FALSE AND is_active = TRUE;
         ";
 
-            using var connection = _context.CreateConnection();
-            return await connection.QueryAsync<Discounts>(sql);
+            using var connection = _dapperContext.CreateConnection();
+            return await connection.QueryAsync<Discounts>(getAllDiscountQuery);
         }
 
-        public async Task<bool> UpdateDiscountAsync(Discounts discount)
+        public async Task<bool> UpdateDiscountByExtIdAsync(Discounts discount)
         {
-            const string sql = @"
+            const string updateDiscountQuery = @"
             UPDATE core_schema.discount SET
                 ""Customer_id"" = @CustomerId,
                  ""Product_id"" = @ProductId,
@@ -108,18 +102,16 @@ namespace Core.Infrastructure.Repository.Discount
                 updated_at = @UpdatedAt
             WHERE ext_id = @ExtId;
         ";
-
-            using var connection = _context.CreateConnection();
-            var result = await connection.ExecuteAsync(sql, discount);
+            using var connection = _dapperContext.CreateConnection();
+            var result = await connection.ExecuteAsync(updateDiscountQuery, discount);
             return result > 0;
         }
 
-        public async Task<bool> DeleteDiscountAsync(Guid extId)
+        public async Task<bool> DeleteDiscountByExtIdAsync(Guid extId)
         {
-            const string sql = "UPDATE core_schema.discount SET is_deleted = TRUE WHERE ext_id = @ExtId";
-
-            using var connection = _context.CreateConnection();
-            var result = await connection.ExecuteAsync(sql, new { ExtId = extId });
+            const string deleteDiscountQuery = "UPDATE core_schema.discount SET is_deleted = TRUE WHERE ext_id = @ExtId";
+            using var connection = _dapperContext.CreateConnection();
+            var result = await connection.ExecuteAsync(deleteDiscountQuery, new { ExtId = extId });
             return result > 0;
         }
     }

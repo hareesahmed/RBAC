@@ -1,36 +1,38 @@
 ﻿using Core.Domain.Models.Entity;
+using Core.Infrastructure.DbConnection;
 using Core.Infrastructure.IRepository.Years;
 using Dapper;
-using System.Data;
 
 namespace Core.Infrastructure.Repository.Years
 {
     public class YearRepository : IYearRepository
     {
-        private readonly IDbConnection _db;
-
-        public YearRepository(IDbConnection db)
+        private readonly DapperContext _dapperContext;
+        public YearRepository(DapperContext dapperContext)
         {
-            _db = db;
+            _dapperContext = dapperContext;
         }
 
-        public async Task<IEnumerable<Year>> GetAllAsync()
+        public async Task<IEnumerable<Year>> GetAllYearAsync()
         {
-            var sql = @"SELECT id,ext_id as ExtId, year_number as YearNumber, start_date as StartDate, end_date as EndDate, year_type as YearType, status, 
+            using var connection = _dapperContext.CreateConnection();
+            var getAllYear = @"SELECT id,ext_id as ExtId, year_number as YearNumber, start_date as StartDate, end_date as EndDate, year_type as YearType, status, 
                 is_current_year as IsCurrentYear FROM core_schema.year WHERE is_deleted = false";
-            return await _db.QueryAsync<Year>(sql);
+            return await connection.QueryAsync<Year>(getAllYear);
         }
 
-        public async Task<Year?> GetByExtIdAsync(Guid extId)
+        public async Task<Year?> GetYearByExtIdAsync(Guid extId)
         {
-            var sql = @"SELECT id,ext_id as ExtId, year_number as YearNumber, start_date as StartDate, end_date as EndDate, year_type as YearType, status, 
+            using var connection = _dapperContext.CreateConnection();
+            var getYearByExtIdQuery = @"SELECT id as Id,ext_id as ExtId, year_number as YearNumber, start_date as StartDate, end_date as EndDate, year_type as YearType, status, 
                 is_current_year as IsCurrentYear FROM core_schema.year WHERE ext_id = @ExtId AND is_deleted = false";
-            return await _db.QueryFirstOrDefaultAsync<Year>(sql, new { ExtId = extId });
+            return await connection.QueryFirstOrDefaultAsync<Year>(getYearByExtIdQuery, new { ExtId = extId });
         }
 
-        public async Task<Guid> CreateAsync(Year year)
+        public async Task<Guid> CreateYearAsync(Year year)
         {
-            var sql = @"
+            using var connection = _dapperContext.CreateConnection();
+            var insertYearQuery = @"
             INSERT INTO core_schema.year (
                 ext_id, year_number, start_date, end_date, year_type, status, 
                 is_current_year, is_active, screen_id, is_deleted,
@@ -43,16 +45,13 @@ namespace Core.Infrastructure.Repository.Years
             )
             RETURNING ext_id;
             ";
-
-            year.ExtId = Guid.NewGuid();
-            year.CreatedAt = DateTime.UtcNow;
-            year.UpdatedAt = DateTime.UtcNow;
-            return await _db.ExecuteScalarAsync<Guid>(sql, year);
+            return await connection.ExecuteScalarAsync<Guid>(insertYearQuery, year);
         }
 
-        public async Task<bool> UpdateAsync(Year year)
+        public async Task<bool> UpdateYearByExtIdAsync(Year year)
         {
-            var sql = @"
+            using var connection = _dapperContext.CreateConnection();
+            var updateYearQuery = @"
             UPDATE core_schema.year SET
                 year_number = @YearNumber,
                 start_date = @StartDate,
@@ -66,25 +65,22 @@ namespace Core.Infrastructure.Repository.Years
                 updated_at = @UpdatedAt
             WHERE ext_id = @ExtId AND is_deleted = false;
         ";
-
-            year.UpdatedAt = DateTime.UtcNow;
-
-            var rows = await _db.ExecuteAsync(sql, year);
-            return rows > 0;
+            var result = await connection.ExecuteAsync(updateYearQuery, year);
+            return result > 0;
         }
 
-        public async Task<bool> DeleteAsync(Guid extId)
+        public async Task<bool> DeleteYearByExtIdAsync(Guid extId)
         {
-            var sql = @"
+            using var connection = _dapperContext.CreateConnection();
+            var deleteYearQuery = @"
             UPDATE core_schema.year SET 
                 is_deleted = true,
                 is_active=false,
-                updated_at = @UpdatedAt
+                updated_at =Now()
             WHERE ext_id = @ExtId;
             ";
-
-            var rows = await _db.ExecuteAsync(sql, new { ExtId = extId, UpdatedAt = DateTime.UtcNow });
-            return rows > 0;
+            var result = await connection.ExecuteAsync(deleteYearQuery, new { ExtId = extId});
+            return result > 0;
         }
     }
 }

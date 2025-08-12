@@ -23,7 +23,7 @@ namespace Core.Application.ShipmentMode.CommandHandler
         {
             try
             {
-                var result = await _repository.DeleteShipmentModeAsync(request.ExtId);
+                var result = await _repository.DeleteShipmentModeByExtIdAsync(request.ExtId);
 
                 return new ResponseEntity<bool>
                 {

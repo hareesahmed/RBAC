@@ -23,7 +23,7 @@ namespace Core.Application.ShipmentMode.QueryHandler
         {
             try
             {
-                var result = await _repository.GetByIdShipmentModeAsync(request.ExtId);
+                var result = await _repository.GetShipmentModeByExtIdAsync(request.ExtId);
 
                 if (result == null)
                 {

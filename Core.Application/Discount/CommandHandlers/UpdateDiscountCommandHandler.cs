@@ -46,7 +46,7 @@ namespace Core.Application.Discount.CommandHandlers
                     UpdatedAt = DateTime.UtcNow
                 };
 
-                var result = await _repository.UpdateDiscountAsync(discount);
+                var result = await _repository.UpdateDiscountByExtIdAsync(discount);
 
                 return new ResponseEntity<bool>
                 {
