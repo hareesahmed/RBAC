@@ -8,7 +8,6 @@ namespace Core.API.Controllers
 {
     [ApiController]
     [Route("api/v1/customer")]
-    [Tags("Customer")]
     public class CustomerController : ControllerBase
     {
         private readonly IMediator _mediator;

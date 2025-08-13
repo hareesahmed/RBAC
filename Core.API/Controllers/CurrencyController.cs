@@ -9,7 +9,6 @@ namespace Core.API.Controllers
 {
     [ApiController]  
     [Route("api/v1/currency")]
-    [Tags("Currency")]
     public class CurrencyController : ControllerBase
     {
         private readonly IMediator _mediator;

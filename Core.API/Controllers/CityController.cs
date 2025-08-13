@@ -9,7 +9,6 @@ namespace Core.API.Controllers
 {
     [ApiController]
     [Route("api/v1/city")]
-    [Tags("City")]
     public class CityController : ControllerBase
     {
         private readonly IMediator _mediator;

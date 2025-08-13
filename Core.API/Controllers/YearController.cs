@@ -9,7 +9,6 @@ namespace Core.API.Controllers
 {
     [ApiController]
     [Route("api/v1/year")]
-    [Tags("Year")]
     public class YearController : ControllerBase
     {
         private readonly IMediator _mediator;

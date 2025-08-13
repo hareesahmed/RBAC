@@ -8,7 +8,6 @@ namespace Core.API.Controllers
  
     [Route("api/v1/discount")]
     [ApiController]
-    [Tags("Discount")]
     public class DiscountController : ControllerBase
     {
         private readonly IMediator _mediator;

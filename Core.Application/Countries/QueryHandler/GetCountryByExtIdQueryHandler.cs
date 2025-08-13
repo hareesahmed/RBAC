@@ -4,7 +4,6 @@ using Core.Domain.Models.Common;
 using Core.Domain.Models.Entity;
 using MediatR;
 using Microsoft.AspNetCore.Http;
-using System.Security.AccessControl;
 
 namespace Core.Application.Countries.QueryHandler
 {
