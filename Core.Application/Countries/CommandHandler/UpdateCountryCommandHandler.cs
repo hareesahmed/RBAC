@@ -3,16 +3,16 @@ using Core.Domain.IRepository.Countries;
 using Core.Domain.Models.Common;
 using Core.Domain.Models.Entity;
 using MediatR;
+using Microsoft.AspNetCore.Http;
 
 namespace Core.Application.Countries.CommandHandler
 {
     public class UpdateCountryCommandHandler : IRequestHandler<UpdateCountryCommand, ResponseEntity<bool>>
     {
-        private readonly ICountryRepository _repository;
-
-        public UpdateCountryCommandHandler(ICountryRepository repository)
+        private readonly ICountryRepository _countryRepository;
+        public UpdateCountryCommandHandler(ICountryRepository countryRepository)
         {
-            _repository = repository;
+            _countryRepository = countryRepository;
         }
         public async Task<ResponseEntity<bool>> Handle(UpdateCountryCommand request, CancellationToken cancellationToken)
         {
@@ -29,14 +29,13 @@ namespace Core.Application.Countries.CommandHandler
                     LocaleCode = request.LocaleCode,
                     ScreenId = request.ScreenId,
                     UpdatedBy = request.UpdatedBy,
-                    UpdatedAt = request.UpdatedAt
+                    UpdatedAt=DateTime.UtcNow,
                 };
-                var result = await _repository.UpdateCountryByExtIdAsync(entity);
-
+                var result = await _countryRepository.UpdateCountryByExtIdAsync(entity);
                 return new ResponseEntity<bool>
                 {
                     Result = result,
-                    StatusCode = result ? 200 : 404,
+                    StatusCode = result ? StatusCodes.Status200OK : StatusCodes.Status404NotFound,
                     Success = result,
                     Message = result ? "Country updated successfully" : "Country not found"
                 };
@@ -45,7 +44,7 @@ namespace Core.Application.Countries.CommandHandler
             {
                 return new ResponseEntity<bool>
                 {
-                    StatusCode = 500,
+                    StatusCode = StatusCodes.Status500InternalServerError,
                     Success = false,
                     Message = $"Error updating Country: {ex.Message}"
                 };

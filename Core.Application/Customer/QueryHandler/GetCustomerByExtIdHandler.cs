@@ -3,33 +3,27 @@ using Core.Domain.IRepository.Customer;
 using Core.Domain.Models.Common;
 using Core.Domain.Models.Entity;
 using MediatR;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using Microsoft.AspNetCore.Http;
 
 namespace Core.Application.Customer.QueryHandler
 {
-    public class GetCustomerByIdHandler : IRequestHandler<GetCustomerByIdQuery, ResponseEntity<Customers>>
+    public class GetCustomerByExtIdHandler : IRequestHandler<GetCustomerByIdQuery, ResponseEntity<Customers>>
     {
-        private readonly ICustomerRepository _repository;
-
-        public GetCustomerByIdHandler(ICustomerRepository repository)
+        private readonly ICustomerRepository _customerRepository;
+        public GetCustomerByExtIdHandler(ICustomerRepository customerRepository)
         {
-            _repository = repository;
+            _customerRepository = customerRepository;
         }
 
         public async Task<ResponseEntity<Customers>> Handle(GetCustomerByIdQuery request, CancellationToken cancellationToken)
         {
             try
             {
-                var customer = await _repository.GetCustomerByExtIdAsync(request.ExtId);
-
+                var customer = await _customerRepository.GetCustomerByExtIdAsync(request.ExtId);
                 return new ResponseEntity<Customers>
                 {
                     Result = customer,
-                    StatusCode = customer != null ? 200 : 404,
+                    StatusCode = customer != null ? StatusCodes.Status200OK : StatusCodes.Status404NotFound,
                     Success = customer != null,
                     Message = customer != null ? "Customer found." : "Customer not found."
                 };
@@ -39,7 +33,7 @@ namespace Core.Application.Customer.QueryHandler
                 return new ResponseEntity<Customers>
                 {
                     Result = null,
-                    StatusCode = 500,
+                    StatusCode = StatusCodes.Status500InternalServerError,
                     Success = false,
                     Message = $"Error fetching customer: {ex.Message}"
                 };

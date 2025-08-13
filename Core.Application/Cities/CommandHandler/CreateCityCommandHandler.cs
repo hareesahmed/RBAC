@@ -3,21 +3,16 @@ using Core.Domain.IRepository.Cities;
 using Core.Domain.Models.Common;
 using Core.Domain.Models.Entity;
 using MediatR;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using Microsoft.AspNetCore.Http;
 
 namespace Core.Application.Cities.CommandHandler
 {
     public class CreateCityCommandHandler : IRequestHandler<CreateCityCommand, ResponseEntity<Guid>>
     {
-        private readonly ICityRepository _repository;
-
-        public CreateCityCommandHandler(ICityRepository repository)
+        private readonly ICityRepository _cityRepository;
+        public CreateCityCommandHandler(ICityRepository cityRepository)
         {
-            _repository = repository;
+            _cityRepository = cityRepository;
         }
 
         public async Task<ResponseEntity<Guid>> Handle(CreateCityCommand request, CancellationToken cancellationToken)
@@ -34,19 +29,15 @@ namespace Core.Application.Cities.CommandHandler
                     AdditionalCity2 = request.AdditionalCity2,
                     ScreenId = request.ScreenId,
                     CreatedBy = request.CreatedBy,
-                    CreatedAt = request.CreatedAt,
-                    UpdatedAt = request.UpdatedAt,
                     UpdatedBy = request.UpdatedBy,
                     IsActive = true,
                     IsDeleted = false
                 };
-
-                var id = await _repository.CreateCityAsync(city);
-
+                var id = await _cityRepository.CreateCityAsync(city);
                 return new ResponseEntity<Guid>
                 {
                     Result = id,
-                    StatusCode = 201,
+                    StatusCode = StatusCodes.Status201Created,
                     Success = true,
                     Message = "City created successfully"
                 };
@@ -56,7 +47,7 @@ namespace Core.Application.Cities.CommandHandler
                 return new ResponseEntity<Guid>
                 {
                     Result = Guid.Empty,
-                    StatusCode = 500,
+                    StatusCode = StatusCodes.Status500InternalServerError,
                     Success = false,
                     Message = $"Error creating City: {ex.Message}"
                 };

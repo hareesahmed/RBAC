@@ -3,21 +3,16 @@ using Core.Domain.IRepository.Customer;
 using Core.Domain.Models.Common;
 using Core.Domain.Models.Entity;
 using MediatR;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using Microsoft.AspNetCore.Http;
 
 namespace Core.Application.Customer.CommandHandler
 {
     public class UpdateCustomerCommandHandler : IRequestHandler<UpdateCustomerCommand, ResponseEntity<bool>>
     {
-        private readonly ICustomerRepository _repository;
-
-        public UpdateCustomerCommandHandler(ICustomerRepository repository)
+        private readonly ICustomerRepository _customerRepository;
+        public UpdateCustomerCommandHandler(ICustomerRepository customerRepository)
         {
-            _repository = repository;
+            _customerRepository = customerRepository;
         }
 
         public async Task<ResponseEntity<bool>> Handle(UpdateCustomerCommand request, CancellationToken cancellationToken)
@@ -42,13 +37,11 @@ namespace Core.Application.Customer.CommandHandler
                     UpdatedBy = request.UpdatedBy,
                     UpdatedAt = DateTime.UtcNow
                 };
-
-                var success = await _repository.UpdateCustomerByExtIdAsync(entity);
-
+                var success = await _customerRepository.UpdateCustomerByExtIdAsync(entity);
                 return new ResponseEntity<bool>
                 {
                     Result = success,
-                    StatusCode = success ? 200 : 400,
+                    StatusCode = success ? StatusCodes.Status200OK : StatusCodes.Status400BadRequest,
                     Success = success,
                     Message = success ? "Customer updated successfully." : "Failed to update customer."
                 };
@@ -58,12 +51,11 @@ namespace Core.Application.Customer.CommandHandler
                 return new ResponseEntity<bool>
                 {
                     Result = false,
-                    StatusCode = 500,
+                    StatusCode = StatusCodes.Status500InternalServerError,
                     Success = false,
                     Message = $"Error updating customer: {ex.Message}"
                 };
             }
         }
     }
-
 }

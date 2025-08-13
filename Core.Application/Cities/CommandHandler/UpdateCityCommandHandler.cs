@@ -3,21 +3,16 @@ using Core.Domain.IRepository.Cities;
 using Core.Domain.Models.Common;
 using Core.Domain.Models.Entity;
 using MediatR;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using Microsoft.AspNetCore.Http;
 
 namespace Core.Application.Cities.CommandHandler
 {
     public class UpdateCityCommandHandler : IRequestHandler<UpdateCityCommand, ResponseEntity<bool>>
     {
-        private readonly ICityRepository _repository;
-
-        public UpdateCityCommandHandler(ICityRepository repository)
+        private readonly ICityRepository _cityRepository;
+        public UpdateCityCommandHandler(ICityRepository cityRepository)
         {
-            _repository = repository;
+            _cityRepository = cityRepository;
         }
 
         public async Task<ResponseEntity<bool>> Handle(UpdateCityCommand request, CancellationToken cancellationToken)
@@ -34,19 +29,16 @@ namespace Core.Application.Cities.CommandHandler
                     AdditionalCity2 = request.AdditionalCity2,
                     ScreenId = request.ScreenId,
                     CreatedBy = request.CreatedBy,
-                    CreatedAt = request.CreatedAt,
-                    UpdatedAt = request.UpdatedAt,
                     UpdatedBy = request.UpdatedBy,
                     IsActive = request.IsActive,
-                    IsDeleted = request.IsDelete
+                    IsDeleted = request.IsDelete,
+                    UpdatedAt = DateTime.UtcNow
                 };
-
-                var result = await _repository.UpdateCityByExtIdAsync(entity);
-
+                var result = await _cityRepository.UpdateCityByExtIdAsync(entity);
                 return new ResponseEntity<bool>
                 {
                     Result = result,
-                    StatusCode = result ? 200 : 404,
+                    StatusCode = result ? StatusCodes.Status200OK : StatusCodes.Status404NotFound,
                     Success = result,
                     Message = result ? "City updated successfully" : "City not found"
                 };
@@ -55,7 +47,7 @@ namespace Core.Application.Cities.CommandHandler
             {
                 return new ResponseEntity<bool>
                 {
-                    StatusCode = 500,
+                    StatusCode = StatusCodes.Status500InternalServerError,
                     Success = false,
                     Message = $"Error updating City: {ex.Message}"
                 };

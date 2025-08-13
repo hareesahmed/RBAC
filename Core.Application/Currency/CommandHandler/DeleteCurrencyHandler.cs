@@ -2,28 +2,24 @@
 using Core.Domain.Models.Common;
 using IRepository.Currencies;
 using MediatR;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using Microsoft.AspNetCore.Http;
 
 namespace Core.Application.Currencies.CommandHandler
 {
     public class DeleteCurrencyHandler : IRequestHandler<DeleteCurrencyCommand, ResponseEntity<bool>>
     {
-        private readonly ICurrencyRepository _repository;
-        public DeleteCurrencyHandler(ICurrencyRepository repository) => _repository = repository;
+        private readonly ICurrencyRepository _currencyRepository;
+        public DeleteCurrencyHandler(ICurrencyRepository currencyRepository) => _currencyRepository = currencyRepository;
 
         public async Task<ResponseEntity<bool>> Handle(DeleteCurrencyCommand request, CancellationToken cancellationToken)
         {
             try
             {
-                var success = await _repository.DeleteCurrencyAsync(request.ExtId);
+                var success = await _currencyRepository.DeleteCurrencyAsync(request.ExtId);
                 return new ResponseEntity<bool>
                 {
                     Result = success,
-                    StatusCode = success ? 200 : 404,
+                    StatusCode = success ? StatusCodes.Status200OK : StatusCodes.Status404NotFound,
                     Success = success,
                     Message = success ? "Currency deleted successfully" : "Currency not found"
                 };
@@ -32,7 +28,7 @@ namespace Core.Application.Currencies.CommandHandler
             {
                 return new ResponseEntity<bool>
                 {
-                    StatusCode = 500,
+                    StatusCode = StatusCodes.Status500InternalServerError,
                     Success = false,
                     Message = $"Error deleting Currency: {ex.Message}"
                 };

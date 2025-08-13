@@ -3,18 +3,14 @@ using Core.Domain.Models.Common;
 using Core.Domain.Models.Entity;
 using IRepository.Currencies;
 using MediatR;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using Microsoft.AspNetCore.Http;
 
 namespace Core.Application.Currencies.CommandHandler
 {
     public class UpdateCurrencyHandler : IRequestHandler<UpdateCurrencyCommand, ResponseEntity<bool>>
     {
-        private readonly ICurrencyRepository _repository;
-        public UpdateCurrencyHandler(ICurrencyRepository repository) => _repository = repository;
+        private readonly ICurrencyRepository _currencyRepository;
+        public UpdateCurrencyHandler(ICurrencyRepository currencyRepository) => _currencyRepository = currencyRepository;
 
         public async Task<ResponseEntity<bool>> Handle(UpdateCurrencyCommand request, CancellationToken cancellationToken)
         {
@@ -32,11 +28,11 @@ namespace Core.Application.Currencies.CommandHandler
                     UpdatedBy = request.UpdatedBy,
                     UpdatedAt = DateTime.UtcNow
                 };
-                var success = await _repository.UpdateCurrencyByExtIdAsync(entity);
+                var success = await _currencyRepository.UpdateCurrencyByExtIdAsync(entity);
                 return new ResponseEntity<bool>
                 {
                     Result = success,
-                    StatusCode = success ? 200 : 400,
+                    StatusCode = success ? StatusCodes.Status200OK : StatusCodes.Status404NotFound,
                     Success = success,
                     Message = success ? "Currency updated successfully" : "Failed to update"
                 };
@@ -45,7 +41,7 @@ namespace Core.Application.Currencies.CommandHandler
             {
                 return new ResponseEntity<bool>
                 {
-                    StatusCode = 500,
+                    StatusCode = StatusCodes.Status500InternalServerError,
                     Success = false,
                     Message = $"Error updating Currency: {ex.Message}"
                 };

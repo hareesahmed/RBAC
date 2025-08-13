@@ -1,10 +1,5 @@
 ﻿using Core.Domain.Models.Common;
 using MediatR;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Core.Application.Countries.Command
 {
@@ -20,6 +15,5 @@ namespace Core.Application.Countries.Command
         public string LocaleCode { get; set; }
         public int ScreenId { get; set; }
         public int UpdatedBy { get; set; }
-        public DateTime UpdatedAt { get; set; } = DateTime.UtcNow;
     }
 }

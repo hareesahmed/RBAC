@@ -3,21 +3,16 @@ using Core.Domain.IRepository.Countries;
 using Core.Domain.Models.Common;
 using Core.Domain.Models.Entity;
 using MediatR;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using Microsoft.AspNetCore.Http;
 
 namespace Core.Application.Countries.CommandHandler
 {
     public class CreateCountryCommandHandler : IRequestHandler<CreateCountryCommand, ResponseEntity<Guid>>
     {
-        private readonly ICountryRepository _repository;
-
-        public CreateCountryCommandHandler(ICountryRepository repository)
+        private readonly ICountryRepository _countryRepository;
+        public CreateCountryCommandHandler(ICountryRepository countryRepository)
         {
-            _repository = repository;
+            _countryRepository = countryRepository;
         }
 
         public async Task<ResponseEntity<Guid>> Handle(CreateCountryCommand request, CancellationToken cancellationToken)
@@ -36,17 +31,13 @@ namespace Core.Application.Countries.CommandHandler
                     ScreenId = request.ScreenId,
                     IsDeleted = request.IsDeleted,
                     CreatedBy = request.CreatedBy,
-                    CreatedAt = request.CreatedAt,
                     UpdatedBy = request.UpdatedBy,
-                    UpdatedAt = request.UpdatedAt
                 };
-
-                var id = await _repository.CreateCountryAsync(country);
-
+                var id = await _countryRepository.CreateCountryAsync(country);
                 return new ResponseEntity<Guid>
                 {
                     Result = id,
-                    StatusCode = 201,
+                    StatusCode = StatusCodes.Status201Created,
                     Success = true,
                     Message = "Country created successfully"
                 };
@@ -55,7 +46,7 @@ namespace Core.Application.Countries.CommandHandler
             {
                 return new ResponseEntity<Guid>
                 {
-                    StatusCode = 500,
+                    StatusCode = StatusCodes.Status500InternalServerError,
                     Success = false,
                     Message = $"Error creating country: {ex.Message}"
                 };

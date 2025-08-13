@@ -3,18 +3,14 @@ using Core.Domain.Models.Common;
 using Core.Domain.Models.Entity;
 using IRepository.Currencies;
 using MediatR;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using Microsoft.AspNetCore.Http;
 
 namespace Core.Application.Currencies.CommandHandler
 {
     public class CreateCurrencyHandler : IRequestHandler<CreateCurrencyCommand, ResponseEntity<Guid>>
     {
-        private readonly ICurrencyRepository _repository;
-        public CreateCurrencyHandler(ICurrencyRepository repository) => _repository = repository;
+        private readonly ICurrencyRepository _currencyRepository;
+        public CreateCurrencyHandler(ICurrencyRepository currencyRepository) => _currencyRepository = currencyRepository;
 
         public async Task<ResponseEntity<Guid>> Handle(CreateCurrencyCommand request, CancellationToken cancellationToken)
         {
@@ -32,14 +28,12 @@ namespace Core.Application.Currencies.CommandHandler
                     IsDeleted = false,
                     CreatedBy = request.CreatedBy,
                     UpdatedBy = request.UpdatedBy,
-                    CreatedAt = DateTime.UtcNow,
-                    UpdatedAt = DateTime.UtcNow
                 };
-                var id = await _repository.CreateCurrencyAsync(entity);
+                var id = await _currencyRepository.CreateCurrencyAsync(entity);
                 return new ResponseEntity<Guid>
                 {
                     Result = id,
-                    StatusCode = 201,
+                    StatusCode = StatusCodes.Status201Created,
                     Success = true,
                     Message = "Currency created successfully"
                 };
@@ -49,7 +43,7 @@ namespace Core.Application.Currencies.CommandHandler
                 return new ResponseEntity<Guid>
                 {
                     Result = Guid.Empty,
-                    StatusCode = 500,
+                    StatusCode = StatusCodes.Status500InternalServerError,
                     Success = false,
                     Message = $"Error creating Currency: {ex.Message}"
                 };

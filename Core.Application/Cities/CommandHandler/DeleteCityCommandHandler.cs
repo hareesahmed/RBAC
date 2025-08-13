@@ -2,33 +2,26 @@
 using Core.Domain.IRepository.Cities;
 using Core.Domain.Models.Common;
 using MediatR;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using Microsoft.AspNetCore.Http;
 
 namespace Core.Application.Cities.CommandHandler
 {
     public class DeleteCityCommandHandler : IRequestHandler<DeleteCityCommand, ResponseEntity<bool>>
     {
-        private readonly ICityRepository _repository;
-
-        public DeleteCityCommandHandler(ICityRepository repository)
+        private readonly ICityRepository _cityRepository;
+        public DeleteCityCommandHandler(ICityRepository cityRepository)
         {
-            _repository = repository;
+            _cityRepository = cityRepository;
         }
-
         public async Task<ResponseEntity<bool>> Handle(DeleteCityCommand request, CancellationToken cancellationToken)
         {
             try
             {
-                var result = await _repository.DeleteCityByExtIdAsync(request.ExtId);
-
+                var result = await _cityRepository.DeleteCityByExtIdAsync(request.ExtId);
                 return new ResponseEntity<bool>
                 {
                     Result = result,
-                    StatusCode = result ? 200 : 404,
+                    StatusCode = result ? StatusCodes.Status200OK : StatusCodes.Status404NotFound,
                     Success = result,
                     Message = result ? "City deleted successfully" : "City not found"
                 };
@@ -37,7 +30,7 @@ namespace Core.Application.Cities.CommandHandler
             {
                 return new ResponseEntity<bool>
                 {
-                    StatusCode = 500,
+                    StatusCode = StatusCodes.Status500InternalServerError,
                     Success = false,
                     Message = $"Error deleting City: {ex.Message}"
                 };

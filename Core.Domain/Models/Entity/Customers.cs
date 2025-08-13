@@ -21,7 +21,6 @@ namespace Core.Domain.Models.Entity
         public string ShippingAddress { get; set; }
         public string BillingAddress { get; set; }
         public int CityId { get; set; }
-        public bool IsActive {  get; set; }
-       
+        public bool IsActive {  get; set; }      
     }
 }

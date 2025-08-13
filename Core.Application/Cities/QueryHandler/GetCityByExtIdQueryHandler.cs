@@ -3,31 +3,23 @@ using Core.Domain.IRepository.Cities;
 using Core.Domain.Models.Common;
 using Core.Domain.Models.Entity;
 using MediatR;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Core.Application.Cities.QueryHandler
 {
-    public class GetCityByIdQueryHandler : IRequestHandler<GetCityByIdQuery, ResponseEntity<City>>
+    public class GetCityByExtIdQueryHandler : IRequestHandler<GetCityByIdQuery, ResponseEntity<City>>
     {
-        private readonly ICityRepository _repository;
-
-        public GetCityByIdQueryHandler(ICityRepository repository)
+        private readonly ICityRepository _cityRepository;
+        public GetCityByExtIdQueryHandler(ICityRepository cityRepository)
         {
-            _repository = repository;
+            _cityRepository = cityRepository;
         }
 
         public async Task<ResponseEntity<City>> Handle(GetCityByIdQuery request, CancellationToken cancellationToken)
         {
             var response = new ResponseEntity<City>();
-
             try
             {
-                var data = await _repository.GetCityByExtIdAsync(request.extId);
-
+                var data = await _cityRepository.GetCityByExtIdAsync(request.extId);
                 if (data == null)
                     throw new Exception("City not found");
 
@@ -42,7 +34,6 @@ namespace Core.Application.Cities.QueryHandler
                 response.Success = false;
                 response.Message = $"Error retrieving city: {ex.Message}";
             }
-
             return response;
         }
     }

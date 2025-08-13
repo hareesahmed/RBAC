@@ -3,38 +3,33 @@ using Core.Domain.Models.Common;
 using Core.Domain.Models.Entity;
 using IRepository.Currencies;
 using MediatR;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using Microsoft.AspNetCore.Http;
 
 namespace Core.Application.Currencies.QueryHandler
 {
     public class GetCurrencyByExtIdHandler : IRequestHandler<GetCurrencyByExtIdQuery, ResponseEntity<Currency>>
     {
-        private readonly ICurrencyRepository _repository;
-        public GetCurrencyByExtIdHandler(ICurrencyRepository repository) => _repository = repository;
+        private readonly ICurrencyRepository _currencyRepository;
+        public GetCurrencyByExtIdHandler(ICurrencyRepository currencyRepository) => _currencyRepository = currencyRepository;
 
         public async Task<ResponseEntity<Currency>> Handle(GetCurrencyByExtIdQuery request, CancellationToken cancellationToken)
         {
-            var data = await _repository.GetCurrencyByExtIdAsync(request.ExtId);
+            var data = await _currencyRepository.GetCurrencyByExtIdAsync(request.ExtId);
             if (data == null)
             {
                 return new ResponseEntity<Currency> 
                 {
                     Success = false,
-                    StatusCode = 404,
+                    StatusCode = StatusCodes.Status404NotFound,
                     Message = "Currency not found"
                 };
             }
-
             return new ResponseEntity<Currency>
             {
                 Result =data,
-                StatusCode = 200,
+                StatusCode = StatusCodes.Status200OK,
                 Success = true,
-                Message = "Currency found"
+                Message = "Currency retrived successfully"
             };
         }
     }

@@ -3,27 +3,26 @@ using Core.Domain.IRepository.Countries;
 using Core.Domain.Models.Common;
 using Core.Domain.Models.Entity;
 using MediatR;
+using Microsoft.AspNetCore.Http;
 
 namespace Core.Application.Countries.QueryHandler
 {
     public class GetAllCountryQueryHandler : IRequestHandler<GetAllCountryQuery, ResponseEntity<IEnumerable<Country>>>
     {
-        private readonly ICountryRepository _repository;
-
-        public GetAllCountryQueryHandler(ICountryRepository repository)
+        private readonly ICountryRepository _countryRepository;
+        public GetAllCountryQueryHandler(ICountryRepository countryRepository)
         {
-            _repository = repository;
+            _countryRepository = countryRepository;
         }
         public async Task<ResponseEntity<IEnumerable<Country>>> Handle(GetAllCountryQuery request, CancellationToken cancellationToken)
         {
             try
             {
-                var data = await _repository.GetAllCountryAsync();
-
+                var data = await _countryRepository.GetAllCountryAsync();
                 return new ResponseEntity<IEnumerable<Country>>
                 {
                     Result = data,
-                    StatusCode = 200,
+                    StatusCode = StatusCodes.Status200OK,
                     Success = true,
                     Message = "Country retrieved successfully"
                 };
@@ -33,7 +32,7 @@ namespace Core.Application.Countries.QueryHandler
                 return new ResponseEntity<IEnumerable<Country>>
                 {
                     Result = null,
-                    StatusCode = 500,
+                    StatusCode = StatusCodes.Status500InternalServerError,
                     Success = false,
                     Message = $"Error retrieving Country: {ex.Message}"
                 };

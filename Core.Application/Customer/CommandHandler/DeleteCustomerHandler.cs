@@ -2,35 +2,29 @@
 using Core.Domain.IRepository.Customer;
 using Core.Domain.Models.Common;
 using MediatR;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using Microsoft.AspNetCore.Http;
 
 namespace Core.Application.Customer.CommandHandler
 {
     public class DeleteCustomerHandler : IRequestHandler<DeleteCustomerCommand, ResponseEntity<bool>>
     {
-        private readonly ICustomerRepository _repository;
-
-        public DeleteCustomerHandler(ICustomerRepository repository)
+        private readonly ICustomerRepository _customerRepository;
+        public DeleteCustomerHandler(ICustomerRepository customerRepository)
         {
-            _repository = repository;
+            _customerRepository = customerRepository;
         }
 
         public async Task<ResponseEntity<bool>> Handle(DeleteCustomerCommand request, CancellationToken cancellationToken)
         {
             try
             {
-                var success = await _repository.DeleteCustomerByExtIdAsync(request.ExtId);
-
+                var result = await _customerRepository.DeleteCustomerByExtIdAsync(request.ExtId);
                 return new ResponseEntity<bool>
                 {
-                    Result = success,
-                    StatusCode = success ? 200 : 404,
-                    Success = success,
-                    Message = success ? "Customer deleted successfully." : "Customer not found or already deleted."
+                    Result = result,
+                    StatusCode = result ? StatusCodes.Status200OK : StatusCodes.Status404NotFound,
+                    Success = result,
+                    Message = result ? "Customer deleted successfully." : "Customer not found or already deleted."
                 };
             }
             catch (Exception ex)
@@ -38,7 +32,7 @@ namespace Core.Application.Customer.CommandHandler
                 return new ResponseEntity<bool>
                 {
                     Result = false,
-                    StatusCode = 500,
+                    StatusCode = StatusCodes.Status500InternalServerError,
                     Success = false,
                     Message = $"Error deleting customer: {ex.Message}"
                 };

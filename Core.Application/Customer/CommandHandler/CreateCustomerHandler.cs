@@ -3,21 +3,16 @@ using Core.Domain.IRepository.Customer;
 using Core.Domain.Models.Common;
 using Core.Domain.Models.Entity;
 using MediatR;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using Microsoft.AspNetCore.Http;
 
 namespace Core.Application.Customer.CommandHandler
 {
     public class CreateCustomerCommandHandler : IRequestHandler<CreateCustomerCommand, ResponseEntity<int>>
     {
-        private readonly ICustomerRepository _repository;
-
-        public CreateCustomerCommandHandler(ICustomerRepository repository)
+        private readonly ICustomerRepository _customerRepository;
+        public CreateCustomerCommandHandler(ICustomerRepository customerRepository)
         {
-            _repository = repository;
+            _customerRepository = customerRepository;
         }
 
         public async Task<ResponseEntity<int>> Handle(CreateCustomerCommand request, CancellationToken cancellationToken)
@@ -41,17 +36,13 @@ namespace Core.Application.Customer.CommandHandler
                     IsActive = request.IsActive,
                     ScreenId = request.ScreenId,
                     CreatedBy = request.CreatedBy,
-                    CreatedAt = DateTime.UtcNow,
                     UpdatedBy = request.UpdatedBy,
-                    UpdatedAt = DateTime.UtcNow
                 };
-
-                var id = await _repository.CreateCustomerAsync(customer);
-
+                var id = await _customerRepository.CreateCustomerAsync(customer);
                 return new ResponseEntity<int>
                 {
                     Result = id,
-                    StatusCode = id > 0 ? 201 : 400,
+                    StatusCode = id > 0 ? StatusCodes.Status201Created : StatusCodes.Status400BadRequest,
                     Success = id > 0,
                     Message = id > 0 ? "Customer created successfully." : "Failed to create customer."
                 };
@@ -61,7 +52,7 @@ namespace Core.Application.Customer.CommandHandler
                 return new ResponseEntity<int>
                 {
                     Result = 0,
-                    StatusCode = 500,
+                    StatusCode = StatusCodes.Status500InternalServerError,
                     Success = false,
                     Message = $"Error creating customer: {ex.Message}"
                 };
