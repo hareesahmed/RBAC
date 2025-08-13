@@ -3,28 +3,23 @@ using Core.Domain.IRepository.Discount;
 using Core.Domain.Models.Common;
 using Core.Domain.Models.Entity;
 using MediatR;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using Microsoft.AspNetCore.Http;
 
 namespace Core.Application.Discount.CommandHandlers
 {
     public class UpdateDiscountCommandHandler : IRequestHandler<UpdateDiscountCommand, ResponseEntity<bool>>
     {
-        private readonly IDiscountRepository _repository;
-
-        public UpdateDiscountCommandHandler(IDiscountRepository repository)
+        private readonly IDiscountRepository _discountRepository;
+        public UpdateDiscountCommandHandler(IDiscountRepository discountRepository)
         {
-            _repository = repository;
+            _discountRepository = discountRepository;
         }
 
         public async Task<ResponseEntity<bool>> Handle(UpdateDiscountCommand request, CancellationToken cancellationToken)
         {
             try
             {
-                var discount = new Discounts
+                var updateDiscount = new Discounts
                 {
                     ExtId = request.ExtId,
                     CustomerId = request.CustomerId,
@@ -46,12 +41,12 @@ namespace Core.Application.Discount.CommandHandlers
                     UpdatedAt = DateTime.UtcNow
                 };
 
-                var result = await _repository.UpdateDiscountByExtIdAsync(discount);
+                var result = await _discountRepository.UpdateDiscountByExtIdAsync(updateDiscount);
 
                 return new ResponseEntity<bool>
                 {
                     Result = result,
-                    StatusCode = result ? 200 : 400,
+                    StatusCode = result ? StatusCodes.Status200OK : StatusCodes.Status400BadRequest,
                     Success = result,
                     Message = result ? "Discount updated successfully." : "Failed to update discount."
                 };
@@ -61,7 +56,7 @@ namespace Core.Application.Discount.CommandHandlers
                 return new ResponseEntity<bool>
                 {
                     Result = false,
-                    StatusCode = 500,
+                    StatusCode = StatusCodes.Status500InternalServerError,
                     Success = false,
                     Message = $"Error updating discount: {ex.Message}"
                 };

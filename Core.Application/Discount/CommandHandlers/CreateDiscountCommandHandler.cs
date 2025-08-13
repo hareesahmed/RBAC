@@ -3,28 +3,23 @@ using Core.Domain.IRepository.Discount;
 using Core.Domain.Models.Common;
 using Core.Domain.Models.Entity;
 using MediatR;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using Microsoft.AspNetCore.Http;
 
 namespace Core.Application.Discount.CommandHandlers
 {
     public class CreateDiscountCommandHandler : IRequestHandler<CreateDiscountCommand, ResponseEntity<int>>
     {
-        private readonly IDiscountRepository _repository;
-
-        public CreateDiscountCommandHandler(IDiscountRepository repository)
+        private readonly IDiscountRepository _discountRepository;
+        public CreateDiscountCommandHandler(IDiscountRepository discountRepository)
         {
-            _repository = repository;
+            _discountRepository = discountRepository;
         }
 
         public async Task<ResponseEntity<int>> Handle(CreateDiscountCommand request, CancellationToken cancellationToken)
         {
             try
             {
-                var discount = new Discounts
+                var createDiscount = new Discounts
                 {
                     ExtId = Guid.NewGuid(),
                     CustomerId = request.CustomerId,
@@ -44,19 +39,17 @@ namespace Core.Application.Discount.CommandHandlers
                     ScreenId = request.ScreenId,
                     IsDeleted = false,
                     CreatedBy = request.CreatedBy,
-                    CreatedAt = DateTime.UtcNow,
-                    UpdatedBy = request.UpdatedBy,
-                    UpdatedAt = DateTime.UtcNow
+                    UpdatedBy = request.UpdatedBy
                 };
 
-                var id = await _repository.CreateDiscountAsync(discount);
+                var result = await _discountRepository.CreateDiscountAsync(createDiscount);
 
                 return new ResponseEntity<int>
                 {
-                    Result = id,
-                    StatusCode = id > 0 ? 201 : 400,
-                    Success = id > 0,
-                    Message = id > 0 ? "Discount created successfully." : "Failed to create discount."
+                    Result = result,
+                    StatusCode = result > 0 ? StatusCodes.Status201Created : StatusCodes.Status400BadRequest,
+                    Success = result > 0,
+                    Message = result > 0 ? "Discount created successfully." : "Failed to create discount."
                 };
             }
             catch (Exception ex)
@@ -64,7 +57,7 @@ namespace Core.Application.Discount.CommandHandlers
                 return new ResponseEntity<int>
                 {
                     Result = 0,
-                    StatusCode = 500,
+                    StatusCode = StatusCodes.Status500InternalServerError,
                     Success = false,
                     Message = $"Error creating discount: {ex.Message}"
                 };

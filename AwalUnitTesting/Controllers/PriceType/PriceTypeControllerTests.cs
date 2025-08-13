@@ -32,7 +32,7 @@ namespace AwalUnitTesting.Controllers.PriceType
             };
 
             _mediatorMock
-                .Setup(m => m.Send(It.Is<GetPriceTypeByIdQuery>(q => q.ExtId == priceTypeId), It.IsAny<CancellationToken>()))
+                .Setup(m => m.Send(It.Is<GetPriceTypeByExtIdQuery>(q => q.ExtId == priceTypeId), It.IsAny<CancellationToken>()))
                 .ReturnsAsync(response);
 
             var result = await _controller.GetPriceTypeByExtId(priceTypeId);
@@ -56,7 +56,7 @@ namespace AwalUnitTesting.Controllers.PriceType
             };
 
             _mediatorMock
-                .Setup(m => m.Send(It.IsAny<GetAllPriceTypesQuery>(), It.IsAny<CancellationToken>()))
+                .Setup(m => m.Send(It.IsAny<GetAllPriceTypeQuery>(), It.IsAny<CancellationToken>()))
                 .ReturnsAsync(response);
 
             var result = await _controller.GetAllPriceType();

@@ -3,29 +3,23 @@ using Core.Domain.IRepository.PriceType;
 using Core.Domain.Models.Common;
 using Core.Domain.Models.Entity;
 using MediatR;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using Microsoft.AspNetCore.Http;
 
 namespace Core.Application.PriceType.QueryHandlers
 {
-    public class GetPriceTypeByIdQueryHandler : IRequestHandler<GetPriceTypeByIdQuery, ResponseEntity<PriceTypes>>
+    public class GetPriceTypeByExtIdQueryHandler : IRequestHandler<GetPriceTypeByExtIdQuery, ResponseEntity<PriceTypes>>
     {
-        private readonly IPriceTypeRepository _repository;
-
-        public GetPriceTypeByIdQueryHandler(IPriceTypeRepository repository)
+        private readonly IPriceTypeRepository _priceTypeRepository;
+        public GetPriceTypeByExtIdQueryHandler(IPriceTypeRepository priceTypeRepository)
         {
-            _repository = repository;
+            _priceTypeRepository = priceTypeRepository;
         }
 
-        public async Task<ResponseEntity<PriceTypes>> Handle(GetPriceTypeByIdQuery request, CancellationToken cancellationToken)
+        public async Task<ResponseEntity<PriceTypes>> Handle(GetPriceTypeByExtIdQuery request, CancellationToken cancellationToken)
         {
             try
             {
-                var priceType = await _repository.GetPriceTypeByExtIdAsync(request.ExtId);
-
+                var priceType = await _priceTypeRepository.GetPriceTypeByExtIdAsync(request.ExtId);
                 if (priceType == null)
                 {
                     return new ResponseEntity<PriceTypes>
@@ -40,7 +34,7 @@ namespace Core.Application.PriceType.QueryHandlers
                 return new ResponseEntity<PriceTypes>
                 {
                     Result = priceType,
-                    StatusCode = 200,
+                    StatusCode = StatusCodes.Status200OK,
                     Success = true,
                     Message = "Price type retrieved successfully."
                 };
@@ -50,7 +44,7 @@ namespace Core.Application.PriceType.QueryHandlers
                 return new ResponseEntity<PriceTypes>
                 {
                     Result = null,
-                    StatusCode = 500,
+                    StatusCode = StatusCodes.Status500InternalServerError,
                     Success = false,
                     Message = $"Error retrieving price type: {ex.Message}"
                 };

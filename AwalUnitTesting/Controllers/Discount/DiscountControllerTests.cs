@@ -33,7 +33,7 @@ namespace AwalUnitTesting.Controllers.Discount
             };
 
             _mediatorMock
-                .Setup(m => m.Send(It.Is<GetDiscountByIdQuery>(q => q.ExtId == extId), It.IsAny<CancellationToken>()))
+                .Setup(m => m.Send(It.Is<GetDiscountByExtIdQuery>(q => q.ExtId == extId), It.IsAny<CancellationToken>()))
                 .ReturnsAsync(response);
 
             // Act

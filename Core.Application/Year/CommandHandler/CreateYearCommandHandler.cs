@@ -29,9 +29,7 @@ namespace Core.Application.Years.CommandHandler
                     ScreenId = request.ScreenId,
                     IsDeleted = false,
                     CreatedBy = request.CreatedBy,
-                    UpdatedBy = request.UpdatedBy,
-                    CreatedAt = DateTime.UtcNow,
-                    UpdatedAt = DateTime.UtcNow
+                    UpdatedBy = request.UpdatedBy
                 };
                 var result = await _yearRepository.CreateYearAsync(createYear);
                 return new ResponseEntity<Guid>

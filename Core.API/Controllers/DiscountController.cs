@@ -27,7 +27,7 @@ namespace Core.API.Controllers
         [HttpGet("GetDiscountByExtId")]
         public async Task<IActionResult> GetDiscountByExtId(Guid extId)
         {
-            var result = await _mediator.Send(new GetDiscountByIdQuery { ExtId = extId });
+            var result = await _mediator.Send(new GetDiscountByExtIdQuery { ExtId = extId });
             return StatusCode(result.StatusCode, result);
         }
         [HttpPost("CreateDiscount")]

@@ -3,33 +3,28 @@ using Core.Domain.IRepository.PriceType;
 using Core.Domain.Models.Common;
 using Core.Domain.Models.Entity;
 using MediatR;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using Microsoft.AspNetCore.Http;
 
 namespace Core.Application.PriceType.QueryHandlers
 {
-    public class GetAllPriceTypesQueryHandler : IRequestHandler<GetAllPriceTypesQuery, ResponseEntity<IEnumerable<PriceTypes>>>
+    public class GetAllPriceTypeQueryHandler : IRequestHandler<GetAllPriceTypeQuery, ResponseEntity<IEnumerable<PriceTypes>>>
     {
-        private readonly IPriceTypeRepository _repository;
-
-        public GetAllPriceTypesQueryHandler(IPriceTypeRepository repository)
+        private readonly IPriceTypeRepository _priceTypeRepository;
+        public GetAllPriceTypeQueryHandler(IPriceTypeRepository priceTypeRepository)
         {
-            _repository = repository;
+            _priceTypeRepository = priceTypeRepository;
         }
 
-        public async Task<ResponseEntity<IEnumerable<PriceTypes>>> Handle(GetAllPriceTypesQuery request, CancellationToken cancellationToken)
+        public async Task<ResponseEntity<IEnumerable<PriceTypes>>> Handle(GetAllPriceTypeQuery request, CancellationToken cancellationToken)
         {
             try
             {
-                var priceTypes = await _repository.GetAllPriceTypesAsync();
+                var getPriceTypes = await _priceTypeRepository.GetAllPriceTypesAsync();
 
                 return new ResponseEntity<IEnumerable<PriceTypes>>
                 {
-                    Result = priceTypes,
-                    StatusCode = 200,
+                    Result = getPriceTypes,
+                    StatusCode = StatusCodes.Status200OK,
                     Success = true,
                     Message = "Price types retrieved successfully."
                 };
@@ -39,12 +34,11 @@ namespace Core.Application.PriceType.QueryHandlers
                 return new ResponseEntity<IEnumerable<PriceTypes>>
                 {
                     Result = null,
-                    StatusCode = 500,
+                    StatusCode = StatusCodes.Status500InternalServerError,
                     Success = false,
                     Message = $"Error retrieving price types: {ex.Message}"
                 };
             }
         }
     }
-
 }

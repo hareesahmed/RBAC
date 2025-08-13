@@ -3,28 +3,23 @@ using Core.Domain.IRepository.PriceType;
 using Core.Domain.Models.Common;
 using Core.Domain.Models.Entity;
 using MediatR;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using Microsoft.AspNetCore.Http;
 
 namespace Core.Application.PriceType.CommandHandlers
 {
     public class CreatePriceTypeCommandHandler : IRequestHandler<CreatePriceTypeCommand, ResponseEntity<int>>
     {
-        private readonly IPriceTypeRepository _repository;
-
-        public CreatePriceTypeCommandHandler(IPriceTypeRepository repository)
+        private readonly IPriceTypeRepository _priceTypeRepository;
+        public CreatePriceTypeCommandHandler(IPriceTypeRepository priceTypeRepository)
         {
-            _repository = repository;
+            _priceTypeRepository = priceTypeRepository;
         }
 
         public async Task<ResponseEntity<int>> Handle(CreatePriceTypeCommand request, CancellationToken cancellationToken)
         {
             try
             {
-                var priceType = new PriceTypes
+                var createPriceType = new PriceTypes
                 {
                     ExtId = Guid.NewGuid(),
                     ProductOrItem = request.ProductOrItem,
@@ -38,19 +33,16 @@ namespace Core.Application.PriceType.CommandHandlers
                     ScreenId = request.ScreenId,
                     IsDeleted = false,
                     CreatedBy = request.CreatedBy,
-                    CreatedAt = DateTime.UtcNow,
-                    UpdatedBy = request.UpdatedBy,
-                    UpdatedAt = DateTime.UtcNow
+                    UpdatedBy = request.UpdatedBy
                 };
-
-                var id = await _repository.CreatePriceTypeAsync(priceType);
+                var result = await _priceTypeRepository.CreatePriceTypeAsync(createPriceType);
 
                 return new ResponseEntity<int>
                 {
-                    Result = id,
-                    StatusCode = id > 0 ? 201 : 400,
-                    Success = id > 0,
-                    Message = id > 0 ? "Price type created successfully." : "Failed to create price type."
+                    Result = result,
+                    StatusCode = result > 0 ? StatusCodes.Status201Created : StatusCodes.Status400BadRequest,
+                    Success = result > 0,
+                    Message = result > 0 ? "Price type created successfully." : "Failed to create price type."
                 };
             }
             catch (Exception ex)
@@ -58,7 +50,7 @@ namespace Core.Application.PriceType.CommandHandlers
                 return new ResponseEntity<int>
                 {
                     Result = 0,
-                    StatusCode = 500,
+                    StatusCode = StatusCodes.Status500InternalServerError,
                     Success = false,
                     Message = $"Error creating price type: {ex.Message}"
                 };

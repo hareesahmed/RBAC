@@ -30,9 +30,7 @@ namespace Core.Application.ShipmentMode.CommandHandler
                     IsDeleted =false,
                     ScreenId = request.ScreenId,
                     CreatedBy = request.CreatedBy,
-                    UpdatedBy = request.UpdatedBy,
-                    CreatedAt = DateTime.UtcNow,
-                    UpdatedAt = DateTime.UtcNow
+                    UpdatedBy = request.UpdatedBy
                 };
 
                 var result = await _shipmentModeRepository.CreateShipmentModeAsync(createShipment);

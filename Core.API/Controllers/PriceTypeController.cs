@@ -19,14 +19,14 @@ namespace Core.API.Controllers
         [HttpGet("GetAllPriceType")]
         public async Task<IActionResult> GetAllPriceType()
         {
-            var result = await _mediator.Send(new GetAllPriceTypesQuery());
+            var result = await _mediator.Send(new GetAllPriceTypeQuery());
             return StatusCode(result.StatusCode, result);
         }
 
         [HttpGet("GetPriceTypeByExtId")]
         public async Task<IActionResult> GetPriceTypeByExtId(Guid extId)
         {
-            var result = await _mediator.Send(new GetPriceTypeByIdQuery { ExtId = extId });
+            var result = await _mediator.Send(new GetPriceTypeByExtIdQuery { ExtId = extId });
             return StatusCode(result.StatusCode, result);
         }
         [HttpPost("CreatePriceType")]

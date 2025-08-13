@@ -3,28 +3,23 @@ using Core.Domain.IRepository.PriceType;
 using Core.Domain.Models.Common;
 using Core.Domain.Models.Entity;
 using MediatR;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using Microsoft.AspNetCore.Http;
 
 namespace Core.Application.PriceType.CommandHandlers
 {
     public class UpdatePriceTypeCommandHandler : IRequestHandler<UpdatePriceTypeCommand, ResponseEntity<bool>>
     {
-        private readonly IPriceTypeRepository _repository;
-
-        public UpdatePriceTypeCommandHandler(IPriceTypeRepository repository)
+        private readonly IPriceTypeRepository _priceTypeRepository;
+        public UpdatePriceTypeCommandHandler(IPriceTypeRepository priceTypeRepository)
         {
-            _repository = repository;
+            _priceTypeRepository = priceTypeRepository;
         }
 
         public async Task<ResponseEntity<bool>> Handle(UpdatePriceTypeCommand request, CancellationToken cancellationToken)
         {
             try
             {
-                var priceType = new PriceTypes
+                var updatePriceType = new PriceTypes
                 {
                     ExtId = request.ExtId,
                     ProductOrItem = request.ProductOrItem,
@@ -40,12 +35,12 @@ namespace Core.Application.PriceType.CommandHandlers
                     UpdatedAt = DateTime.UtcNow
                 };
 
-                var result = await _repository.UpdatePriceTypeByExtIdAsync(priceType);
+                var result = await _priceTypeRepository.UpdatePriceTypeByExtIdAsync(updatePriceType);
 
                 return new ResponseEntity<bool>
                 {
                     Result = result,
-                    StatusCode = result ? 200 : 400,
+                    StatusCode = result ? StatusCodes.Status200OK : StatusCodes.Status400BadRequest,
                     Success = result,
                     Message = result ? "Price type updated successfully." : "Failed to update price type."
                 };
@@ -55,7 +50,7 @@ namespace Core.Application.PriceType.CommandHandlers
                 return new ResponseEntity<bool>
                 {
                     Result = false,
-                    StatusCode = 500,
+                    StatusCode = StatusCodes.Status500InternalServerError,
                     Success = false,
                     Message = $"Error updating price type: {ex.Message}"
                 };

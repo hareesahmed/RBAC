@@ -3,44 +3,38 @@ using Core.Domain.IRepository.Discount;
 using Core.Domain.Models.Common;
 using Core.Domain.Models.Entity;
 using MediatR;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using Microsoft.AspNetCore.Http;
 
 namespace Core.Application.Discount.QueryHandlers
 {
-    public class GetDiscountByIdQueryHandler : IRequestHandler<GetDiscountByIdQuery, ResponseEntity<Discounts>>
+    public class GetDiscountByExtIdQueryHandler : IRequestHandler<GetDiscountByExtIdQuery, ResponseEntity<Discounts>>
     {
-        private readonly IDiscountRepository _repository;
-
-        public GetDiscountByIdQueryHandler(IDiscountRepository repository)
+        private readonly IDiscountRepository _discountRepository;
+        public GetDiscountByExtIdQueryHandler(IDiscountRepository discountRepository)
         {
-            _repository = repository;
+            _discountRepository = discountRepository;
         }
 
-        public async Task<ResponseEntity<Discounts>> Handle(GetDiscountByIdQuery request, CancellationToken cancellationToken)
+        public async Task<ResponseEntity<Discounts>> Handle(GetDiscountByExtIdQuery request, CancellationToken cancellationToken)
         {
             try
             {
-                var discount = await _repository.GetDiscountByExtIdAsync(request.ExtId);
+                var discount = await _discountRepository.GetDiscountByExtIdAsync(request.ExtId);
 
                 if (discount == null)
                 {
                     return new ResponseEntity<Discounts>
                     {
                         Result = null,
-                        StatusCode = 404,
+                        StatusCode = StatusCodes.Status404NotFound,
                         Success = false,
                         Message = "Discount not found."
                     };
                 }
-
                 return new ResponseEntity<Discounts>
                 {
                     Result = discount,
-                    StatusCode = 200,
+                    StatusCode = StatusCodes.Status200OK,
                     Success = true,
                     Message = "Discount retrieved successfully."
                 };
@@ -50,7 +44,7 @@ namespace Core.Application.Discount.QueryHandlers
                 return new ResponseEntity<Discounts>
                 {
                     Result = null,
-                    StatusCode = 500,
+                    StatusCode = StatusCodes.Status500InternalServerError,
                     Success = false,
                     Message = $"Error retrieving discount: {ex.Message}"
                 };

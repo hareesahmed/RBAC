@@ -2,33 +2,27 @@
 using Core.Domain.IRepository.Discount;
 using Core.Domain.Models.Common;
 using MediatR;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using Microsoft.AspNetCore.Http;
 
 namespace Core.Application.Discount.CommandHandlers
 {
     public class DeleteDiscountCommandHandler : IRequestHandler<DeleteDiscountCommand, ResponseEntity<bool>>
     {
-        private readonly IDiscountRepository _repository;
-
-        public DeleteDiscountCommandHandler(IDiscountRepository repository)
+        private readonly IDiscountRepository _discountRepository;
+        public DeleteDiscountCommandHandler(IDiscountRepository discountRepository)
         {
-            _repository = repository;
+            _discountRepository = discountRepository;
         }
 
         public async Task<ResponseEntity<bool>> Handle(DeleteDiscountCommand request, CancellationToken cancellationToken)
         {
             try
             {
-                var result = await _repository.DeleteDiscountByExtIdAsync(request.ExtId);
-
+                var result = await _discountRepository.DeleteDiscountByExtIdAsync(request.ExtId);
                 return new ResponseEntity<bool>
                 {
                     Result = result,
-                    StatusCode = result ? 200 : 404,
+                    StatusCode = result ? StatusCodes.Status200OK : StatusCodes.Status404NotFound,
                     Success = result,
                     Message = result ? "Discount deleted successfully." : "Discount not found."
                 };
@@ -38,7 +32,7 @@ namespace Core.Application.Discount.CommandHandlers
                 return new ResponseEntity<bool>
                 {
                     Result = false,
-                    StatusCode = 500,
+                    StatusCode = StatusCodes.Status500InternalServerError,
                     Success = false,
                     Message = $"Error deleting discount: {ex.Message}"
                 };
