@@ -63,7 +63,7 @@ namespace AwalUnitTesting.Controllers.ShipmentMode
                 }
             };
             _mediatorMock
-                .Setup(m => m.Send(It.Is<GetShipmentModeByIdQuery>(q => q.ExtId == extId), It.IsAny<CancellationToken>()))
+                .Setup(m => m.Send(It.Is<GetShipmentModeByExtIdQuery>(q => q.ExtId == extId), It.IsAny<CancellationToken>()))
                 .ReturnsAsync(expectedResponse);
 
             // Act

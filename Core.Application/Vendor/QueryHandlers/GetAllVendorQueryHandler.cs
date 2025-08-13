@@ -3,6 +3,7 @@ using Core.Domain.IRepository.Vendor;
 using Core.Domain.Models.Common;
 using Core.Domain.Models.Entity;
 using MediatR;
+using Microsoft.AspNetCore.Http;
 
 namespace Core.Application.Vendor.QueryHandlers
 {
@@ -23,7 +24,7 @@ namespace Core.Application.Vendor.QueryHandlers
                 return new ResponseEntity<IEnumerable<Vendors>>
                 {
                     Result = vendors,
-                    StatusCode = 200,
+                    StatusCode = StatusCodes.Status200OK,
                     Success = true,
                     Message = "Vendors retrieved successfully."
                 };
@@ -33,7 +34,7 @@ namespace Core.Application.Vendor.QueryHandlers
                 return new ResponseEntity<IEnumerable<Vendors>>
                 {
                     Result = null,
-                    StatusCode = 500,
+                    StatusCode = StatusCodes.Status500InternalServerError,
                     Success = false,
                     Message = $"Error retrieving vendors: {ex.Message}"
                 };

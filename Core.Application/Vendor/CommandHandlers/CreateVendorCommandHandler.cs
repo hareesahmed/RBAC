@@ -2,13 +2,13 @@
 using Core.Domain.IRepository.Vendor;
 using Core.Domain.Models.Common;
 using MediatR;
+using Microsoft.AspNetCore.Http;
 
 namespace Core.Application.Vendor.CommandHandlers
 {
     public class CreateVendorCommandHandler : IRequestHandler<CreateVendorCommand, ResponseEntity<Guid>>
     {
         private readonly IVendorRepository _vendorRepository;
-
         public CreateVendorCommandHandler(IVendorRepository vendorRepository)
         {
             _vendorRepository = vendorRepository;
@@ -22,7 +22,7 @@ namespace Core.Application.Vendor.CommandHandlers
                 return new ResponseEntity<Guid>
                 {
                     Result = createVendor,
-                    StatusCode = 201,
+                    StatusCode = StatusCodes.Status201Created,
                     Success = true,
                     Message = "Vendor created successfully"
                 };
@@ -32,7 +32,7 @@ namespace Core.Application.Vendor.CommandHandlers
                 return new ResponseEntity<Guid>
                 {
                     Result = Guid.Empty,
-                    StatusCode = 500,
+                    StatusCode = StatusCodes.Status500InternalServerError,
                     Success = false,
                     Message = $"Error creating vendor: {ex.Message}"
                 };

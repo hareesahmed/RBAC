@@ -2,6 +2,7 @@
 using Core.Domain.IRepository.Vendor;
 using Core.Domain.Models.Common;
 using MediatR;
+using Microsoft.AspNetCore.Http;
 
 namespace Core.Application.Vendor.CommandHandlers
 {
@@ -22,7 +23,7 @@ namespace Core.Application.Vendor.CommandHandlers
                 return new ResponseEntity<bool>
                 {
                     Result = deleteVendor,
-                    StatusCode = deleteVendor ? 200 : 404,
+                    StatusCode = deleteVendor ? StatusCodes.Status200OK : StatusCodes.Status404NotFound,
                     Success = deleteVendor,
                     Message = deleteVendor ? "Vendor deleted successfully." : "Vendor not found."
                 };
@@ -32,7 +33,7 @@ namespace Core.Application.Vendor.CommandHandlers
                 return new ResponseEntity<bool>
                 {
                     Result = false,
-                    StatusCode = 500,
+                    StatusCode = StatusCodes.Status500InternalServerError,
                     Success = false,
                     Message = $"Error deleting vendor: {ex.Message}"
                 };

@@ -1,28 +1,22 @@
-﻿using Core.Application.Currencies.Command;
-using Core.Application.Years.Command;
+﻿using Core.Application.Years.Command;
 using Core.Domain.Models.Common;
 using Core.Domain.Models.Entity;
 using Core.Infrastructure.IRepository.Years;
-using IRepository.Currencies;
 using MediatR;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using Microsoft.AspNetCore.Http;
 
 namespace Core.Application.Years.CommandHandler
 {
-    public class CreateYearHandler : IRequestHandler<CreateYearCommand, ResponseEntity<Guid>>
+    public class CreateYearCommandHandler : IRequestHandler<CreateYearCommand, ResponseEntity<Guid>>
     {
-        private readonly IYearRepository _repository;
-        public CreateYearHandler(IYearRepository repository) => _repository = repository;
+        private readonly IYearRepository _yearRepository;
+        public CreateYearCommandHandler(IYearRepository yearRepository) => _yearRepository = yearRepository;
 
         public async Task<ResponseEntity<Guid>> Handle(CreateYearCommand request, CancellationToken cancellationToken)
         {
             try
             {
-                var entity = new Year
+                var createYear = new Year
                 {
                     ExtId = Guid.NewGuid(),
                     YearNumber = request.YearNumber,
@@ -39,11 +33,11 @@ namespace Core.Application.Years.CommandHandler
                     CreatedAt = DateTime.UtcNow,
                     UpdatedAt = DateTime.UtcNow
                 };
-                var id = await _repository.CreateYearAsync(entity);
+                var result = await _yearRepository.CreateYearAsync(createYear);
                 return new ResponseEntity<Guid>
                 {
-                    Result = id,
-                    StatusCode = 201,
+                    Result = result,
+                    StatusCode = StatusCodes.Status200OK,
                     Success = true,
                     Message = "Year created successfully"
                 };
@@ -53,7 +47,7 @@ namespace Core.Application.Years.CommandHandler
                 return new ResponseEntity<Guid>
                 {
                     Result = Guid.Empty,
-                    StatusCode = 500,
+                    StatusCode = StatusCodes.Status500InternalServerError,
                     Success = false,
                     Message = $"Error creating Year: {ex.Message}"
                 };

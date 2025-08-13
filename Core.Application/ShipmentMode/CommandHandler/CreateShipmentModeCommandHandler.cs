@@ -3,28 +3,23 @@ using Core.Domain.IRepository.ShipmentMode;
 using Core.Domain.Models.Common;
 using Core.Domain.Models.Entity;
 using MediatR;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using Microsoft.AspNetCore.Http;
 
 namespace Core.Application.ShipmentMode.CommandHandler
 {
     public class CreateShipmentModeCommandHandler : IRequestHandler<CreateShipmentModeCommand, ResponseEntity<int>>
     {
-        private readonly IShipmentModeRepository _repository;
-
-        public CreateShipmentModeCommandHandler(IShipmentModeRepository repository)
+        private readonly IShipmentModeRepository _shipmentModeRepository;
+        public CreateShipmentModeCommandHandler(IShipmentModeRepository shipmentModeRepository)
         {
-            _repository = repository;
+            _shipmentModeRepository = shipmentModeRepository;
         }
 
         public async Task<ResponseEntity<int>> Handle(CreateShipmentModeCommand request, CancellationToken cancellationToken)
         {
             try
             {
-                var entity = new ShipmentModes
+                var createShipment = new ShipmentModes
                 {
                     ExtId = Guid.NewGuid(),
                     ModeCode = request.ModeCode,
@@ -40,12 +35,12 @@ namespace Core.Application.ShipmentMode.CommandHandler
                     UpdatedAt = DateTime.UtcNow
                 };
 
-                var result = await _repository.CreateShipmentModeAsync(entity);
+                var result = await _shipmentModeRepository.CreateShipmentModeAsync(createShipment);
 
                 return new ResponseEntity<int>
                 {
                     Result = result,
-                    StatusCode = result > 0 ? 201 : 400,
+                    StatusCode = result > 0 ? StatusCodes.Status201Created : StatusCodes.Status400BadRequest,
                     Success = result > 0,
                     Message = result > 0 ? "Shipment Mode created successfully." : "Failed to create Shipment Mode."
                 };
@@ -55,7 +50,7 @@ namespace Core.Application.ShipmentMode.CommandHandler
                 return new ResponseEntity<int>
                 {
                     Result = 0,
-                    StatusCode = 500,
+                    StatusCode = StatusCodes.Status500InternalServerError,
                     Success = false,
                     Message = $"Error creating Shipment Mode: {ex.Message}"
                 };

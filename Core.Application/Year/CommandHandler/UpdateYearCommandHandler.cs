@@ -3,19 +3,20 @@ using Core.Domain.Models.Common;
 using Core.Domain.Models.Entity;
 using Core.Infrastructure.IRepository.Years;
 using MediatR;
+using Microsoft.AspNetCore.Http;
 
 namespace Core.Application.Years.CommandHandler
 {
-    public class UpdateYearHandler : IRequestHandler<UpdateYearCommand, ResponseEntity<bool>>
+    public class UpdateYearCommandHandler : IRequestHandler<UpdateYearCommand, ResponseEntity<bool>>
     {
-        private readonly IYearRepository _repository;
-        public UpdateYearHandler(IYearRepository repository) => _repository = repository;
+        private readonly IYearRepository _yearRepository;
+        public UpdateYearCommandHandler(IYearRepository yearRepository) => _yearRepository = yearRepository;
 
         public async Task<ResponseEntity<bool>> Handle(UpdateYearCommand request, CancellationToken cancellationToken)
         {
             try
             {
-                var entity = new Year
+                var updatedYear = new Year
                 {
                     ExtId = request.ExtId,
                     YearNumber = request.YearNumber,
@@ -30,11 +31,11 @@ namespace Core.Application.Years.CommandHandler
                     UpdatedBy = request.UpdatedBy,
                     UpdatedAt = DateTime.UtcNow
                 };
-                var success = await _repository.UpdateYearByExtIdAsync(entity);
+                var success = await _yearRepository.UpdateYearByExtIdAsync(updatedYear);
                 return new ResponseEntity<bool>
                 {
                     Result = success,
-                    StatusCode = success ? 200 : 400,
+                    StatusCode = success ? StatusCodes.Status200OK : StatusCodes.Status400BadRequest,
                     Success = success,
                     Message = success ? "Year updated successfully" : "Failed to update"
                 };
@@ -43,7 +44,7 @@ namespace Core.Application.Years.CommandHandler
             {
                 return new ResponseEntity<bool>
                 {
-                    StatusCode = 500,
+                    StatusCode = StatusCodes.Status500InternalServerError,
                     Success = false,
                     Message = $"Error updating Year: {ex.Message}"
                 };

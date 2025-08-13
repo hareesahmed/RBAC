@@ -27,7 +27,7 @@ namespace Core.API.Controllers
         [HttpGet("GetShipmentModeByExtId")]
         public async Task<IActionResult> GetShipmentModeByExtId(Guid extId)
         {
-            var result = await _mediator.Send(new GetShipmentModeByIdQuery { ExtId = extId });
+            var result = await _mediator.Send(new GetShipmentModeByExtIdQuery { ExtId = extId });
             return StatusCode(result.StatusCode, result);
         }
         [HttpPost("CreateShipmentMode")]

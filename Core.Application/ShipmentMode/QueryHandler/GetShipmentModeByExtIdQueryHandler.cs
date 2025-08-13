@@ -3,34 +3,29 @@ using Core.Domain.IRepository.ShipmentMode;
 using Core.Domain.Models.Common;
 using Core.Domain.Models.Entity;
 using MediatR;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using Microsoft.AspNetCore.Http;
 
 namespace Core.Application.ShipmentMode.QueryHandler
 {
-    public class GetShipmentModeByIdQueryHandler : IRequestHandler<GetShipmentModeByIdQuery, ResponseEntity<ShipmentModes>>
+    public class GetShipmentModeByExtIdQueryHandler : IRequestHandler<GetShipmentModeByExtIdQuery, ResponseEntity<ShipmentModes>>
     {
-        private readonly IShipmentModeRepository _repository;
-        public GetShipmentModeByIdQueryHandler(IShipmentModeRepository repository)
+        private readonly IShipmentModeRepository _shipmentModeRepository;
+        public GetShipmentModeByExtIdQueryHandler(IShipmentModeRepository shipmentModeRepository)
         {
-            _repository = repository;
+            _shipmentModeRepository = shipmentModeRepository;
         }
 
-        public async Task<ResponseEntity<ShipmentModes>> Handle(GetShipmentModeByIdQuery request, CancellationToken cancellationToken)
+        public async Task<ResponseEntity<ShipmentModes>> Handle(GetShipmentModeByExtIdQuery request, CancellationToken cancellationToken)
         {
             try
             {
-                var result = await _repository.GetShipmentModeByExtIdAsync(request.ExtId);
-
+                var result = await _shipmentModeRepository.GetShipmentModeByExtIdAsync(request.ExtId);
                 if (result == null)
                 {
                     return new ResponseEntity<ShipmentModes>
                     {
                         Result = null,
-                        StatusCode = 404,
+                        StatusCode = StatusCodes.Status404NotFound,
                         Success = false,
                         Message = "Shipment mode not found."
                     };
@@ -39,7 +34,7 @@ namespace Core.Application.ShipmentMode.QueryHandler
                 return new ResponseEntity<ShipmentModes>
                 {
                     Result = result,
-                    StatusCode = 200,
+                    StatusCode = StatusCodes.Status200OK,
                     Success = true,
                     Message = "Shipment mode retrieved successfully."
                 };
@@ -49,7 +44,7 @@ namespace Core.Application.ShipmentMode.QueryHandler
                 return new ResponseEntity<ShipmentModes>
                 {
                     Result = null,
-                    StatusCode = 500,
+                    StatusCode = StatusCodes.Status500InternalServerError,
                     Success = false,
                     Message = $"Error retrieving shipment mode: {ex.Message}"
                 };

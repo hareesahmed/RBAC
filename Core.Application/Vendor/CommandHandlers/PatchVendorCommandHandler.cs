@@ -2,13 +2,13 @@
 using Core.Domain.IRepository.Vendor;
 using Core.Domain.Models.Common;
 using MediatR;
+using Microsoft.AspNetCore.Http;
 
 namespace Core.Application.Vendor.CommandHandlers
 {
     public class PatchVendorCommandHandler : IRequestHandler<PatchVendorCommand, ResponseEntity<bool>>
     {
         private readonly IVendorRepository _vendorRepository;
-
         public PatchVendorCommandHandler(IVendorRepository vendorRepository)
         {
           _vendorRepository = vendorRepository;
@@ -23,7 +23,7 @@ namespace Core.Application.Vendor.CommandHandlers
                 {
                     Result = result,
                     Success = true,
-                    StatusCode = 200,
+                    StatusCode = StatusCodes.Status200OK,
                     Message = "Vendor patched successfully"
                 };
             }
@@ -33,7 +33,7 @@ namespace Core.Application.Vendor.CommandHandlers
                 {
                     Result = false,
                     Success = false,
-                    StatusCode = 500,
+                    StatusCode = StatusCodes.Status500InternalServerError,
                     Message = $"Error patching vendor: {ex.Message}"
                 };
             }
