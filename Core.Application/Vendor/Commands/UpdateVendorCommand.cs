@@ -4,9 +4,10 @@ using MediatR;
 
 namespace Core.Application.Vendor.Commands
 {
-    public class UpdateVendorCommand :VendorDto, IRequest<ResponseEntity<bool>>
+    public class UpdateVendorCommand: IRequest<ResponseEntity<bool>>
     {
-        public Guid ExtId { get; set; } 
+        public Guid ExtId { get; set; }
+        public VendorDto Vendor { get; set; }
     }
 
 }

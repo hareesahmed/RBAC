@@ -32,18 +32,12 @@ namespace Core.API.Controllers
             var result = await _mediator.Send(command);
             return StatusCode(result.StatusCode, result);
         }
-        [HttpPut("UpdateVendorsByExtId")]
+        [HttpPatch("UpdateVendorsByExtId")]
         public async Task<IActionResult> UpdateVendorsByExtId([FromBody] UpdateVendorCommand command)
         {
             var result =await _mediator.Send(command);
             return StatusCode(result.StatusCode, result);
         }
-        //[HttpPatch]
-        //public async Task<IActionResult> PatchVendor([FromBody] PatchVendorCommand vendor)
-        //{
-        //    var result = await _mediator.Send(vendor);
-        //    return StatusCode(result.StatusCode, result);
-        //}
         [HttpDelete("DeleteVendorsByExtId")]
         public async Task<IActionResult> DeleteVendorsByExtId(Guid extId)
         {

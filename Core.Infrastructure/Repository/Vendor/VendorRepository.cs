@@ -73,24 +73,9 @@ namespace Core.Infrastructure.Repository.Vendor
             {
                 PropertyNamingPolicy = null
             });
-            var updateVendorByExtIdQuery = "SELECT core_schema.update_vendor(@ExtId::uuid, @VendorJson::json);";
+            var updateVendorByExtIdQuery = "SELECT core_schema.patch_vendor(@ExtId, @VendorJson::jsonb);";
             var result = await connection.ExecuteScalarAsync<bool>(updateVendorByExtIdQuery, new { ExtId = extId, VendorJson = json });
             return result;
-        }
-
-        public async Task<bool> PatchVendorByExtIdAsync(Guid extId, VendorDto vendor)
-        {
-            using var connection = _dapperContext.CreateConnection();
-            var json = JsonSerializer.Serialize(vendor, new JsonSerializerOptions
-            {
-                PropertyNamingPolicy = JsonNamingPolicy.CamelCase
-            });
-
-            var patchVendorQuery = "SELECT core_schema.patch_vendor(@ExtId, @VendorJson::json)";
-            var result = await connection.ExecuteScalarAsync<bool>(patchVendorQuery, new { ExtId = extId, VendorJson = json });
-
-            return result;
-
         }
     }
 }

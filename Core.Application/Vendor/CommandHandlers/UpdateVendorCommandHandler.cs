@@ -19,7 +19,7 @@ namespace Core.Application.Vendor.CommandHandlers
         {
             try
             {
-                var updateVendor = await _vendorRepository.UpdateVendorByExtIdAsync(request.ExtId, request);
+                var updateVendor = await _vendorRepository.UpdateVendorByExtIdAsync(request.ExtId, request.Vendor);
 
                 return new ResponseEntity<bool>
                 {
