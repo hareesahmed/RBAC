@@ -28,7 +28,7 @@ namespace Core.API.Controllers
         [HttpGet("GetContactsByExtId")]
         public async Task<IActionResult> GetContactsByExtId(Guid extId)
         {
-            var response = await _mediator.Send(new GetContactByIdQuery(extId));
+            var response = await _mediator.Send(new GetContactByExtIdQuery(extId));
             return StatusCode(response.StatusCode, response);
         }
 

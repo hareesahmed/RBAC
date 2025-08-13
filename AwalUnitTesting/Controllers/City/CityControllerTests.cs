@@ -56,7 +56,7 @@ namespace AwalUnitTesting.Controllers.Cities
             };
 
             _mediatorMock
-                .Setup(m => m.Send(It.Is<GetCityByIdQuery>(q => q.extId == cityId), It.IsAny<CancellationToken>()))
+                .Setup(m => m.Send(It.Is<GetCityByExtIdQuery>(q => q.extId == cityId), It.IsAny<CancellationToken>()))
                 .ReturnsAsync(response);
 
             var result = await _controller.GetCityByExtId(cityId);

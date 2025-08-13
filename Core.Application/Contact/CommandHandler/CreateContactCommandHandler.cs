@@ -3,21 +3,22 @@ using Core.Domain.IRepository.Contact;
 using Core.Domain.Models.Common;
 using Core.Domain.Models.Entity;
 using MediatR;
+using Microsoft.AspNetCore.Http;
 
 namespace Core.Application.Contact.CommandHandler
 {
     public class CreateContactCommandHandler : IRequestHandler<CreateContactCommand, ResponseEntity<Guid>>
     {
-        private readonly IContactRepository _repository;
-        public CreateContactCommandHandler(IContactRepository repository)
+        private readonly IContactRepository _contactRepository;
+        public CreateContactCommandHandler(IContactRepository contactRepository)
         {
-            _repository = repository;
+            _contactRepository = contactRepository;
         }
         public async Task<ResponseEntity<Guid>> Handle(CreateContactCommand request, CancellationToken cancellationToken)
         {
             try
             {
-                var entity = new Contacts
+                var contactEntity = new Contacts
                 {
                     ExtId = Guid.NewGuid(), 
                     ContactName = request.ContactName,
@@ -28,17 +29,15 @@ namespace Core.Application.Contact.CommandHandler
                     Email = request.Email,
                     ScreenId = request.ScreenId,
                     CreatedBy = request.CreatedBy,
-                    CreatedAt = request.CreatedAt,
                     UpdatedBy = request.UpdatedBy,
-                    UpdatedAt = request.UpdatedAt,
-                    IsActive=true
+                    IsActive = true
                 };
-                var id = await _repository.CreateContactAsync(entity);
+                var response = await _contactRepository.CreateContactAsync(contactEntity);
 
                 return new ResponseEntity<Guid>
                 {
-                    Result = id,
-                    StatusCode = 201,
+                    Result = response,
+                    StatusCode = StatusCodes.Status201Created,
                     Success = true,
                     Message = "Contacts created successfully"
                 };
@@ -48,7 +47,7 @@ namespace Core.Application.Contact.CommandHandler
                 return new ResponseEntity<Guid>
                 {
                     Result = Guid.Empty,
-                    StatusCode = 500,
+                    StatusCode = StatusCodes.Status500InternalServerError,
                     Success = false,
                     Message = $"Error creating Contacts: {ex.Message}"
                 };

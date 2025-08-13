@@ -14,8 +14,8 @@ namespace Core.Application.Currencies.QueryHandler
 
         public async Task<ResponseEntity<Currency>> Handle(GetCurrencyByExtIdQuery request, CancellationToken cancellationToken)
         {
-            var data = await _currencyRepository.GetCurrencyByExtIdAsync(request.ExtId);
-            if (data == null)
+            var currencyData = await _currencyRepository.GetCurrencyByExtIdAsync(request.ExtId);
+            if (currencyData == null)
             {
                 return new ResponseEntity<Currency> 
                 {
@@ -26,7 +26,7 @@ namespace Core.Application.Currencies.QueryHandler
             }
             return new ResponseEntity<Currency>
             {
-                Result =data,
+                Result =currencyData,
                 StatusCode = StatusCodes.Status200OK,
                 Success = true,
                 Message = "Currency retrived successfully"

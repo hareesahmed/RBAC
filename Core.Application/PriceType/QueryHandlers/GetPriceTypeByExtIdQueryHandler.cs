@@ -25,7 +25,7 @@ namespace Core.Application.PriceType.QueryHandlers
                     return new ResponseEntity<PriceTypes>
                     {
                         Result = null,
-                        StatusCode = 404,
+                        StatusCode = StatusCodes.Status404NotFound,
                         Success = false,
                         Message = "Price type not found."
                     };

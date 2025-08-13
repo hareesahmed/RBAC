@@ -56,7 +56,7 @@ namespace AwalUnitTesting.Controllers.Contactss
             };
 
             _mediatorMock
-                .Setup(m => m.Send(It.Is<GetContactByIdQuery>(q => q.extId == ContactsId), It.IsAny<CancellationToken>()))
+                .Setup(m => m.Send(It.Is<GetContactByExtIdQuery>(q => q.extId == ContactsId), It.IsAny<CancellationToken>()))
                 .ReturnsAsync(response);
 
             var result = await _controller.GetContactsByExtId(ContactsId);

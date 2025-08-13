@@ -28,7 +28,7 @@ namespace Core.API.Controllers
         [HttpGet("GetCountryByExtId")]
         public async Task<IActionResult> GetCountryByExtId(Guid extId)
         {
-            var response = await _mediator.Send(new GetCountryByIdQuery(extId));
+            var response = await _mediator.Send(new GetCountryByExtIdQuery(extId));
             return StatusCode(response.StatusCode, response);
         }
 

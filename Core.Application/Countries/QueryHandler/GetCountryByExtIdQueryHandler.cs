@@ -4,37 +4,42 @@ using Core.Domain.Models.Common;
 using Core.Domain.Models.Entity;
 using MediatR;
 using Microsoft.AspNetCore.Http;
+using System.Security.AccessControl;
 
 namespace Core.Application.Countries.QueryHandler
 {
-    public class GetCountryByExtIdQueryHandler : IRequestHandler<GetCountryByIdQuery, ResponseEntity<Country>>
+    public class GetCountryByExtIdQueryHandler : IRequestHandler<GetCountryByExtIdQuery, ResponseEntity<Country>>
     {
         private readonly ICountryRepository _countryRepository;
         public GetCountryByExtIdQueryHandler(ICountryRepository countryRepository)
         {
             _countryRepository = countryRepository;
         }
-        public async Task<ResponseEntity<Country>> Handle(GetCountryByIdQuery request, CancellationToken cancellationToken)
+        public async Task<ResponseEntity<Country>> Handle(GetCountryByExtIdQuery request, CancellationToken cancellationToken)
         {
-            var response = new ResponseEntity<Country>();
             try
             {
-                var data = await _countryRepository.GetCountryByExtIdAsync(request.extId);
-                if (data == null)
+                var cityData = await _countryRepository.GetCountryByExtIdAsync(request.extId);
+                if (cityData == null)
                     throw new Exception("Country not found");
-
-                response.Result = data;
-                response.StatusCode = StatusCodes.Status200OK;
-                response.Success = true;
-                response.Message = "Country retrieved successfully";
+                return new ResponseEntity<Country>
+                {
+                    Result = cityData,
+                    StatusCode = StatusCodes.Status200OK,
+                    Success = true,
+                    Message = "Country retrieved successfully"
+                };
             }
             catch (Exception ex)
             {
-                response.StatusCode = StatusCodes.Status500InternalServerError;
-                response.Success = false;
-                response.Message = $"Error retrieving Country: {ex.Message}";
+                return new ResponseEntity<Country>
+                {
+                    Result = null,
+                    StatusCode = StatusCodes.Status500InternalServerError,
+                    Success = false,
+                    Message = $"Error retrieving Country: {ex.Message}"
+                };
             }
-            return response;
         }
     }
 }

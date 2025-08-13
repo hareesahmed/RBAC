@@ -3,27 +3,28 @@ using Core.Domain.IRepository.Contact;
 using Core.Domain.Models.Common;
 using Core.Domain.Models.Entity;
 using MediatR;
+using Microsoft.AspNetCore.Http;
 
 namespace Core.Application.Contact.QueryHandler
 {
     public class GetAllContactQueryHandler : IRequestHandler<GetAllContactQuery, ResponseEntity<IEnumerable<Contacts>>>
     {
-        private readonly IContactRepository _repository;
+        private readonly IContactRepository _contactRepository;
 
-        public GetAllContactQueryHandler(IContactRepository repository)
+        public GetAllContactQueryHandler(IContactRepository contactRepository)
         {
-            _repository = repository;
+            _contactRepository = contactRepository;
         }
         public async Task<ResponseEntity<IEnumerable<Contacts>>> Handle(GetAllContactQuery request, CancellationToken cancellationToken)
         {
             try
             {
-                var data = await _repository.GetAllContactAsync();
+                var contactEntity = await _contactRepository.GetAllContactAsync();
 
                 return new ResponseEntity<IEnumerable<Contacts>>
                 {
-                    Result = data,
-                    StatusCode = 200,
+                    Result = contactEntity,
+                    StatusCode = StatusCodes.Status200OK,
                     Success = true,
                     Message = "Contacts retrieved successfully"
                 };
@@ -33,7 +34,7 @@ namespace Core.Application.Contact.QueryHandler
                 return new ResponseEntity<IEnumerable<Contacts>>
                 {
                     Result = null,
-                    StatusCode = 500,
+                    StatusCode = StatusCodes.Status500InternalServerError,
                     Success = false,
                     Message = $"Error retrieving Contacts: {ex.Message}"
                 };

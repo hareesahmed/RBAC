@@ -3,10 +3,11 @@ using Core.Domain.IRepository.Cities;
 using Core.Domain.Models.Common;
 using Core.Domain.Models.Entity;
 using MediatR;
+using Microsoft.AspNetCore.Http;
 
 namespace Core.Application.Cities.QueryHandler
 {
-    public class GetCityByExtIdQueryHandler : IRequestHandler<GetCityByIdQuery, ResponseEntity<City>>
+    public class GetCityByExtIdQueryHandler : IRequestHandler<GetCityByExtIdQuery, ResponseEntity<City>>
     {
         private readonly ICityRepository _cityRepository;
         public GetCityByExtIdQueryHandler(ICityRepository cityRepository)
@@ -14,27 +15,29 @@ namespace Core.Application.Cities.QueryHandler
             _cityRepository = cityRepository;
         }
 
-        public async Task<ResponseEntity<City>> Handle(GetCityByIdQuery request, CancellationToken cancellationToken)
+        public async Task<ResponseEntity<City>> Handle(GetCityByExtIdQuery request, CancellationToken cancellationToken)
         {
-            var response = new ResponseEntity<City>();
             try
             {
-                var data = await _cityRepository.GetCityByExtIdAsync(request.extId);
-                if (data == null)
-                    throw new Exception("City not found");
-
-                response.Result = data;
-                response.StatusCode = 200;
-                response.Success = true;
-                response.Message = "City retrieved successfully";
+                var cityData = await _cityRepository.GetCityByExtIdAsync(request.extId);
+                return new ResponseEntity<City>
+                {
+                    Result = cityData,
+                    StatusCode = StatusCodes.Status200OK,
+                    Success = true,
+                    Message = "City retrieved successfully"
+                };
             }
             catch (Exception ex)
             {
-                response.StatusCode = 500;
-                response.Success = false;
-                response.Message = $"Error retrieving city: {ex.Message}";
+                return new ResponseEntity<City>
+                {
+                    Result = null,
+                    StatusCode = StatusCodes.Status500InternalServerError,
+                    Success = false,
+                    Message = $"Error retrieving city: {ex.Message}"
+                };
             }
-            return response;
         }
     }
 }

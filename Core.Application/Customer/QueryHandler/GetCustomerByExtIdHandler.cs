@@ -7,7 +7,7 @@ using Microsoft.AspNetCore.Http;
 
 namespace Core.Application.Customer.QueryHandler
 {
-    public class GetCustomerByExtIdHandler : IRequestHandler<GetCustomerByIdQuery, ResponseEntity<Customers>>
+    public class GetCustomerByExtIdHandler : IRequestHandler<GetCustomerByExtIdQuery, ResponseEntity<Customers>>
     {
         private readonly ICustomerRepository _customerRepository;
         public GetCustomerByExtIdHandler(ICustomerRepository customerRepository)
@@ -15,7 +15,7 @@ namespace Core.Application.Customer.QueryHandler
             _customerRepository = customerRepository;
         }
 
-        public async Task<ResponseEntity<Customers>> Handle(GetCustomerByIdQuery request, CancellationToken cancellationToken)
+        public async Task<ResponseEntity<Customers>> Handle(GetCustomerByExtIdQuery request, CancellationToken cancellationToken)
         {
             try
             {

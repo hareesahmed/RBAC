@@ -56,7 +56,7 @@ namespace AwalUnitTesting.Controllers.Countries
             };
 
             _mediatorMock
-                .Setup(m => m.Send(It.Is<GetCountryByIdQuery>(q => q.extId == countryId), It.IsAny<CancellationToken>()))
+                .Setup(m => m.Send(It.Is<GetCountryByExtIdQuery>(q => q.extId == countryId), It.IsAny<CancellationToken>()))
                 .ReturnsAsync(response);
 
             var result = await _controller.GetCountryByExtId(countryId);

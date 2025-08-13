@@ -18,10 +18,10 @@ namespace Core.Application.Countries.QueryHandler
         {
             try
             {
-                var data = await _countryRepository.GetAllCountryAsync();
+                var cityData = await _countryRepository.GetAllCountryAsync();
                 return new ResponseEntity<IEnumerable<Country>>
                 {
-                    Result = data,
+                    Result = cityData,
                     StatusCode = StatusCodes.Status200OK,
                     Success = true,
                     Message = "Country retrieved successfully"

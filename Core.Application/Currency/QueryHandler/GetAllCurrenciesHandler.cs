@@ -14,22 +14,28 @@ namespace Core.Application.Currencies.QueryHandler
 
         public async Task<ResponseEntity<IEnumerable<Currency>>> Handle(GetAllCurrencyQuery request, CancellationToken cancellationToken)
         {
-            var response = new ResponseEntity<IEnumerable<Currency>>();
+            
             try
             {
                 var data = await _currencyRepository.GetAllCurrencyAsync();
-                response.Result = data;
-                response.StatusCode = StatusCodes.Status200OK;
-                response.Success = true;
-                response.Message = "Currency retrieved successfully";
+                return new ResponseEntity<IEnumerable<Currency>>
+                {
+                    Result = data,
+                    StatusCode = StatusCodes.Status200OK,
+                    Success = true,
+                    Message = "Currencies retrieved successfully"
+                };
             }
             catch (Exception ex)
             {
-                response.StatusCode = StatusCodes.Status500InternalServerError;
-                response.Success = false;
-                response.Message = $"Error retrieving Currency: {ex.Message}";
+                return new ResponseEntity<IEnumerable<Currency>>
+                {
+                    Result = null,
+                    StatusCode = StatusCodes.Status500InternalServerError,
+                    Success = false,
+                    Message = $"Error retrieving Currencies: {ex.Message}"
+                };      
             }
-            return response;
         }
     }
 }

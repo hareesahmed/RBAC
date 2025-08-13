@@ -32,7 +32,7 @@ namespace AwalUnitTesting.Controllers.Customer
             };
 
             _mediatorMock
-                .Setup(m => m.Send(It.Is<GetCustomerByIdQuery>(q => q.ExtId == customerId), It.IsAny<CancellationToken>()))
+                .Setup(m => m.Send(It.Is<GetCustomerByExtIdQuery>(q => q.ExtId == customerId), It.IsAny<CancellationToken>()))
                 .ReturnsAsync(response);
 
             var result = await _controller.GetCustomerByExtId(customerId);

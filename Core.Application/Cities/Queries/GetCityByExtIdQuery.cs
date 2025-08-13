@@ -9,5 +9,5 @@ using System.Threading.Tasks;
 
 namespace Core.Application.Cities.Queries
 {
-    public record GetCityByIdQuery(Guid extId) : IRequest<ResponseEntity<City>>;
+    public record GetCityByExtIdQuery(Guid extId) : IRequest<ResponseEntity<City>>;
 }
