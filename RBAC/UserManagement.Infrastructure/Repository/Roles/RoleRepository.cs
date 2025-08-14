@@ -1,5 +1,6 @@
 ﻿using Dapper;
 using UserManagement.Domain.IRepository.Roles;
+using UserManagement.Domain.Models.Common;
 using UserManagement.Domain.Models.Entity;
 using UserManagement.Infrastructure.DbConnection;
 
@@ -104,5 +105,30 @@ namespace UserManagement.Infrastructure.Repository.Roles
             var response = await connection.ExecuteAsync(deleteRoleQuery, new { extId });
             return response > 0;
         }
+        public async Task<ResponseEntity<List<string>>> GetRoleByUserName(string userName)
+        {
+            var sql = @"
+            SELECT r.role_name        
+            FROM manage_users.users AS u
+            LEFT JOIN manage_users.user_roles AS ur ON ur.user_id = u.id
+            LEFT JOIN manage_users.roles AS r ON ur.role_id = r.id
+            WHERE u.username = @UserName";
+
+            using (var connection = await _dapperContext.GetOpenConnectionAsync())
+            {
+                var roles = (await connection.QueryAsync<string>(
+                    sql,
+                    new { UserName = userName }
+                )).ToList();
+
+                return new ResponseEntity<List<string>>
+                {
+                    Result = roles,
+                    Success = true,
+                    Message = roles.Any() ? "Roles found successfully" : "No roles found."
+                };
+            }
+        }
+
     }
 }

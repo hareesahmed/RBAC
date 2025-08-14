@@ -23,3 +23,16 @@
 /RBAC/UserManagement.Infrastructure/bin/Release/net8.0
 /RBAC/UserManagement.UnitTesting/bin/Debug/net8.0
 /RBAC/UserManagement.UnitTesting/obj
+<<<<<<< Updated upstream
+/RBAC/Shared.JWTMiddleware/obj
+=======
+/RBAC/AwalERP/obj/Debug/net6.0
+
+# Ignore Visual Studio folders
+.vs/
+
+# Ignore all bin and obj folders across all projects
+**/bin/
+**/obj/
+
+>>>>>>> Stashed changes

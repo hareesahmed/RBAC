@@ -1,6 +1,7 @@
 ﻿using Dapper;
 using Microsoft.AspNetCore.Http;
 using UserManagement.Domain.IRepository.Users;
+using UserManagement.Domain.Models.Common;
 using UserManagement.Domain.Models.Entity;
 using UserManagement.Domain.Models.Responses;
 using UserManagement.Infrastructure.DbConnection;
@@ -51,7 +52,7 @@ namespace UserManagement.Infrastructure.Repository.Users
             var result = await connection.ExecuteAsync(createUserQuery, user);
             return result > 0 ? user.ExtId : Guid.Empty;
         }
-        
+
         public async Task<bool> UpdateUsersAsync(User user)
         {
             using var connection = await _dapperContext.GetOpenConnectionAsync();

@@ -1,9 +1,5 @@
-﻿using UserManagement.Domain.Models.Entity;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using UserManagement.Domain.Models.Common;
+using UserManagement.Domain.Models.Entity;
 
 namespace UserManagement.Domain.IRepository.Roles
 {
@@ -14,5 +10,6 @@ namespace UserManagement.Domain.IRepository.Roles
         Task<Guid> CreateRoleAsync(Role role);
         Task<bool> UpdateRoleAsync(Role role);
         Task<bool> DeleteRoleByExtId(Guid ExtId);
+        Task<ResponseEntity<List<string>>> GetRoleByUserName(string UserName);
     }
 }

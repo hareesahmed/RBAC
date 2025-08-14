@@ -25,10 +25,17 @@ namespace UserManagement.API.Controllers
         }
 
         [HttpGet("GetRoleByExtId")]
-        public async Task<IActionResult> GetRoleByExtId(Guid extId)
+        public async Task<IActionResult> GetRoleByExtId(Guid extId) 
         {
             var result = await _mediator.Send(new GetRoleByIdQuery { ExtId = extId });
             return StatusCode(result.StatusCode, result);
+        }
+
+        [HttpGet("GetRolesByUserName")]
+        public async Task<IActionResult> GetUserRolesByUserName(string userName)
+        {
+            var roleList = await _mediator.Send(new GetRoleByUserNameQuery(userName));
+            return Ok(roleList);
         }
 
         [HttpPost("CreateRole")]

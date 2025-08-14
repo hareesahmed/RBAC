@@ -9,7 +9,7 @@ using UserManagement.Domain.Models.Requests;
 
 namespace UserManagement.API.Controllers
 {
-    [Route("api/v1/[controller]")]
+    [Route("api/v1/auth")]
     [ApiController]
     [Tags("Authentication")]
     public class AuthController : ControllerBase
