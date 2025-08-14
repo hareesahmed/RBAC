@@ -38,7 +38,7 @@ namespace UserManagement.Application.Users.Handlers
                 Result = true,
                 Success = true,
                 StatusCode = StatusCodes.Status200OK,
-                Message = "User deleted successfully"
+                Message = "User updated successfully"
             };
         }
     }

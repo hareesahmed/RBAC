@@ -9,6 +9,7 @@ namespace UserManagement.API.Controllers
 {
     [ApiController]
     [Route("api/v1/menuitems")]
+    [Tags("Menu Items")]
     public class MenuItemsController : ControllerBase
     {
         private readonly IMediator _mediator;

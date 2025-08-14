@@ -23,5 +23,6 @@ namespace UserManagement.Application.MenuItems.Commands
         public string Metadata { get; set; } = "{}";
         public bool IsActive { get; set; }
         public int CreatedBy { get; set; }
+        public int UpdatedBy { get; set; }
     }
 }

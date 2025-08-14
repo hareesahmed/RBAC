@@ -35,12 +35,12 @@ namespace UserManagement.Application.ScreenActions.CommandHandlers
                     CreatedAt = DateTime.UtcNow,
                     UpdatedAt = DateTime.UtcNow
                 };
-                var id = await _screenActionRepository.CreateScreenActionsAsync(screen);
+                var result = await _screenActionRepository.CreateScreenActionsAsync(screen);
                 return new ResponseEntity<Guid>
                 {
                     Success = true,
                     StatusCode = 201,
-                    Result = id,
+                    Result = result,
                     Message = "Screen action created successfully."
                 };
             }

@@ -105,8 +105,7 @@ namespace UserManagement.Infrastructure.Repository.NavigationMenus
                 UPDATE manage_users.navigation_menus SET 
                     is_active = false, 
                     is_deleted = true,
-                    updated_by = 0,
-                    updated_at = @UpdatedAt
+                    updated_at = Now()
                 WHERE ext_id = @ExtId;
             ";
             var result = await connection.ExecuteAsync(deleteNavigationQuery, new { ExtId = extId });

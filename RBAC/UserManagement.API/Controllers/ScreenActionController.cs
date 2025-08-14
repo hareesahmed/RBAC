@@ -1,5 +1,4 @@
 ﻿using MediatR;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using UserManagement.Application.ScreenActions.Commands;
 using UserManagement.Application.ScreenActions.Queries;
@@ -30,9 +29,9 @@ namespace UserManagement.API.Controllers
         }
 
         [HttpGet("GetScreenActionByExtId")]
-        public async Task<ActionResult<ResponseEntity<ScreenAction?>>> GetScreenActionByExtId([FromQuery] Guid ExtId)
+        public async Task<ActionResult<ResponseEntity<ScreenAction?>>> GetScreenActionByExtId([FromQuery] Guid extId)
         {
-            var result = await _mediator.Send(new GetScreenActionByIdQuery { ExtId = ExtId });
+            var result = await _mediator.Send(new GetScreenActionByIdQuery { ExtId = extId });
             return StatusCode(result.StatusCode, result);
         }
 
@@ -44,16 +43,16 @@ namespace UserManagement.API.Controllers
         }
 
         [HttpPut("UpdateScreenActionByExtId")]
-        public async Task<ActionResult<ResponseEntity<bool>>> UpdateScreenAction([FromQuery] Guid ExtId, [FromBody] UpdateScreenActionCommand command)
+        public async Task<ActionResult<ResponseEntity<bool>>> UpdateScreenAction([FromQuery] Guid extId, [FromBody] UpdateScreenActionCommand command)
         {
             var result = await _mediator.Send(command);
             return StatusCode(result.StatusCode, result);
         }
 
         [HttpDelete("DeleteScreenActionByExtId")]
-        public async Task<ActionResult<ResponseEntity<bool>>> DeleteScreenAction([FromQuery] Guid ExtId)
+        public async Task<ActionResult<ResponseEntity<bool>>> DeleteScreenAction([FromQuery] Guid extId)
         {
-            var result = await _mediator.Send(new DeleteScreenActionCommand { ExtId = ExtId });
+            var result = await _mediator.Send(new DeleteScreenActionCommand { ExtId = extId });
             return StatusCode(result.StatusCode, result);
         }
     }

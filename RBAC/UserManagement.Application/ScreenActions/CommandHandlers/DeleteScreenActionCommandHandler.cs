@@ -9,7 +9,6 @@ namespace UserManagement.Application.ScreenActions.CommandHandlers
     public class DeleteScreenActionCommandHandler : IRequestHandler<DeleteScreenActionCommand, ResponseEntity<bool>>
     {
         private readonly IScreenActionRepository _screenActionRepository;
-
         public DeleteScreenActionCommandHandler(IScreenActionRepository screenActionRepository)
         {
             _screenActionRepository = screenActionRepository;

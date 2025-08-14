@@ -1,7 +1,4 @@
 ﻿using Dapper;
-using Microsoft.Extensions.Configuration;
-using Npgsql;
-using System.Data;
 using System.Text.Json;
 using UserManagement.Domain.IRepository.UserRoles;
 using UserManagement.Domain.Models.Entity;
@@ -20,7 +17,8 @@ namespace UserManagement.Infrastructure.Repository.UserRoles
         {
             using var connection = _dapperContext.CreateConnection();
             var getAllUserRoleQuery = @"SELECT 
-                    ext_id As ext_id, 
+                    id as Id,
+                    ext_id As ExtId, 
                     user_id As UserId, 
                     role_id As RoleId, 
                     assigned_at As AssignedAt, 
@@ -65,7 +63,7 @@ namespace UserManagement.Infrastructure.Repository.UserRoles
             using var connection = await _dapperContext.GetOpenConnectionAsync();
             var deleteUserRoleQuery = @"
                 UPDATE manage_users.user_roles
-                SET is_deleted = true
+                SET is_deleted = true,updated_by=Now()
                 WHERE ext_id = @extId";
 
             var result = await connection.ExecuteAsync(deleteUserRoleQuery, new { extId });

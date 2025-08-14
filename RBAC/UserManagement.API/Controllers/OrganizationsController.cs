@@ -9,6 +9,7 @@ namespace UserManagement.API.Controllers
 {
     [Route("api/v1/organizations")]
     [ApiController]
+    [Tags("Organizations")]
     public class OrganizationsController : ControllerBase
     {
         private readonly IMediator _mediator;

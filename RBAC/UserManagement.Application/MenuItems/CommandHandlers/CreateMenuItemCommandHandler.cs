@@ -36,7 +36,7 @@ namespace UserManagement.Application.MenuItems.CommandHandlers
                     IsActive = request.IsActive,
                     IsDeleted = false,
                     CreatedBy = request.CreatedBy,
-                    UpdatedBy = request.CreatedBy,
+                    UpdatedBy = request.UpdatedBy,
                     CreatedAt = DateTime.UtcNow,
                     UpdatedAt = DateTime.UtcNow
                 };
