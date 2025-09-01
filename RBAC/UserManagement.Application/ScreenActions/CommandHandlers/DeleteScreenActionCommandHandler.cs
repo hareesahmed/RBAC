@@ -16,28 +16,26 @@ namespace UserManagement.Application.ScreenActions.CommandHandlers
 
         public async Task<ResponseEntity<bool>> Handle(DeleteScreenActionCommand request, CancellationToken cancellationToken)
         {
-            try
-            {
-                var result = await _screenActionRepository.DeleteScreenActionsByExtIdAsync(request.ExtId);
+            var result = await _screenActionRepository.DeleteScreenActionsByExtIdAsync(request.ExtId);
 
-                return new ResponseEntity<bool>
-                {
-                    Result = result,
-                    Success = result,
-                    Message = result ? "Screen action deleted successfully." : "Screen action not found or already deleted.",
-                    StatusCode = result ? StatusCodes.Status200OK : StatusCodes.Status404NotFound
-                };
-            }
-            catch (Exception ex)
+            if (!result)
             {
                 return new ResponseEntity<bool>
                 {
                     Result = false,
                     Success = false,
-                    Message = $"Error deleting screen action: {ex.Message}",
-                    StatusCode = StatusCodes.Status500InternalServerError
+                    Message = "Screen action not found or already deleted.",
+                    StatusCode = StatusCodes.Status404NotFound
                 };
             }
+
+            return new ResponseEntity<bool>
+            {
+                Result = true,
+                Success = true,
+                Message = "Screen action deleted successfully.",
+                StatusCode = StatusCodes.Status200OK
+            };
         }
     }
 }

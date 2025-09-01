@@ -12,7 +12,7 @@ namespace UserManagement.Domain.IRepository.Permissions
         Task<Permission?> GetPermissionByExtIdAsync(Guid ExtId);
         Task<IEnumerable<Permission>> GetAllPermissionsAsync();
         Task<Guid> CreatePermissionAsync(Permission permission);
-        Task<bool> UpdatePermissionAsync(Permission permission);
+        Task<bool> UpdatePermissionByExtIdAsync(Permission permission);
         Task<bool> DeletePermissionByExtIdAsync(Guid ExtId);
     }
 

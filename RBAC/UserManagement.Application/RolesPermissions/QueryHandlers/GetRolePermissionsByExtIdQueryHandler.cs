@@ -1,4 +1,5 @@
 ﻿using MediatR;
+using Microsoft.AspNetCore.Http;
 using UserManagement.Application.RolesPermissions.Queries;
 using UserManagement.Domain.IRepository.RolesPermissions;
 using UserManagement.Domain.Models.Common;
@@ -22,7 +23,7 @@ namespace UserManagement.Application.RolesPermissions.QueryHandlers
                 return new ResponseEntity<RolePermission>
                 {
                     Result = null,
-                    StatusCode = 404,
+                    StatusCode = StatusCodes.Status404NotFound,
                     Success = false,
                     Message = $"RolePermission with ID '{request.ExtId}' not found."
                 };
@@ -31,7 +32,7 @@ namespace UserManagement.Application.RolesPermissions.QueryHandlers
             return new ResponseEntity<RolePermission>
             {
                 Result = result,
-                StatusCode = 200,
+                StatusCode = StatusCodes.Status200OK,
                 Success = true,
                 Message = "RolePermission retrieved successfully."
             };

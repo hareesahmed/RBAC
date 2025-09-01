@@ -1,4 +1,5 @@
 ﻿using MediatR;
+using Microsoft.AspNetCore.Http;
 using UserManagement.Application.Permissions.Queries;
 using UserManagement.Domain.IRepository.Permissions;
 using UserManagement.Domain.Models.Common;
@@ -6,10 +7,10 @@ using UserManagement.Domain.Models.Entity;
 
 namespace UserManagement.Application.Permissions.QueryHandlers
 {
-    public class GetByIdPermissionQueryHandler : IRequestHandler<GetByExtIdPermissionQuery, ResponseEntity<Permission>>
+    public class GetByExtIdPermissionQueryHandler : IRequestHandler<GetByExtIdPermissionQuery, ResponseEntity<Permission>>
     {
         private readonly IPermissionRepository _permissionRepository;
-        public GetByIdPermissionQueryHandler(IPermissionRepository permissionRepository) => _permissionRepository = permissionRepository;
+        public GetByExtIdPermissionQueryHandler(IPermissionRepository permissionRepository) => _permissionRepository = permissionRepository;
 
         public async Task<ResponseEntity<Permission>> Handle(GetByExtIdPermissionQuery request, CancellationToken cancellationToken)
         {
@@ -19,7 +20,7 @@ namespace UserManagement.Application.Permissions.QueryHandlers
                 return new ResponseEntity<Permission>
                 {
                     Result = null,
-                    StatusCode = 404,
+                    StatusCode = StatusCodes.Status404NotFound,
                     Success = false,
                     Message = $"Permission with ID '{request.ExtId}' not found."
                 };
@@ -28,7 +29,7 @@ namespace UserManagement.Application.Permissions.QueryHandlers
             return new ResponseEntity<Permission>
             {
                 Result = permission,
-                StatusCode = 200,
+                StatusCode = StatusCodes.Status200OK,
                 Success = true,
                 Message = "Permission retrieved successfully."
             };

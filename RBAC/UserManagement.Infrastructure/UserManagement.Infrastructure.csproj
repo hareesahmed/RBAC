@@ -5,26 +5,132 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
   </PropertyGroup>
+	<ItemGroup>
 
-  <ItemGroup>
-    <PackageReference Include="BCrypt.Net-Next" Version="4.0.3" />
-	  <PackageReference Include="Dapper" Version="2.1.66" />
-	  <PackageReference Include="MediatR" Version="8.1.0" />
-	  <PackageReference Include="MediatR.Extensions.Microsoft.DependencyInjection" Version="8.1.0" />
-	  <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="8.0.17" />
-	  <PackageReference Include="Microsoft.EntityFrameworkCore" Version="8.0.17" />
-	  <PackageReference Include="Microsoft.Extensions.Configuration.Abstractions" Version="8.0.0" />
-	  <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="8.0.3" />
-	  <PackageReference Include="Npgsql" Version="8.0.7" />
-	  <PackageReference Include="Serilog.AspNetCore" Version="8.0.3" />
-	  <PackageReference Include="Serilog.Extensions.Hosting" Version="8.0.0" />
-	  <PackageReference Include="Swashbuckle.AspNetCore" Version="8.1.4" />
-	  <PackageReference Include="System.IdentityModel.Tokens.Jwt" Version="8.12.1" />
-	  <PackageReference Include="System.Text.Json" Version="8.0.5" />
+		<!-- Data Access -->
+		<PackageReference Include="Dapper" Version="2.1.66" />
+		<PackageReference Include="Microsoft.EntityFrameworkCore" Version="8.0.17" />
+		<PackageReference Include="Npgsql" Version="8.0.7" />
+		<PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+		<PackageReference Include="System.Text.Json" Version="8.0.5" />
+	</ItemGroup>
+	<ItemGroup>
+     <ProjectReference Include="..\UserManagement.Common\UserManagement.Common.csproj" />
+     <ProjectReference Include="..\UserManagement.Domain\UserManagement.Domain.csproj" />
   </ItemGroup>
 
   <ItemGroup>
-     <ProjectReference Include="..\UserManagement.Domain\UserManagement.Domain.csproj" />
+    <Compile Update="ResourceFiles\MenuItemQueries.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>MenuItemQueries.resx</DependentUpon>
+    </Compile>
+    <Compile Update="ResourceFiles\MicroserviceQueries.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>MicroserviceQueries.resx</DependentUpon>
+    </Compile>
+    <Compile Update="ResourceFiles\NavigationMenusQueries.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>NavigationMenusQueries.resx</DependentUpon>
+    </Compile>
+    <Compile Update="ResourceFiles\OrganizationQueries.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>OrganizationQueries.resx</DependentUpon>
+    </Compile>
+    <Compile Update="ResourceFiles\PermissionQueries.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>PermissionQueries.resx</DependentUpon>
+    </Compile>
+    <Compile Update="ResourceFiles\ResourcesQueries.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>ResourcesQueries.resx</DependentUpon>
+    </Compile>
+    <Compile Update="ResourceFiles\RolePermissionQueries.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>RolePermissionQueries.resx</DependentUpon>
+    </Compile>
+    <Compile Update="ResourceFiles\RoleQueries.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>RoleQueries.resx</DependentUpon>
+    </Compile>
+    <Compile Update="ResourceFiles\ScreenActionQueries.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>ScreenActionQueries.resx</DependentUpon>
+    </Compile>
+    <Compile Update="ResourceFiles\ScreenQueries.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>ScreenQueries.resx</DependentUpon>
+    </Compile>
+    <Compile Update="ResourceFiles\UserRoleQueries.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>UserRoleQueries.resx</DependentUpon>
+    </Compile>
+    <Compile Update="ResourceFiles\UsersQueries.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>UsersQueries.resx</DependentUpon>
+    </Compile>
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Update="ResourceFiles\MenuItemQueries.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>MenuItemQueries.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="ResourceFiles\MicroserviceQueries.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>MicroserviceQueries.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="ResourceFiles\NavigationMenusQueries.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>NavigationMenusQueries.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="ResourceFiles\OrganizationQueries.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>OrganizationQueries.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="ResourceFiles\PermissionQueries.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>PermissionQueries.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="ResourceFiles\ResourcesQueries.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>ResourcesQueries.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="ResourceFiles\RolePermissionQueries.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>RolePermissionQueries.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="ResourceFiles\RoleQueries.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>RoleQueries.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="ResourceFiles\ScreenActionQueries.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>ScreenActionQueries.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="ResourceFiles\ScreenQueries.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>ScreenQueries.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="ResourceFiles\UserRoleQueries.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>UserRoleQueries.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="ResourceFiles\UsersQueries.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>UsersQueries.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
   </ItemGroup>
 	
 

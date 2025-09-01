@@ -29,7 +29,7 @@ namespace UserManagement.Application.Permissions.CommandHandlers
                 UpdatedAt = DateTime.UtcNow
             };
 
-            var response = await _permissionRepository.UpdatePermissionAsync(entity);
+            var response = await _permissionRepository.UpdatePermissionByExtIdAsync(entity);
 
             if (!response)
             {

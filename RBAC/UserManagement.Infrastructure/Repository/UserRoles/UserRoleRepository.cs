@@ -3,6 +3,7 @@ using System.Text.Json;
 using UserManagement.Domain.IRepository.UserRoles;
 using UserManagement.Domain.Models.Entity;
 using UserManagement.Infrastructure.DbConnection;
+using UserManagement.Infrastructure.ResourceFiles;
 
 namespace UserManagement.Infrastructure.Repository.UserRoles
 {
@@ -16,17 +17,8 @@ namespace UserManagement.Infrastructure.Repository.UserRoles
         public async Task<UserRole> GetUserRoleByExtId(Guid extId)
         {
             using var connection = _dapperContext.CreateConnection();
-            var getAllUserRoleQuery = @"SELECT 
-                    id as Id,
-                    ext_id As ExtId, 
-                    user_id As UserId, 
-                    role_id As RoleId, 
-                    assigned_at As AssignedAt, 
-                    assigned_by As AssignedBy, 
-                    expires_at As ExpiresAt, 
-                    assignment_context As AssignmentContext, 
-                    is_deleted AS IsDeleted
-                FROM manage_users.user_roles WHERE ext_id = @ExtId";
+
+            var getAllUserRoleQuery = UserRoleQueries.GetByExtId;
 
             return await connection.QueryFirstOrDefaultAsync<UserRole>(getAllUserRoleQuery, new {ExtId = extId });
         }
@@ -34,15 +26,8 @@ namespace UserManagement.Infrastructure.Repository.UserRoles
         public async Task<Guid> InsertUserRoleAsync(UserRole userRole)
         {
             using var connection = await _dapperContext.GetOpenConnectionAsync();
-            var insertUserRoles = @"
-                     INSERT INTO manage_users.user_roles (
-                         ext_id, user_id, role_id, assigned_at, assigned_by, expires_at,
-                        assignment_context
-                     )
-                     VALUES (
-                         @ExtId, @UserId, @RoleId, @AssignedAt, @AssignedBy, @ExpiresAt,
-                          @AssignmentContext :: jsonb
-                     )RETURNING ext_id;";
+
+            var insertUserRoles = UserRoleQueries.Post;
             var parameters = new
             {
                 userRole.ExtId,
@@ -61,10 +46,8 @@ namespace UserManagement.Infrastructure.Repository.UserRoles
         public async Task<bool> DeleteUserRoleByExtId(Guid extId)
         {
             using var connection = await _dapperContext.GetOpenConnectionAsync();
-            var deleteUserRoleQuery = @"
-                UPDATE manage_users.user_roles
-                SET is_deleted = true,updated_by=Now()
-                WHERE ext_id = @extId";
+
+            var deleteUserRoleQuery = UserRoleQueries.Delete;
 
             var result = await connection.ExecuteAsync(deleteUserRoleQuery, new { extId });
             return result > 0;

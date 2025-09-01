@@ -15,7 +15,7 @@ namespace AuthenticationMiddleware.Services
 
         public async Task SendVerificationEmailAsync(string email, string token)
         {
-            var verificationUrl = $"https://localhost:7125/api/v1/Auth/VerifyEmail?token={token}";
+            var verificationUrl = $"https://localhost:44336/api/v1/auth/VerifyEmail?token={token}";
             var body = $@"
             <p>Hello,</p>
             <p>Thank you for registering. Please verify your email by clicking the link below:</p>

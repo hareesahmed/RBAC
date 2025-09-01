@@ -18,30 +18,15 @@ namespace UserManagement.Application.NavigationMenus.QueryHandlers
 
         public async Task<ResponseEntity<NavigationMenu?>> Handle(GetNavigationMenuByExtIdQuery request, CancellationToken cancellationToken)
         {
+            var result = await _navigationMenuRepository.GetNavigationMenuByExtIdAsync(request.ExtId);
 
-            try
+            return new ResponseEntity<NavigationMenu?>
             {
-                var result = await _navigationMenuRepository.GetNavigationMenuByExtIdAsync(request.ExtId);
-
-                return new ResponseEntity<NavigationMenu?>
-                {
-                    Result = result,
-                    Success = result != null,
-                    StatusCode = result != null ? StatusCodes.Status200OK : StatusCodes.Status404NotFound,
-                    Message = result != null ? "Navigation menu retrieved successfully." : "Navigation menu not found."
-                };
-               
-            }
-            catch (Exception ex)
-            {
-                return new ResponseEntity<NavigationMenu?>
-                {
-                   Result = null,
-                   Success = false,
-                   StatusCode = StatusCodes.Status500InternalServerError,
-                   Message = $"Error occurred: {ex.Message}",
-                }; 
-            }
+                Result = result,
+                Success = result != null,
+                StatusCode = result != null ? StatusCodes.Status200OK : StatusCodes.Status404NotFound,
+                Message = result != null ? "Navigation menu retrieved successfully." : "Navigation menu not found."
+            };
         }
     }
 }

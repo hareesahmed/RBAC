@@ -12,7 +12,7 @@ namespace UserManagement.Domain.IRepository.Microservices
         Task CreateMicroserviceAsync(Microservice microservice);
         Task<List<Microservice>> GetAllMicroserviceAsync();
         Task<Microservice?> GetMicroserviceByExtIdAsync(Guid ExtId);
-        Task<bool> UpdateMicroserviceAsync(Microservice microservice);
+        Task<bool> UpdateMicroserviceByExtIdAsync(Microservice microservice);
         Task<bool> DeleteMicroserviceAsync(Guid ExtId);
     }
 

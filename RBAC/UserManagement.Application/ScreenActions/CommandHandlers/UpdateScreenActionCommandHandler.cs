@@ -18,46 +18,33 @@ namespace UserManagement.Application.ScreenActions.CommandHandlers
 
         public async Task<ResponseEntity<bool>> Handle(UpdateScreenActionCommand request, CancellationToken cancellationToken)
         {
-            try
+            var entity = new ScreenAction
             {
-                var entity = new ScreenAction
-                {
-                    ExtId = request.ExtId,
-                    ScreenId = request.ScreenId,
-                    Name = request.Name,
-                    Code = request.Code,
-                    Description = request.Description,
-                    ActionType = request.ActionType,
-                    ButtonText = request.ButtonText,
-                    Icon = request.Icon,
-                    IsDangerous = request.IsDangerous,
-                    RequiresConfirmation = request.RequiresConfirmation,
-                    SortOrder = request.SortOrder,
-                    IsActive = request.IsActive,
-                    UpdatedBy = request.UpdatedBy,
-                    UpdatedAt = DateTime.UtcNow
-                };
+                ExtId = request.ExtId,
+                ScreenId = request.ScreenId,
+                Name = request.Name,
+                Code = request.Code,
+                Description = request.Description,
+                ActionType = request.ActionType,
+                ButtonText = request.ButtonText,
+                Icon = request.Icon,
+                IsDangerous = request.IsDangerous,
+                RequiresConfirmation = request.RequiresConfirmation,
+                SortOrder = request.SortOrder,
+                IsActive = request.IsActive,
+                UpdatedBy = request.UpdatedBy,
+                UpdatedAt = DateTime.UtcNow
+            };
 
-                var result = await _screenActionRepository.UpdateScreenActionsAsync(entity);
+            var result = await _screenActionRepository.UpdateScreenActionsAsync(entity);
 
-                return new ResponseEntity<bool>
-                {
-                    Result = result,
-                    Success = result,
-                    Message = result ? "Screen action updated successfully." : "Screen action not found or update failed.",
-                    StatusCode = result ? StatusCodes.Status200OK : StatusCodes.Status404NotFound
-                };
-            }
-            catch (Exception ex)
+            return new ResponseEntity<bool>
             {
-                return new ResponseEntity<bool>
-                {
-                    Result = false,
-                    Success = false,
-                    Message = $"Error updating screen action: {ex.Message}",
-                    StatusCode = StatusCodes.Status500InternalServerError
-                };
-            }
+                Result = result,
+                Success = result,
+                Message = result ? "Screen action updated successfully." : "Screen action not found or update failed.",
+                StatusCode = result ? StatusCodes.Status200OK : StatusCodes.Status404NotFound
+            };
         }
     }
 }

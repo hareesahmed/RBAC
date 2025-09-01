@@ -18,41 +18,30 @@ namespace UserManagement.Application.Organizations.CommandHandlers
 
         public async Task<ResponseEntity<Guid>> Handle(CreateOrganizationCommand request, CancellationToken cancellationToken)
         {
-            var response = new ResponseEntity<Guid>();
-
-            try
+            var organization = new Organization
             {
-                var organization = new Organization
-                {
-                    ExtId = Guid.NewGuid(),
-                    Name = request.Name,
-                    Code = request.Code,
-                    Domain = request.Domain,
-                    Status = request.Status,
-                    SubscriptionPlan = request.SubscriptionPlan,
-                    MaxUsers = request.MaxUsers,
-                    Settings = request.Settings,
-                    IsActive = true,
-                    CreatedAt = DateTime.UtcNow,
-                    UpdatedAt = DateTime.UtcNow
-                };
+                ExtId = Guid.NewGuid(),
+                Name = request.Name,
+                Code = request.Code,
+                Domain = request.Domain,
+                Status = request.Status,
+                SubscriptionPlan = request.SubscriptionPlan,
+                MaxUsers = request.MaxUsers,
+                Settings = request.Settings,
+                IsActive = true,
+                CreatedAt = DateTime.UtcNow,
+                UpdatedAt = DateTime.UtcNow
+            };
 
-                var organizationExtId = await _organizationRepository.CreateOrganizationAsync(organization);
+            var organizationExtId = await _organizationRepository.CreateOrganizationAsync(organization);
 
-                response.Result = organizationExtId;
-                response.Success = true;
-                response.StatusCode = StatusCodes.Status201Created;
-                response.Message = "Organization created successfully.";
-            }
-            catch (Exception ex)
+            return new ResponseEntity<Guid>
             {
-                response.Result = Guid.Empty;
-                response.Success = false;
-                response.StatusCode = StatusCodes.Status500InternalServerError;
-                response.Message = $"Error occurred: {ex.Message}";
-            }
-
-            return response;
+                Result = organizationExtId,
+                Success = true,
+                StatusCode = StatusCodes.Status201Created,
+                Message = "Organization created successfully."
+            };
         }
     }
 }

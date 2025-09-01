@@ -16,26 +16,15 @@ namespace UserManagement.Application.UserRoles.CommandHandlers
 
         public async Task<ResponseEntity<bool>> Handle(DeleteUserRoleCommand request, CancellationToken cancellationToken)
         {
-            try {
-                var isdeleted = await _userRoleRepository.DeleteUserRoleByExtId(request.ExtId);
-                return new ResponseEntity<bool>
-                {
-                    Result = true,
-                    Success = true,
-                    StatusCode = StatusCodes.Status200OK,
-                    Message = "User Role deleted successfully"
-                };
-            }
-            catch (Exception ex)
+            var isDeleted = await _userRoleRepository.DeleteUserRoleByExtId(request.ExtId);
+
+            return new ResponseEntity<bool>
             {
-                return new ResponseEntity<bool>
-                {
-                    Result = false,
-                    StatusCode = 500,
-                    Success = false,
-                    Message = $"Error Deleting User Role: {ex.Message}"
-                };
-            }
+                Result = isDeleted,
+                Success = isDeleted,
+                StatusCode = isDeleted ? StatusCodes.Status200OK : StatusCodes.Status404NotFound,
+                Message = isDeleted ? "User Role deleted successfully" : $"User Role with ID '{request.ExtId}' not found."
+            };
         }
     }
 }

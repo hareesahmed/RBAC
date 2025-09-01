@@ -4,7 +4,7 @@ using UserManagement.Domain.Models.Entity;
 
 namespace UserManagement.Application.Resources.Queries
 {
-    public record GetByIdResourcesQuery:IRequest<ResponseEntity<Resource?>>
+    public record GetResourcesByExtIdQuery:IRequest<ResponseEntity<Resource?>>
     {
         public Guid ExtId { get; set; }
     }

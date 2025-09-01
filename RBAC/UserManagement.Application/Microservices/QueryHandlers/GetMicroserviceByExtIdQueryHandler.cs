@@ -18,27 +18,20 @@ namespace UserManagement.Application.Microservices.QueryHandlers
 
         public async Task<ResponseEntity<Microservice?>> Handle(GetMicroserviceByExtIdQuery request, CancellationToken cancellationToken)
         {
-            try
+            var response = await _microserviceRepository.GetMicroserviceByExtIdAsync(request.ExtId);
+
+            if (response == null)
             {
-                var response = await _microserviceRepository.GetMicroserviceByExtIdAsync(request.ExtId);
-                return new ResponseEntity<Microservice?>
-                {
-                    Result = response,
-                    Success = response != null,
-                    StatusCode = response != null ? StatusCodes.Status200OK : StatusCodes.Status404NotFound,
-                    Message = response != null ? "Microservice retrieved successfully." : "Microservice not found."
-                }; 
+                throw new KeyNotFoundException("Microservice not found.");
             }
-            catch (Exception ex)
+
+            return new ResponseEntity<Microservice?>
             {
-                return new ResponseEntity<Microservice?>
-                {
-                    Result = null,
-                    Success = false,
-                    StatusCode = StatusCodes.Status500InternalServerError,
-                    Message = $"Error occurred: {ex.Message}"
-                };
-            }
+                Result = response,
+                Success = true,
+                StatusCode = StatusCodes.Status200OK,
+                Message = "Microservice retrieved successfully."
+            };
         }
     }
 }

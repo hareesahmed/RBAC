@@ -14,42 +14,28 @@ namespace UserManagement.Application.Permissions.CommandHandlers
 
         public async Task<ResponseEntity<Guid>> Handle(CreatePermissionCommand request, CancellationToken cancellationToken)
         {
-            try
+            var permissionEntity = new Permission
             {
-                var permissionEntity = new Permission
-                {
-                    ExtId = Guid.NewGuid(),
-                    ResourceId = request.ResourceId,
-                    Name = request.Name,
-                    Code = request.Code,
-                    Action = request.Action,
-                    Description = request.Description,
-                    IsSystemPermission = request.IsSystemPermission,
-                    CreatedAt = DateTime.UtcNow,
-                    UpdatedAt = DateTime.UtcNow
-                };
+                ExtId = Guid.NewGuid(),
+                ResourceId = request.ResourceId,
+                Name = request.Name,
+                Code = request.Code,
+                Action = request.Action,
+                Description = request.Description,
+                IsSystemPermission = request.IsSystemPermission,
+                CreatedAt = DateTime.UtcNow,
+                UpdatedAt = DateTime.UtcNow
+            };
 
-                var response = await _permissionRepository.CreatePermissionAsync(permissionEntity);
+            var response = await _permissionRepository.CreatePermissionAsync(permissionEntity);
 
-                return new ResponseEntity<Guid>
-                {
-                    Result = response,
-                    StatusCode = StatusCodes.Status201Created,
-                    Success = true,
-                    Message = "Permission created successfully"
-                };
-            }
-            catch (Exception ex)
+            return new ResponseEntity<Guid>
             {
-                return new ResponseEntity<Guid>
-                {
-                    Result = Guid.Empty,
-                    Success = false,
-                    StatusCode = StatusCodes.Status500InternalServerError,
-                    Message = $"Failed to create permission. Error: {ex.Message}"
-                };
-
-            }
+                Result = response,
+                StatusCode = StatusCodes.Status201Created,
+                Success = true,
+                Message = "Permission created successfully"
+            };
         }
     }
 }

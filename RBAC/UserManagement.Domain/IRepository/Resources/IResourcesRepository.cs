@@ -12,7 +12,7 @@ namespace UserManagement.Domain.IRepository.Resources
         Task<List<Resource>> GetAllResourcesAsync();
         Task<Resource?> GetResourceByExtIdAsync(Guid extId);
         Task<Guid> CreateResourcesAsync(Resource resource);
-        Task<bool> UpdateResourcesAsync(Resource resource);
+        Task<bool> UpdateResourcesByExtIdAsync(Resource resource);
         Task<bool> DeleteResourcesByExtIdAsync(Guid extId);
     }
 }

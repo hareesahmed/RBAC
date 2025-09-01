@@ -18,42 +18,29 @@ namespace UserManagement.Application.Roles.CommandHandlers
 
         public async Task<ResponseEntity<bool>> Handle(UpdateRoleCommand request, CancellationToken cancellationToken)
         {
-            try
+            var updatedRole = new Role
             {
-                var updatedRole = new Role
-                {
-                    ExtId = request.ExtId,
-                    OrganizationId = request.OrganizationId,
-                    Name = request.Name,
-                    Code = request.Code,
-                    Description = request.Description,
-                    RoleType = request.RoleType,
-                    IsActive = request.IsActive,
-                    IsSystemRole = request.IsSystemRole,
-                    ParentRoleId = request.ParentRoleId,
-                    UpdatedBy = request.UpdatedBy 
-                };
+                ExtId = request.ExtId,
+                OrganizationId = request.OrganizationId,
+                Name = request.Name,
+                Code = request.Code,
+                Description = request.Description,
+                RoleType = request.RoleType,
+                IsActive = request.IsActive,
+                IsSystemRole = request.IsSystemRole,
+                ParentRoleId = request.ParentRoleId,
+                UpdatedBy = request.UpdatedBy
+            };
 
-                var result = await _roleRepository.UpdateRoleAsync(updatedRole);
-                return new ResponseEntity<bool>
-                {
-                    Result = result,
-                    Success = result,
-                    Message = result ? "Role updated successfully." : "Role not found or update failed.",
-                    StatusCode = result ? StatusCodes.Status200OK : StatusCodes.Status404NotFound
-                };
-            }
-            catch (Exception ex)
+            var result = await _roleRepository.UpdateRoleAsync(updatedRole);
+
+            return new ResponseEntity<bool>
             {
-                return new ResponseEntity<bool>
-                {
-                    Result = false,
-                    Success = false,
-                    Message = $"Error deleting role: {ex.Message}",
-                    StatusCode = StatusCodes.Status500InternalServerError
-                };
-            }
+                Result = result,
+                Success = result,
+                Message = result ? "Role updated successfully." : "Role not found or update failed.",
+                StatusCode = result ? StatusCodes.Status200OK : StatusCodes.Status404NotFound
+            };
         }
     }
-
 }

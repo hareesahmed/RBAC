@@ -55,7 +55,7 @@ namespace UserManagement.UnitTesting.UnitTestCases
                 Message = "Success"
             };
 
-            _mediatorMock.Setup(x => x.Send(It.Is<GetByIdResourcesQuery>(q => q.ExtId == extId), It.IsAny<CancellationToken>())).ReturnsAsync(mockResponse);
+            _mediatorMock.Setup(x => x.Send(It.Is<GetResourcesByExtIdQuery>(q => q.ExtId == extId), It.IsAny<CancellationToken>())).ReturnsAsync(mockResponse);
 
             var result = await _controller.GetResourceByExtId(extId);
 

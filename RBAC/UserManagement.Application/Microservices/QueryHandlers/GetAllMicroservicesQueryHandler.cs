@@ -18,39 +18,26 @@ namespace UserManagement.Application.Microservices.QueryHandlers
 
         public async Task<ResponseEntity<List<Microservice>>> Handle(GetAllMicroservicesQuery request, CancellationToken cancellationToken)
         {
-            try
-            {
-                var microservicesResponse = await _microserviceRepository.GetAllMicroserviceAsync();
+            var microservicesResponse = await _microserviceRepository.GetAllMicroserviceAsync();
 
-                if (microservicesResponse == null || microservicesResponse.Count == 0)
-                {
-                    return new ResponseEntity<List<Microservice>>
-                    {
-                        Result = null,
-                        Success = false,
-                        StatusCode = StatusCodes.Status404NotFound,
-                        Message = "No microservices found."
-                    };
-                }
-
-                return new ResponseEntity<List<Microservice>>
-                {
-                    Result = microservicesResponse,
-                    Success = true,
-                    StatusCode = StatusCodes.Status200OK,
-                    Message = "Microservices retrieved successfully."
-                };
-            }
-            catch (Exception ex)
+            if (microservicesResponse == null || microservicesResponse.Count == 0)
             {
                 return new ResponseEntity<List<Microservice>>
                 {
                     Result = null,
                     Success = false,
-                    StatusCode = StatusCodes.Status500InternalServerError,
-                    Message = $"Error retrieving microservices: {ex.Message}"
+                    StatusCode = StatusCodes.Status404NotFound,
+                    Message = "No microservices found."
                 };
             }
+
+            return new ResponseEntity<List<Microservice>>
+            {
+                Result = microservicesResponse,
+                Success = true,
+                StatusCode = StatusCodes.Status200OK,
+                Message = "Microservices retrieved successfully."
+            };
         }
     }
 }

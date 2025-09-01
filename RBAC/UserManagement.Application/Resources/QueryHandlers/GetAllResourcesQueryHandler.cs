@@ -15,27 +15,15 @@ namespace UserManagement.Application.Resources.QueryHandlers
 
         public async Task<ResponseEntity<IEnumerable<Resource>>> Handle(GetAllResourcesQuery request, CancellationToken cancellationToken)
         {
-            try
+            var response = await _resourcesRepository.GetAllResourcesAsync();
+
+            return new ResponseEntity<IEnumerable<Resource>>
             {
-                var response = await _resourcesRepository.GetAllResourcesAsync();
-                    return new ResponseEntity<IEnumerable<Resource>>
-                    {
-                        Result = response,
-                        Success = true,
-                        Message = "Resources fetched successfully.",
-                        StatusCode = StatusCodes.Status200OK
-                    };               
-            }
-            catch (Exception ex)
-            {
-                return new ResponseEntity<IEnumerable<Resource>>
-                {
-                    Result = Enumerable.Empty<Resource>(),
-                    Success = false,
-                    Message = $"Error fetching resources: {ex.Message}",
-                    StatusCode = StatusCodes.Status500InternalServerError
-                };
-            }
+                Result = response,
+                Success = true,
+                Message = "Resources fetched successfully.",
+                StatusCode = StatusCodes.Status200OK
+            };
         }
     }
 }

@@ -1,8 +1,4 @@
-﻿using Newtonsoft.Json;
-using System;
-using System.Collections.Generic;
-
-namespace UserManagement.Domain.Models.Responses
+﻿namespace UserManagement.Domain.Models.Responses
 {
     public class LoginDTO
     {

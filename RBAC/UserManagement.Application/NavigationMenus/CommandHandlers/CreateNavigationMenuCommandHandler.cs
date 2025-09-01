@@ -18,40 +18,29 @@ namespace UserManagement.Application.NavigationMenus.CommandHandlers
 
         public async Task<ResponseEntity<Guid>> Handle(CreateNavigationMenuCommand request, CancellationToken cancellationToken)
         {
-            try
+            var navigationMenu = new NavigationMenu
             {
-                var navigationMenu = new NavigationMenu
-                {
-                    ExtId = Guid.NewGuid(),
-                    OrganizationId = request.OrganizationId,
-                    Name = request.Name,
-                    Code = request.Code,
-                    Description = request.Description,
-                    MenuType = request.MenuType,
-                    IsActive = true,
-                    IsDeleted = false,
-                    CreatedAt = DateTime.UtcNow,
-                    UpdatedAt = DateTime.UtcNow
-                };
-                var result = await _navigationMenuRepository.CreateNavigationMenuAsync(navigationMenu);
-                return new ResponseEntity<Guid>
-                {
-                    Result = result,
-                    Success = true,
-                    StatusCode = StatusCodes.Status201Created,
-                    Message = "Navigation menu created successfully."
-                };
-            }
-            catch (Exception ex)
+                ExtId = Guid.NewGuid(),
+                OrganizationId = request.OrganizationId,
+                Name = request.Name,
+                Code = request.Code,
+                Description = request.Description,
+                MenuType = request.MenuType,
+                IsActive = true,
+                IsDeleted = false,
+                CreatedAt = DateTime.UtcNow,
+                UpdatedAt = DateTime.UtcNow
+            };
+
+            var result = await _navigationMenuRepository.CreateNavigationMenuAsync(navigationMenu);
+
+            return new ResponseEntity<Guid>
             {
-                return new ResponseEntity<Guid>
-                {
-                    Result = Guid.Empty,
-                    Success = false,
-                    StatusCode = StatusCodes.Status500InternalServerError,
-                    Message = $"Error creating navigation menu: {ex.Message}"
-                };
-            }
+                Result = result,
+                Success = true,
+                StatusCode = StatusCodes.Status201Created,
+                Message = "Navigation menu created successfully."
+            };
         }
     }
 }

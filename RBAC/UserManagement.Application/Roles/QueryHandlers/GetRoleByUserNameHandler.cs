@@ -7,16 +7,16 @@ namespace UserManagement.Application.Roles.QueryHandlers
 {
     public class GetRoleByUserNameHandler : IRequestHandler<GetRoleByUserNameQuery, ResponseEntity<List<String>>>
     {
-        private readonly IRoleRepository _repository;
+        private readonly IRoleRepository _roleRepository;
 
-        public GetRoleByUserNameHandler(IRoleRepository repository)
+        public GetRoleByUserNameHandler(IRoleRepository roleRepository)
         {
-            _repository = repository;
+            _roleRepository = roleRepository;
         }
 
         public async Task<ResponseEntity<List<String>>> Handle(GetRoleByUserNameQuery request, CancellationToken cancellationToken)
         {
-            return await _repository.GetRoleByUserName(request.userName);
+            return await _roleRepository.GetRoleByUserName(request.userName);
         }
     }
 }

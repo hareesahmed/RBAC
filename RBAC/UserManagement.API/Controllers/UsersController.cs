@@ -6,7 +6,8 @@ using UserManagement.Application.Users.Queries;
 namespace UserManagement.API.Controllers
 {
     [ApiController]
-    [Route("api/v1/users")]
+    [Route("api/v{version:apiVersion}/users")]
+    [ApiVersion("1.0")]
     [Tags("Users")]
     public class UsersController : ControllerBase
     {
@@ -36,7 +37,7 @@ namespace UserManagement.API.Controllers
         {
             _logger.LogInformation("Get user by ID request received: {UserId}", extId);
 
-            var response = await _mediator.Send(new GetUsersByIdQuery { ExtId = extId });
+            var response = await _mediator.Send(new GetUsersByExtIdQuery { ExtId = extId });
 
             _logger.LogInformation("User retrieved successfully: {UserId}", extId);
             return StatusCode(response.StatusCode, response);

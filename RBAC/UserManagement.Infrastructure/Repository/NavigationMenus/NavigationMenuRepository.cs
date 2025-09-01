@@ -2,6 +2,7 @@
 using UserManagement.Domain.IRepository.NavigationMenus;
 using UserManagement.Domain.Models.Entity;
 using UserManagement.Infrastructure.DbConnection;
+using UserManagement.Infrastructure.ResourceFiles;
 
 namespace UserManagement.Infrastructure.Repository.NavigationMenus
 {
@@ -16,24 +17,8 @@ namespace UserManagement.Infrastructure.Repository.NavigationMenus
         public async Task<IEnumerable<NavigationMenu>> GetAllNavigationMenuAsync()
         {
             using var connection = _dapperContext.CreateConnection();
-            var getAllNavigationQuery = @"
-                SELECT 
-                    id AS Id,
-                    ext_id AS ExtId,
-                    organization_id AS OrganizationId,
-                    name AS Name,
-                    code AS Code,
-                    description AS Description,
-                    menu_type AS MenuType,
-                    is_active AS IsActive,
-                    created_by AS CreatedBy,
-                    created_at AS CreatedAt,
-                    updated_by AS UpdatedBy,
-                    updated_at AS UpdatedAt
-                FROM manage_users.navigation_menus
-                WHERE is_active = true AND is_deleted = false
-                ORDER BY created_at DESC;
-            ";
+
+            var getAllNavigationQuery = NavigationMenusQueries.GetAll;
 
             return await connection.QueryAsync<NavigationMenu>(getAllNavigationQuery);
         }
@@ -41,23 +26,8 @@ namespace UserManagement.Infrastructure.Repository.NavigationMenus
         public async Task<NavigationMenu> GetNavigationMenuByExtIdAsync(Guid extId)
         {
             using var connection = _dapperContext.CreateConnection();
-            var getNavigationByExtIdQuery = @"
-                SELECT 
-                    id AS Id,
-                    ext_id AS ExtId,
-                    organization_id AS OrganizationId,
-                    name AS Name,
-                    code AS Code,
-                    description AS Description,
-                    menu_type AS MenuType,
-                    is_active AS IsActive,
-                    created_by AS CreatedBy,
-                    created_at AS CreatedAt,
-                    updated_by AS UpdatedBy,
-                    updated_at AS UpdatedAt
-                FROM manage_users.navigation_menus
-                WHERE ext_id = @extId AND is_active = true AND is_deleted = false;
-            ";
+
+            var getNavigationByExtIdQuery = NavigationMenusQueries.GetByExtId;
 
             return await connection.QueryFirstOrDefaultAsync<NavigationMenu>(getNavigationByExtIdQuery, new {ExtId= extId });
         }
@@ -65,18 +35,9 @@ namespace UserManagement.Infrastructure.Repository.NavigationMenus
         public async Task<Guid> CreateNavigationMenuAsync(NavigationMenu menu)
         {
             using var connection = _dapperContext.CreateConnection();
-            var insertNavigationQuery = @"
-                INSERT INTO manage_users.navigation_menus 
-                (
-                    ext_id, organization_id, name, code, description, menu_type, 
-                    is_active, is_deleted, created_by, created_at, updated_by, updated_at
-                )
-                VALUES 
-                (
-                    @ExtId, @OrganizationId, @Name, @Code, @Description, @MenuType, 
-                    true, false, @CreatedBy, @CreatedAt, @UpdatedBy, @UpdatedAt
-                );
-            ";
+
+            var insertNavigationQuery = NavigationMenusQueries.Post;
+
            var result= await connection.ExecuteAsync(insertNavigationQuery, menu);
             return result > 0 ? menu.ExtId : Guid.Empty;
         }
@@ -84,30 +45,19 @@ namespace UserManagement.Infrastructure.Repository.NavigationMenus
         public async Task<bool> UpdateNavigationMenuByExtIdAsync(NavigationMenu menu)
         {
             using var connection = _dapperContext.CreateConnection();
-            var updateNavigationQuery = @"
-                UPDATE manage_users.navigation_menus SET 
-                    name = @Name,
-                    code = @Code,
-                    description = @Description,
-                    menu_type = @MenuType,
-                    updated_by = @UpdatedBy,
-                    updated_at = @UpdatedAt
-                WHERE ext_id = @ExtId AND is_active = true AND is_deleted = false;
-            ";
+
+            var updateNavigationQuery = NavigationMenusQueries.Put;
+
             var result = await connection.ExecuteAsync(updateNavigationQuery, menu);
             return result > 0;
         }
 
         public async Task<bool> DeleteNavigationMenuByExtIdAsync(Guid extId)
         {
-            using var connection = _dapperContext.CreateConnection();
-            var deleteNavigationQuery = @"
-                UPDATE manage_users.navigation_menus SET 
-                    is_active = false, 
-                    is_deleted = true,
-                    updated_at = Now()
-                WHERE ext_id = @ExtId;
-            ";
+            using var connection = _dapperContext.CreateConnection(); 
+
+            var deleteNavigationQuery = NavigationMenusQueries.Delete; 
+
             var result = await connection.ExecuteAsync(deleteNavigationQuery, new { ExtId = extId });
             return result > 0;
         }

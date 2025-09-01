@@ -1,4 +1,5 @@
 ﻿using MediatR;
+using Microsoft.AspNetCore.Http;
 using UserManagement.Application.RolesPermissions.Commands;
 using UserManagement.Domain.IRepository.RolesPermissions;
 using UserManagement.Domain.Models.Common;
@@ -27,14 +28,14 @@ namespace UserManagement.Application.RolesPermissions.CommandHandlers
             };
 
             var result = await _rolePermissionRepository.CreateRolePermissionAsync(rolePermission);
+
             return new ResponseEntity<Guid>
             {
                 Result = result,
-                StatusCode = 201,
+                StatusCode = StatusCodes.Status201Created,
                 Success = true,
                 Message = "RolePermission created successfully"
             };
         }
     }
-
 }

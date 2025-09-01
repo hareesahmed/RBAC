@@ -10,7 +10,7 @@ using UserManagement.Domain.Models.Common;
 
 namespace UserManagement.Application.Users.Queries
 {
-    public record GetUsersByIdQuery : IRequest<ResponseEntity<User>>
+    public record GetUsersByExtIdQuery : IRequest<ResponseEntity<User>>
     {
         public Guid ExtId { get; set; }
     }

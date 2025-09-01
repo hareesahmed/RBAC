@@ -70,7 +70,7 @@ namespace UserManagement.UnitTesting.UnitTestCases
             };
 
             _mediatorMock
-                .Setup(m => m.Send(It.Is<GetMenuItemByextIdQuery>(q => q.ExtId == extId), It.IsAny<CancellationToken>()))
+                .Setup(m => m.Send(It.Is<GetMenuItemByExtIdQuery>(q => q.ExtId == extId), It.IsAny<CancellationToken>()))
                 .ReturnsAsync(expectedResponse);
 
             // Act

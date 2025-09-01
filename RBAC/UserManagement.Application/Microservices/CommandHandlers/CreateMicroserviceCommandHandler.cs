@@ -1,9 +1,9 @@
 ﻿using MediatR;
-using UserManagement.Domain.Models.Entity;
+using Microsoft.AspNetCore.Http;
 using UserManagement.Application.Microservices.Commands;
 using UserManagement.Domain.IRepository.Microservices;
 using UserManagement.Domain.Models.Common;
-using Microsoft.AspNetCore.Http;
+using UserManagement.Domain.Models.Entity;
 
 namespace UserManagement.Application.Microservices.CommandHandlers
 {
@@ -18,44 +18,32 @@ namespace UserManagement.Application.Microservices.CommandHandlers
 
         public async Task<ResponseEntity<Guid>> Handle(CreateMicroserviceCommand request, CancellationToken cancellationToken)
         {
-            try
+            var microservice = new Microservice
             {
-                var microservice = new Microservice
-                {
-                    ExtId = Guid.NewGuid(),
-                    Name = request.Name,
-                    Code = request.Code,
-                    Description = request.Description,
-                    BaseUrl = request.BaseUrl,
-                    Version = request.Version,
-                    IsActive = request.IsActive,
-                    HealthCheckEndpoint = request.HealthCheckEndpoint,
-                    DocumentationUrl = request.DocumentationUrl,
-                    IsDeleted = false,
-                    CreatedAt = DateTime.UtcNow,
-                    UpdatedAt = DateTime.UtcNow
-                };
+                ExtId = Guid.NewGuid(),
+                Name = request.Name,
+                Code = request.Code,
+                Description = request.Description,
+                BaseUrl = request.BaseUrl,
+                Version = request.Version,
+                IsActive = request.IsActive,
+                HealthCheckEndpoint = request.HealthCheckEndpoint,
+                DocumentationUrl = request.DocumentationUrl,
+                IsDeleted = false,
+                CreatedAt = DateTime.UtcNow,
+                UpdatedAt = DateTime.UtcNow
+            };
 
-                await _microserviceRepository.CreateMicroserviceAsync(microservice);
+            await _microserviceRepository.CreateMicroserviceAsync(microservice);
 
-                return new ResponseEntity<Guid>
-                {
-                    Result = microservice.ExtId,
-                    StatusCode = StatusCodes.Status201Created,
-                    Success = true,
-                    Message = "Microservice created successfully"
-                };
-            }
-            catch (Exception ex)
+            return new ResponseEntity<Guid>
             {
-                return new ResponseEntity<Guid>
-                {
-                    Result = Guid.Empty,
-                    StatusCode = StatusCodes.Status500InternalServerError,
-                    Success = false,
-                    Message = $"Error creating microservice: {ex.Message}"
-                };
-            }
+                Result = microservice.ExtId,
+                StatusCode = StatusCodes.Status201Created,
+                Success = true,
+                Message = "Microservice created successfully"
+            };
         }
+
     }
 }

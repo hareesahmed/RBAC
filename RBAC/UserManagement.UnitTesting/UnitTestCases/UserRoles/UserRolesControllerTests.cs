@@ -45,7 +45,7 @@ namespace UserManagement.UnitTesting.UnitTestCases
                 Success = true
             };
 
-            _mediatorMock.Setup(m => m.Send(It.Is<GetUserRoleByIdQuery>(q => q.extId == extId), It.IsAny<CancellationToken>())).ReturnsAsync(response);
+            _mediatorMock.Setup(m => m.Send(It.Is<GetUserRoleByExtIdQuery>(q => q.extId == extId), It.IsAny<CancellationToken>())).ReturnsAsync(response);
 
             // Act
             var result = await _controller.GetUserRoleByExtId(extId);

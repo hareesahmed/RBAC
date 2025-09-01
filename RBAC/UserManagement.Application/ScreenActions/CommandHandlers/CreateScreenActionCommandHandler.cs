@@ -1,4 +1,5 @@
 ﻿using MediatR;
+using Microsoft.AspNetCore.Http;
 using UserManagement.Application.ScreenActions.Commands;
 using UserManagement.Domain.IRepository;
 using UserManagement.Domain.Models.Common;
@@ -16,43 +17,33 @@ namespace UserManagement.Application.ScreenActions.CommandHandlers
 
         public async Task<ResponseEntity<Guid>> Handle(CreateScreenActionCommand request, CancellationToken cancellationToken)
         {
-            try
+            var screen = new ScreenAction
             {
-                var screen = new ScreenAction
-                {
-                    ExtId = Guid.NewGuid(),
-                    ScreenId = request.ScreenId,
-                    Name = request.Name,
-                    Code = request.Code,
-                    Description = request.Description,
-                    ActionType = request.ActionType,
-                    ButtonText = request.ButtonText,
-                    Icon = request.Icon,
-                    IsDangerous = request.IsDangerous,
-                    RequiresConfirmation = request.RequiresConfirmation,
-                    SortOrder = request.SortOrder,
-                    IsActive = request.IsActive,
-                    CreatedAt = DateTime.UtcNow,
-                    UpdatedAt = DateTime.UtcNow
-                };
-                var result = await _screenActionRepository.CreateScreenActionsAsync(screen);
-                return new ResponseEntity<Guid>
-                {
-                    Success = true,
-                    StatusCode = 201,
-                    Result = result,
-                    Message = "Screen action created successfully."
-                };
-            }
-            catch (Exception ex)
+                ExtId = Guid.NewGuid(),
+                ScreenId = request.ScreenId,
+                Name = request.Name,
+                Code = request.Code,
+                Description = request.Description,
+                ActionType = request.ActionType,
+                ButtonText = request.ButtonText,
+                Icon = request.Icon,
+                IsDangerous = request.IsDangerous,
+                RequiresConfirmation = request.RequiresConfirmation,
+                SortOrder = request.SortOrder,
+                IsActive = request.IsActive,
+                CreatedAt = DateTime.UtcNow,
+                UpdatedAt = DateTime.UtcNow
+            };
+
+            var result = await _screenActionRepository.CreateScreenActionsAsync(screen);
+
+            return new ResponseEntity<Guid>
             {
-                return new ResponseEntity<Guid>
-                {
-                    Success = false,
-                    StatusCode = 500,
-                    Message = $"Failed to create screen action. Error: {ex.Message}"
-                };
-            }
+                Success = true,
+                StatusCode = StatusCodes.Status201Created,
+                Result = result,
+                Message = "Screen action created successfully."
+            };
         }
     }
 }

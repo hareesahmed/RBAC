@@ -15,37 +15,24 @@ namespace UserManagement.Application.ScreenActions.QueryHandlers
 {
     public class GetAllScreenActionQueryHandler : IRequestHandler<GetAllScreenActionQuery, ResponseEntity<IEnumerable<ScreenAction>>>
     {
-        private readonly IScreenActionRepository _repository;
+        private readonly IScreenActionRepository _screenActionRepository;
 
         public GetAllScreenActionQueryHandler(IScreenActionRepository repository)
         {
-            _repository = repository;
+            _screenActionRepository = repository;
         }
 
         public async Task<ResponseEntity<IEnumerable<ScreenAction>>> Handle(GetAllScreenActionQuery request, CancellationToken cancellationToken)
         {
-            try
-            {
-                var result = await _repository.GetAllScreenActionsAsync();
+            var result = await _screenActionRepository.GetAllScreenActionsAsync();
 
-                return new ResponseEntity<IEnumerable<ScreenAction>>
-                {
-                    Result = result,
-                    Success = true,
-                    Message = "Screen actions retrieved successfully.",
-                    StatusCode = StatusCodes.Status200OK
-                };
-            }
-            catch (Exception ex)
+            return new ResponseEntity<IEnumerable<ScreenAction>>
             {
-                return new ResponseEntity<IEnumerable<ScreenAction>>
-                {
-                    Result = Enumerable.Empty<ScreenAction>(),
-                    Success = false,
-                    Message = $"Error retrieving screen actions: {ex.Message}",
-                    StatusCode = StatusCodes.Status500InternalServerError
-                };
-            }
+                Result = result,
+                Success = true,
+                Message = "Screen actions retrieved successfully.",
+                StatusCode = StatusCodes.Status200OK
+            };
         }
     }
 }

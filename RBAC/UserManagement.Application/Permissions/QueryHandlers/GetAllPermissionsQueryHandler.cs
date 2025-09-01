@@ -1,4 +1,5 @@
 ﻿using MediatR;
+using Microsoft.AspNetCore.Http;
 using UserManagement.Application.Permissions.Queries;
 using UserManagement.Domain.IRepository.Permissions;
 using UserManagement.Domain.Models.Common;
@@ -18,7 +19,7 @@ namespace UserManagement.Application.Permissions.QueryHandlers
             return new ResponseEntity<IEnumerable<Permission>>
             {
                 Result = permissions,
-                StatusCode = 200,
+                StatusCode = StatusCodes.Status200OK,
                 Success = true,
                 Message = "Permissions retrieved successfully."
             };

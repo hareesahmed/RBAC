@@ -6,13 +6,14 @@ using UserManagement.Application.UserRoles.Queries;
 namespace UserManagement.API.Controllers
 {
     [ApiController]
-    [Route("api/v1/userroles")]
+    [Route("api/v{version:apiVersion}/userroles")]
+    [ApiVersion("1.0")]
     [Tags("User Roles")]
     public class UserRolesController : ControllerBase
     {
         private readonly IMediator _mediator;
-        private readonly ILogger<UsersController> _logger;
-        public UserRolesController(IMediator mediator, ILogger<UsersController> logger)
+        private readonly ILogger<UserRolesController> _logger;
+        public UserRolesController(IMediator mediator, ILogger<UserRolesController> logger)
         {
             _mediator = mediator;
             _logger = logger;
@@ -21,7 +22,17 @@ namespace UserManagement.API.Controllers
         [HttpGet("GetUserRoleByExtId")]
         public async Task<IActionResult> GetUserRoleByExtId(Guid extId)
         {
-            var result = await _mediator.Send(new GetUserRoleByIdQuery(extId));
+            _logger.LogInformation("Fetching User Role with ExtId: {ExtId}", extId);
+
+            var result = await _mediator.Send(new GetUserRoleByExtIdQuery(extId));
+
+            if (result == null)
+            {
+                _logger.LogWarning("User Role with ExtId: {ExtId} not found", extId);
+                return NotFound();
+            }
+
+            _logger.LogInformation("User Role with ExtId: {ExtId} retrieved successfully", extId);
             return Ok(result);
         }
 
@@ -37,7 +48,15 @@ namespace UserManagement.API.Controllers
         [HttpDelete("DeleteUserRoleByExtId")]
         public async Task<IActionResult> DeleteUserRoleByExtId(Guid extId)
         {
+            _logger.LogInformation("Attempting to delete User Role with ExtId: {ExtId}", extId);
+
             var result = await _mediator.Send(new DeleteUserRoleCommand { ExtId = extId });
+
+            if (result.StatusCode == 200)
+                _logger.LogInformation("User Role with ExtId: {ExtId} deleted successfully", extId);
+            else
+                _logger.LogWarning("Failed to delete User Role with ExtId: {ExtId}, Status: {StatusCode}", extId, result.StatusCode);
+
             return StatusCode(result.StatusCode, result);
         }
     }

@@ -1,6 +1,6 @@
 ﻿using Microsoft.AspNetCore.Builder;
 
-namespace Shared.JWTMiddleware.Middleware
+namespace UserManagement.Common.Middleware
 {
     public static class GlobalExceptionMiddlewareExtensions
     {

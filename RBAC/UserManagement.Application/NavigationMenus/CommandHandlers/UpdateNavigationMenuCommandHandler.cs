@@ -17,46 +17,36 @@ namespace UserManagement.Application.NavigationMenus.CommandHandlers
 
         public async Task<ResponseEntity<bool>> Handle(UpdateNavigationMenuCommand request, CancellationToken cancellationToken)
         {
-            var response = new ResponseEntity<bool>();
+            var navigationMenuEntity = await _navigationMenuRepository.GetNavigationMenuByExtIdAsync(request.ExtId);
 
-            try
+            if (navigationMenuEntity == null || navigationMenuEntity.IsDeleted)
             {
-                var navigationMenuEntity = await _navigationMenuRepository.GetNavigationMenuByExtIdAsync(request.ExtId);
-
-                if (navigationMenuEntity == null || navigationMenuEntity.IsDeleted)
-                {
-                    response.Result = false;
-                    response.Success = false;
-                    response.StatusCode = StatusCodes.Status404NotFound;
-                    response.Message = "Navigation menu not found or already deleted.";
-                    return response;
-                }
-
-                navigationMenuEntity.Name = request.Name;
-                navigationMenuEntity.Code = request.Code;
-                navigationMenuEntity.Description = request.Description;
-                navigationMenuEntity.MenuType = request.MenuType;
-                navigationMenuEntity.UpdatedAt = DateTime.UtcNow;
-
-                var updateNavigationMenu = await _navigationMenuRepository.UpdateNavigationMenuByExtIdAsync(navigationMenuEntity);
-
                 return new ResponseEntity<bool>
                 {
-                    Result = updateNavigationMenu,
-                    Success = updateNavigationMenu,
-                    StatusCode = updateNavigationMenu ? StatusCodes.Status200OK : StatusCodes.Status500InternalServerError,
-                    Message = updateNavigationMenu ?  "Navigation menu updated successfully.": "Failed to update navigation menu."
+                    Result = false,
+                    Success = false,
+                    StatusCode = StatusCodes.Status404NotFound,
+                    Message = "Navigation menu not found or already deleted."
                 };
             }
-            catch (Exception ex)
-            {
-                response.Result = false;
-                response.Success = false;
-                response.StatusCode = StatusCodes.Status500InternalServerError;
-                response.Message = $"Error updating navigation menu: {ex.Message}";
-            }
 
-            return response;
+            navigationMenuEntity.Name = request.Name;
+            navigationMenuEntity.Code = request.Code;
+            navigationMenuEntity.Description = request.Description;
+            navigationMenuEntity.MenuType = request.MenuType;
+            navigationMenuEntity.UpdatedAt = DateTime.UtcNow;
+
+            var updateNavigationMenu = await _navigationMenuRepository.UpdateNavigationMenuByExtIdAsync(navigationMenuEntity);
+
+            return new ResponseEntity<bool>
+            {
+                Result = updateNavigationMenu,
+                Success = updateNavigationMenu,
+                StatusCode = updateNavigationMenu ? StatusCodes.Status200OK : StatusCodes.Status500InternalServerError,
+                Message = updateNavigationMenu
+                    ? "Navigation menu updated successfully."
+                    : "Failed to update navigation menu."
+            };
         }
     }
 }

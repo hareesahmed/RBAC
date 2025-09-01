@@ -16,45 +16,32 @@ namespace UserManagement.Application.Resources.CommandHandlers
 
         public async Task<ResponseEntity<bool>> Handle(UpdateResourcesCommand request, CancellationToken cancellationToken)
         {
-            try
+            var resourceEntity = new Resource
             {
-                var resourceEntity = new Resource
-                {
-                    ExtId = request.ExtId,
-                    MicroserviceId = request.MicroserviceId,
-                    ScreenId = request.ScreenId,
-                    Name = request.Name,
-                    Code = request.Code,
-                    ResourceType = request.ResourceType,
-                    ResourcePath = request.ResourcePath,
-                    HttpMethod = request.HttpMethod,
-                    Description = request.Description,
-                    IsProtected = request.IsProtected,
-                    ParentResourceId = request.ParentResourceId,
-                    Metadata = request.Metadata,
-                    UpdatedAt = DateTime.UtcNow
-                };
+                ExtId = request.ExtId,
+                MicroserviceId = request.MicroserviceId,
+                ScreenId = request.ScreenId,
+                Name = request.Name,
+                Code = request.Code,
+                ResourceType = request.ResourceType,
+                ResourcePath = request.ResourcePath,
+                HttpMethod = request.HttpMethod,
+                Description = request.Description,
+                IsProtected = request.IsProtected,
+                ParentResourceId = request.ParentResourceId,
+                Metadata = request.Metadata,
+                UpdatedAt = DateTime.UtcNow
+            };
 
-                var result = await _resourcesRepository.UpdateResourcesAsync(resourceEntity);
+            var result = await _resourcesRepository.UpdateResourcesByExtIdAsync(resourceEntity);
 
-                return new ResponseEntity<bool>
-                {
-                    Result = result,
-                    Success = result,
-                    Message = result ? "Resource updated successfully." : "Resource update failed or not found.",
-                    StatusCode = result ? StatusCodes.Status200OK : StatusCodes.Status404NotFound
-                };
-            }
-            catch (Exception ex)
+            return new ResponseEntity<bool>
             {
-                return new ResponseEntity<bool>
-                {
-                    Result = false,
-                    Success = false,
-                    Message = $"Error updating resource: {ex.Message}",
-                    StatusCode = StatusCodes.Status500InternalServerError
-                };
-            }
+                Result = result,
+                Success = result,
+                Message = result ? "Resource updated successfully." : "Resource update failed or not found.",
+                StatusCode = result ? StatusCodes.Status200OK : StatusCodes.Status404NotFound
+            };
         }
     }
 }

@@ -3,7 +3,7 @@ using Microsoft.Extensions.Logging;
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json;
 
-namespace Shared.JWTMiddleware.Middleware
+namespace UserManagement.Common.Middleware
 {
     public class GlobalExceptionMiddleware
     {

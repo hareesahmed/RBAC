@@ -13,29 +13,17 @@ namespace UserManagement.Application.Screens.QueryHandlers
         private readonly IScreenRepository _screenRepository;
         public GetAllScreenQueryHandler(IScreenRepository screenRepository) => _screenRepository = screenRepository;
 
-        public async Task<ResponseEntity<IEnumerable<Screen>>> Handle(GetAllScreenQuery request, CancellationToken cancellationToken) 
+        public async Task<ResponseEntity<IEnumerable<Screen>>> Handle(GetAllScreenQuery request, CancellationToken cancellationToken)
         {
-            try
+            var result = await _screenRepository.GetAllScreensAsync();
+
+            return new ResponseEntity<IEnumerable<Screen>>
             {
-                var result = await _screenRepository.GetAllScreensAsync();
-                return new ResponseEntity<IEnumerable<Screen>>
-                {
-                    Result = result,
-                    Success = true,
-                    Message = "Screen retrieved successfully.",
-                    StatusCode = StatusCodes.Status200OK
-                };
-            }
-            catch (Exception ex)
-            {
-                return new ResponseEntity<IEnumerable<Screen>>
-                {
-                    Result = null,
-                    Success = false,
-                    Message = $"Error retrieving screen: {ex.Message}",
-                    StatusCode = StatusCodes.Status500InternalServerError
-                };
-            }
+                Result = result,
+                Success = true,
+                Message = "Screen retrieved successfully.",
+                StatusCode = StatusCodes.Status200OK
+            };
         }
     }
 

@@ -17,29 +17,15 @@ namespace UserManagement.Application.NavigationMenus.CommandHandlers
 
         public async Task<ResponseEntity<bool>> Handle(DeleteNavigationMenuCommand request, CancellationToken cancellationToken)
         {
+            var response = await _navigationMenuRepository.DeleteNavigationMenuByExtIdAsync(request.ExtId);
 
-            try
+            return new ResponseEntity<bool>
             {
-                var response = await _navigationMenuRepository.DeleteNavigationMenuByExtIdAsync(request.ExtId);
-
-                return new ResponseEntity<bool>
-                {
-                    Result = response,
-                    Success = response,
-                    StatusCode = response ? StatusCodes.Status200OK : StatusCodes.Status404NotFound,
-                    Message = response ? "Navigation menu deleted successfully." : "Navigation menu not found or already deleted.",
-                };
-            }
-            catch (Exception ex)
-            {
-                return new ResponseEntity<bool>
-                {
-                    Result = false,
-                    Success = false,
-                    StatusCode = StatusCodes.Status500InternalServerError,
-                    Message = $"Error deleting navigation menu: {ex.Message}"
-                };
-            }
+                Result = response,
+                Success = response,
+                StatusCode = response ? StatusCodes.Status200OK : StatusCodes.Status404NotFound,
+                Message = response ? "Navigation menu deleted successfully." : "Navigation menu not found or already deleted.",
+            };
         }
     }
 }

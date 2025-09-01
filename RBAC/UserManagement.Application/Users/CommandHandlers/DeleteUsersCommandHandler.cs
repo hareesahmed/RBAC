@@ -9,7 +9,6 @@ namespace UserManagement.Application.Users.Handlers
     public class DeleteUsersCommandHandler : IRequestHandler<DeleteUserCommand, ResponseEntity<bool>>
     {
         private readonly IUsersRepository _userRepo;
-
         public DeleteUsersCommandHandler(IUsersRepository userRepo)
         {
             _userRepo = userRepo;
@@ -17,28 +16,19 @@ namespace UserManagement.Application.Users.Handlers
 
         public async Task<ResponseEntity<bool>> Handle(DeleteUserCommand request, CancellationToken cancellationToken)
         {
-            try
-            {
-                var deletedUser = await _userRepo.DeleteUsersByExtIdAsync(request.ExtId);
+            var deletedUser = await _userRepo.DeleteUsersByExtIdAsync(request.ExtId);
 
-                return new ResponseEntity<bool>
-                {
-                    Result = deletedUser,
-                    Success = true,
-                    StatusCode = StatusCodes.Status200OK,
-                    Message = "User deleted successfully"
-                };
-            }
-            catch(Exception ex)
+            return new ResponseEntity<bool>
             {
-                return new ResponseEntity<bool>
-                {
-                    Result = false,
-                    StatusCode = 500,
-                    Success = false,
-                    Message = $"Error deleting users: {ex.Message}"
-                };
-            }
+                Result = deletedUser,
+                Success = deletedUser,
+                StatusCode = deletedUser
+                    ? StatusCodes.Status200OK
+                    : StatusCodes.Status404NotFound,
+                Message = deletedUser
+                    ? "User deleted successfully"
+                    : $"User with ExtId {request.ExtId} not found"
+            };
         }
     }
 

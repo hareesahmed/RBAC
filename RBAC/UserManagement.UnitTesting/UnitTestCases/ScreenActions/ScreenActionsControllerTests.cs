@@ -60,7 +60,7 @@ namespace UserManagement.UnitTesting.UnitTestCases
                 Success = true
             };
 
-            _mediatorMock.Setup(m => m.Send(It.Is<GetScreenActionByIdQuery>(q => q.ExtId == extId), It.IsAny<CancellationToken>())).ReturnsAsync(response);
+            _mediatorMock.Setup(m => m.Send(It.Is<GetScreenActionByExtIdQuery>(q => q.ExtId == extId), It.IsAny<CancellationToken>())).ReturnsAsync(response);
 
             var result = await _controller.GetScreenActionByExtId(extId);
 

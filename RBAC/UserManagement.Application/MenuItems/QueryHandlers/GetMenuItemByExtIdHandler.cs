@@ -7,39 +7,28 @@ using Microsoft.AspNetCore.Http;
 
 namespace UserManagement.Application.MenuItems.QueryHandlers
 {
-    public class GetMenuItemByIdQueryHandler : IRequestHandler<GetMenuItemByextIdQuery, ResponseEntity<MenuItem>>
+    public class GetMenuItemByExtIdQueryHandler : IRequestHandler<GetMenuItemByExtIdQuery, ResponseEntity<MenuItem>>
     {
         private readonly IMenuItemRepository _menuItemRepository;
-
-        public GetMenuItemByIdQueryHandler(IMenuItemRepository menuItemRepository)
+        public GetMenuItemByExtIdQueryHandler(IMenuItemRepository menuItemRepository)
         {
             _menuItemRepository = menuItemRepository;
         }
-
-        public async Task<ResponseEntity<MenuItem>> Handle(GetMenuItemByextIdQuery request, CancellationToken cancellationToken)
-        {
-            try
+            public async Task<ResponseEntity<MenuItem>> Handle(GetMenuItemByExtIdQuery request, CancellationToken cancellationToken)
             {
                 var result = await _menuItemRepository.GetMenuItemByExtId(request.ExtId);
 
-                return new ResponseEntity<MenuItem>
-                {
-                    Result = result,
-                    StatusCode = result != null ? StatusCodes.Status200OK : StatusCodes.Status404NotFound,
-                    Success = result != null,
-                    Message = result != null ? "Menu item retrieved successfully" : "Menu item not found"
-                };
-            }
-            catch (Exception ex)
-            {
-                return new ResponseEntity<MenuItem>
-                {
-                    Result = null,
-                    StatusCode = StatusCodes.Status500InternalServerError,
-                    Success = false,
-                    Message = $"Error retrieving menu item: {ex.Message}"
-                };
-            }
-        }
+                    if (result == null)
+                    {
+                        throw new KeyNotFoundException($"Menu item with ExtId '{request.ExtId}' was not found.");
+                    }
+                    return new ResponseEntity<MenuItem>
+                        {
+                            Result = result,
+                            StatusCode = StatusCodes.Status200OK,
+                            Success = true,
+                            Message = "Menu item retrieved successfully"
+                        };
+          }
     }
 }

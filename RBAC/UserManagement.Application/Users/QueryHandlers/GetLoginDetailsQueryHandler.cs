@@ -1,4 +1,5 @@
 ﻿using MediatR;
+using Microsoft.AspNetCore.Http;
 using UserManagement.Application.Users.Queries;
 using UserManagement.Domain.IRepository.Users;
 using UserManagement.Domain.Models.Common;
@@ -16,23 +17,26 @@ namespace UserManagement.Application.Users.QueryHandlers
 
         public async Task<ResponseEntity<LoginDTO>> Handle(GetLoginDetailsQuery request, CancellationToken cancellationToken)
         {
-            var response = new ResponseEntity<LoginDTO>();
-            try
+            var response = await _userRepository.GetLoginDetailsByUserExtIdAsync(request.UserId);
+
+            if (response == null)
             {
-                var dto = await _userRepository.GetLoginDetailsByUserExtIdAsync(request.UserId);
-                response.Result = dto;
-                response.Success = true;
-                response.StatusCode = 200;
-                response.Message = "Login details fetched successfully.";
+                return new ResponseEntity<LoginDTO>
+                {
+                    Result = null,
+                    Success = false,
+                    StatusCode = StatusCodes.Status404NotFound,
+                    Message = "Login details not found."
+                };
             }
-            catch (Exception ex)
+
+            return new ResponseEntity<LoginDTO>
             {
-                response.Result = null;
-                response.Success = false;
-                response.StatusCode = 500;
-                response.Message = $"Error fetching login details: {ex.Message}";
-            }
-            return response;
+                Result = response,
+                Success = true,
+                StatusCode = StatusCodes.Status200OK,
+                Message = "Login details fetched successfully."
+            };
         }
     }
 }

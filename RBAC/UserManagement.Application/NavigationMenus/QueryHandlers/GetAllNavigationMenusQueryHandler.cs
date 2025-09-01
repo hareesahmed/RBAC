@@ -18,28 +18,15 @@ namespace UserManagement.Application.NavigationMenus.QueryHandlers
 
         public async Task<ResponseEntity<IEnumerable<NavigationMenu>>> Handle(GetAllNavigationMenusQuery request, CancellationToken cancellationToken)
         {
-            try
-            {
-                var response = await _navigationMenuRepository.GetAllNavigationMenuAsync();
+            var response = await _navigationMenuRepository.GetAllNavigationMenuAsync();
 
-                return new ResponseEntity<IEnumerable<NavigationMenu>>
-                {
-                    Result = response,
-                    Success = true,
-                    StatusCode = StatusCodes.Status200OK,
-                    Message = "Navigation menus retrieved successfully."
-                };
-            }
-            catch (Exception ex)
+            return new ResponseEntity<IEnumerable<NavigationMenu>>
             {
-                return new ResponseEntity<IEnumerable<NavigationMenu>>
-                {
-                    Result = null,
-                    Success = false,
-                    StatusCode = StatusCodes.Status500InternalServerError,
-                    Message = $"Error retrieving navigation menus: {ex.Message}"
-                };
-            }
+                Result = response,
+                Success = true,
+                StatusCode = StatusCodes.Status200OK,
+                Message = "Navigation menus retrieved successfully."
+            };
         }
     }
 }

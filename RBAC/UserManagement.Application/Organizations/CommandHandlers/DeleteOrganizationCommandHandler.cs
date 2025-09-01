@@ -17,28 +17,15 @@ namespace UserManagement.Application.Organizations.CommandHandlers
 
         public async Task<ResponseEntity<bool>> Handle(DeleteOrganizationCommand request, CancellationToken cancellationToken)
         {
+            var success = await _organizationRepository.DeleteOrganizationByExtIdAsync(request.ExtId);
 
-            try
+            return new ResponseEntity<bool>
             {
-                var success = await _organizationRepository.DeleteOrganizationByExtIdAsync(request.ExtId);
-                return new ResponseEntity<bool>
-                {
-                    Result = success,
-                    Success = success,
-                    StatusCode = success ? StatusCodes.Status200OK : StatusCodes.Status404NotFound,
-                    Message = success ? "Organization deleted successfully." : "Organization not found."
-                };
-            }
-            catch (Exception ex)
-            {
-                return new ResponseEntity<bool>
-                {
-                    Result = false,
-                    Success = false,
-                    StatusCode = StatusCodes.Status500InternalServerError,
-                    Message = $"Error occurred while deleting organization: {ex.Message}"
-                };
-            }
+                Result = success,
+                Success = success,
+                StatusCode = success ? StatusCodes.Status200OK : StatusCodes.Status404NotFound,
+                Message = success ? "Organization deleted successfully." : "Organization not found."
+            };
         }
     }
 }

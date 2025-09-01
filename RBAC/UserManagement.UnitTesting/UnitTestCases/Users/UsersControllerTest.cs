@@ -60,7 +60,7 @@ namespace UserManagement.UnitTesting.UnitTestCases.Users
                 Message = "Found"
             };
 
-            _mediatorMock.Setup(m => m.Send(It.IsAny<GetUsersByIdQuery>(), It.IsAny<CancellationToken>()))
+            _mediatorMock.Setup(m => m.Send(It.IsAny<GetUsersByExtIdQuery>(), It.IsAny<CancellationToken>()))
                          .ReturnsAsync(response);
 
             var result = await _controller.GetUserByExtId(Guid.NewGuid());

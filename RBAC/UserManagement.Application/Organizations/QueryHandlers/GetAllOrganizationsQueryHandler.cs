@@ -14,28 +14,15 @@ namespace UserManagement.Application.Organizations.QueryHandlers
 
         public async Task<ResponseEntity<IEnumerable<Organization>>> Handle(GetAllOrganizationsQuery request, CancellationToken cancellationToken)
         {
+            var response = await _organizationRepository.GetAllOrganizationAsync();
 
-            try
+            return new ResponseEntity<IEnumerable<Organization>>
             {
-                var response = await _organizationRepository.GetAllOrganizationAsync();
-                return new ResponseEntity<IEnumerable<Organization>>
-                {
-                    Result = response,
-                    Success = true,
-                    StatusCode = StatusCodes.Status200OK,
-                    Message = "Organizations retrieved successfully."
-                };
-            }
-            catch (Exception ex)
-            {
-                return new ResponseEntity<IEnumerable<Organization>>
-                {
-                    Result = null,
-                    Success = false,
-                    StatusCode = StatusCodes.Status500InternalServerError,
-                    Message = $"Error occurred while retrieving organizations: {ex.Message}"
-                };
-            }
+                Result = response,
+                Success = true,
+                StatusCode = StatusCodes.Status200OK,
+                Message = "Organizations retrieved successfully."
+            };
         }
     }
 }
