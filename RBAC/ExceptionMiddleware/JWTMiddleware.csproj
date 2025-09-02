@@ -4,16 +4,7 @@
     <TargetFramework>net8.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
-  </PropertyGroup>
-	<ItemGroup>
-		<!-- Auth & Security -->
-		<PackageReference Include="BCrypt.Net-Next" Version="4.0.3" />
-		<PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="8.0.17" />
-		<PackageReference Include="System.IdentityModel.Tokens.Jwt" Version="8.12.1" />
-		<PackageReference Include="Microsoft.VisualStudio.Web.CodeGeneration.Design" Version="8.0.7" />
-	</ItemGroup>
-	
-	
+  </PropertyGroup>	
 	<ItemGroup>
 	  <ProjectReference Include="..\UserManagement.Application\UserManagement.Application.csproj" />
 	  <ProjectReference Include="..\UserManagement.Common\UserManagement.Common.csproj" />

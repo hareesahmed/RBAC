@@ -1,6 +1,7 @@
 ﻿using MediatR;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Logging;
 using Moq;
 using UserManagement.API.Controllers;
 using UserManagement.Application.MenuItems.Commands;
@@ -14,11 +15,13 @@ namespace UserManagement.UnitTesting.UnitTestCases
     {
         private readonly Mock<IMediator> _mediatorMock;
         private readonly MenuItemsController _controller;
+        private readonly Mock<ILogger<MenuItemsController>> _loggerMock;
 
         public MenuItemsControllerTests()
         {
             _mediatorMock = new Mock<IMediator>();
-            _controller = new MenuItemsController(_mediatorMock.Object);
+            _loggerMock = new Mock<ILogger<MenuItemsController>>();
+            _controller = new MenuItemsController(_mediatorMock.Object, _loggerMock.Object);
         }
 
         [Fact]

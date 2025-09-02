@@ -14,13 +14,13 @@ namespace UserManagement.UnitTesting.UnitTestCases
     public class UserRolesControllerTests
     {
         private readonly Mock<IMediator> _mediatorMock;
-        private readonly Mock<ILogger<UsersController>> _loggerMock;
+        private readonly Mock<ILogger<UserRolesController>> _loggerMock;
         private readonly UserRolesController _controller;
 
         public UserRolesControllerTests()
         {
             _mediatorMock = new Mock<IMediator>();
-            _loggerMock = new Mock<ILogger<UsersController>>();
+            _loggerMock = new Mock<ILogger<UserRolesController>>();
             _controller = new UserRolesController(_mediatorMock.Object, _loggerMock.Object);
         }
 

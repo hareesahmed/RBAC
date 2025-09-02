@@ -2,6 +2,7 @@
 using MediatR;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Logging;
 using Moq;
 using System.Security.Claims;
 using UserManagement.API.Controllers;
@@ -16,11 +17,13 @@ namespace UserManagement.UnitTesting.UnitTestCases.Auth
     {
         private readonly Mock<IMediator> _mediatorMock;
         private readonly AuthController _controller;
+        private readonly Mock<ILogger<AuthController>> _loggerMock;
 
         public AuthControllerTests()
         {
             _mediatorMock = new Mock<IMediator>();
-            _controller = new AuthController(_mediatorMock.Object);
+            _loggerMock = new Mock<ILogger<AuthController>>();
+            _controller = new AuthController(_mediatorMock.Object, _loggerMock.Object);
         }
 
         [Fact]
@@ -53,7 +56,7 @@ namespace UserManagement.UnitTesting.UnitTestCases.Auth
         {
             // Arrange
             var mediatorMock = new Mock<IMediator>();
-
+            var loggerMock = new Mock<ILogger<AuthController>>(); 
             var expectedResponse = new ResponseEntity<LoginResponse>
             {
                 Result = new LoginResponse { AccessToken = "abc123" },
@@ -66,7 +69,7 @@ namespace UserManagement.UnitTesting.UnitTestCases.Auth
                 .Setup(m => m.Send(It.IsAny<LoginUserCommand>(), It.IsAny<CancellationToken>()))
                 .ReturnsAsync(expectedResponse);
 
-            var controller = new AuthController(mediatorMock.Object);
+            var controller = new AuthController(mediatorMock.Object, loggerMock.Object);
 
             var command = new LoginUserCommand
             {
@@ -88,6 +91,7 @@ namespace UserManagement.UnitTesting.UnitTestCases.Auth
         [Fact]
         public async Task ChangePassword_ReturnsExpectedStatusCodeAndResponse()
         {
+            // Arrange
             var expectedResponse = new ResponseEntity<bool>
             {
                 Success = true,
@@ -106,12 +110,33 @@ namespace UserManagement.UnitTesting.UnitTestCases.Auth
                 NewPassword = "newPass"
             };
 
+            // 🔑 Create fake authenticated user
+            var claims = new List<Claim>
+    {
+        new Claim(ClaimTypes.NameIdentifier, "123")  // fake user ID
+    };
+            var identity = new ClaimsIdentity(claims, "TestAuthType");
+            var claimsPrincipal = new ClaimsPrincipal(identity);
+
+            _controller.ControllerContext = new ControllerContext
+            {
+                HttpContext = new DefaultHttpContext { User = claimsPrincipal }
+            };
+
+            // Act
             var result = await _controller.ChangePassword(request);
 
+            // Assert
             var objectResult = Assert.IsType<ObjectResult>(result);
-            Assert.Equal(expectedResponse.StatusCode, objectResult.StatusCode);
-            Assert.Equal(expectedResponse, objectResult.Value);
+            var actualResponse = Assert.IsType<ResponseEntity<bool>>(objectResult.Value);
+
+            Assert.Equal(expectedResponse.StatusCode, actualResponse.StatusCode);
+            Assert.Equal(expectedResponse.Success, actualResponse.Success);
+            Assert.Equal(expectedResponse.Message, actualResponse.Message);
+            Assert.Equal(expectedResponse.Result, actualResponse.Result);
         }
+
+
 
         [Fact]
         public async Task GetCurrentUser_ReturnsExpectedStatusCodeAndResponse()

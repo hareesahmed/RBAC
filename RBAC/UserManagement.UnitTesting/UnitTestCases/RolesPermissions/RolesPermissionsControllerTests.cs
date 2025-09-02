@@ -14,13 +14,13 @@ namespace UserManagement.UnitTesting.UnitTestCases.RolesPermissions
     public class RolePermissionsControllerTests
     {
         private readonly Mock<IMediator> _mediatorMock;
-        private readonly Mock<ILogger<UsersController>> _loggerMock;
+        private readonly Mock<ILogger<RolePermissionsController>> _loggerMock;
         private readonly RolePermissionsController _controller;
 
         public RolePermissionsControllerTests()
         {
             _mediatorMock = new Mock<IMediator>();
-            _loggerMock = new Mock<ILogger<UsersController>>();
+            _loggerMock = new Mock<ILogger<RolePermissionsController>>();
             _controller = new RolePermissionsController(_mediatorMock.Object, _loggerMock.Object);
         }
 
@@ -43,18 +43,25 @@ namespace UserManagement.UnitTesting.UnitTestCases.RolesPermissions
                 Message = "Success"
             };
 
-            _mediatorMock.Setup(m => m.Send(It.Is<GetRolePermissionsByExtIdQuery>(q => q.ExtId == extId), It.IsAny<CancellationToken>()))
-                         .ReturnsAsync(expectedResponse);
+            _mediatorMock
+                .Setup(m => m.Send(It.Is<GetRolePermissionsByExtIdQuery>(q => q.ExtId == extId), It.IsAny<CancellationToken>()))
+                .ReturnsAsync(expectedResponse);
 
             // Act
             var result = await _controller.GetRolePermissionByExtId(extId);
 
             // Assert
-            var okResult = Assert.IsType<OkObjectResult>(result.Result);
-            var response = Assert.IsType<ResponseEntity<RolePermission?>>(okResult.Value);
+            var objectResult = Assert.IsType<ObjectResult>(result.Result);
+            Assert.Equal(expectedResponse.StatusCode, objectResult.StatusCode);
+
+            var response = Assert.IsType<ResponseEntity<RolePermission?>>(objectResult.Value);
             Assert.Equal(expectedResponse.StatusCode, response.StatusCode);
-            Assert.True(response.Success);
+            Assert.Equal(expectedResponse.Success, response.Success);
+            Assert.Equal(expectedResponse.Message, response.Message);
+            Assert.Equal(expectedResponse.Result?.RoleId, response.Result?.RoleId);
+            Assert.Equal(expectedResponse.Result?.PermissionId, response.Result?.PermissionId);
         }
+
 
         [Fact]
         public async Task CreateRolePermissions_ReturnsStatusCode_WithExpectedResponse()
