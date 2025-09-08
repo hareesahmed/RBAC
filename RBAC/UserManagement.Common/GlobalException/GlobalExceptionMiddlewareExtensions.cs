@@ -9,5 +9,4 @@ namespace UserManagement.Common.Middleware
             return builder.UseMiddleware<GlobalExceptionMiddleware>();
         }
     }
-
 }

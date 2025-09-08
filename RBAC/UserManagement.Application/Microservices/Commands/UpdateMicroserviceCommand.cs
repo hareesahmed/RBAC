@@ -11,8 +11,8 @@ namespace UserManagement.Application.Microservices.Commands
     public class UpdateMicroserviceCommand : IRequest<ResponseEntity<bool>>
     {
         public Guid ExtId { get; set; }
-        public string Name { get; set; } = string.Empty;
-        public string Code { get; set; } = string.Empty;
+        public required string Name { get; set; } 
+        public required string Code { get; set; }
         public string? Description { get; set; }
         public string? BaseUrl { get; set; }
         public string? Version { get; set; }

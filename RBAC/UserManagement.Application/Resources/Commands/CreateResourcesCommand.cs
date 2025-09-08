@@ -7,9 +7,9 @@ namespace UserManagement.Application.Resources.Commands
     {
         public int MicroserviceId { get; set; }
         public int? ScreenId { get; set; }
-        public string? Name { get; set; }
-        public string? Code { get; set; }
-        public string? ResourceType { get; set; }
+        public required string Name { get; set; }
+        public required string Code { get; set; }
+        public required string ResourceType { get; set; }
         public string? ResourcePath { get; set; }
         public string? HttpMethod { get; set; }
         public string? Description { get; set; }

@@ -12,14 +12,15 @@ namespace UserManagement.Domain.Models.Entity
 {
     public class MenuItem : AuditableEntity
     {
-        public int? MenuId { get; set; }
+        [Required]
+        public  int MenuId { get; set; }
 
         [JsonIgnore]
         public int? ParentItemId { get; set; }
 
         [Required]
         [StringLength(100)] 
-        public string Title { get; set; } = string.Empty;
+        public required string Title { get; set; } 
 
         [StringLength(100)]
         public string? Icon { get; set; }
@@ -37,8 +38,6 @@ namespace UserManagement.Domain.Models.Entity
 
         [StringLength(20)]
         public string? BadgeText { get; set; }
-
-        [Required]
         public string Metadata { get; set; } = "{}";
     }   
 }

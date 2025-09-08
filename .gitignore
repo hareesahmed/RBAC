@@ -34,5 +34,8 @@
 # Ignore all bin and obj folders across all projects
 **/bin/
 **/obj/
+Logs/
+*.log
+*.txt
 
 >>>>>>> Stashed changes

@@ -5,8 +5,8 @@ namespace UserManagement.Application.Organizations.Commands
 {
     public class CreateOrganizationCommand : IRequest<ResponseEntity<Guid>>
     {
-        public string Name { get; set; } = string.Empty;
-        public string Code { get; set; } = string.Empty;
+        public required string Name { get; set; } 
+        public required string Code { get; set; }
         public string? Domain { get; set; }
         public string Status { get; set; } = "active";
         public string? SubscriptionPlan { get; set; }

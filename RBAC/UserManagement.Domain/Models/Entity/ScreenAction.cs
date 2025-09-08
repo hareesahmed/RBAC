@@ -5,6 +5,7 @@ namespace UserManagement.Domain.Models.Entity
 {
     public class ScreenAction : AuditableEntity
     {
+
         [Required(ErrorMessage = "Name is required")]
         [StringLength(100, ErrorMessage = "Name cannot exceed 100 characters")]
         public required string Name { get; set; }

@@ -15,12 +15,12 @@ namespace UserManagement.Domain.Models.Entity
 
         [Required(ErrorMessage = "Group name is required")]
         [StringLength(100, MinimumLength = 2, ErrorMessage = "Group name must be between 2 and 100 characters")]
-        public string Name { get; set; } = string.Empty;
+        public string Name { get; set; }
 
         [Required(ErrorMessage = "Group code is required")]
         [StringLength(50, MinimumLength = 2, ErrorMessage = "Group code must be between 2 and 50 characters")]
         [RegularExpression(@"^[A-Z0-9_]+$", ErrorMessage = "Group code must contain only uppercase letters, numbers, and underscores")]
-        public string Code { get; set; } = string.Empty;
+        public string Code { get; set; } 
 
         [StringLength(500, ErrorMessage = "Description cannot exceed 500 characters")]
         public string? Description { get; set; }
@@ -32,7 +32,7 @@ namespace UserManagement.Domain.Models.Entity
 
         public Guid? ParentGroupId { get; set; }
         public Guid? ManagerUserId { get; set; }
-        public bool IsActive { get; set; } = true;
+        public bool IsActive { get; set; } 
 
         [Required]
         public string Metadata { get; set; } = "{}";

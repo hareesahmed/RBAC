@@ -7,6 +7,7 @@ using Microsoft.AspNetCore.Mvc.Versioning;
 using Npgsql;
 using System.Data;
 using UserManagement.Application.MenuItems.Commands;
+using UserManagement.Common.Co_relation;
 using UserManagement.Common.Logger;
 using UserManagement.Common.Middleware;
 using UserManagement.Infrastructure;
@@ -85,6 +86,7 @@ if (app.Environment.IsDevelopment())
 }
 app.UseHttpsRedirection();
 app.UseGlobalExceptionMiddleware();
+app.UseCorrelationMiddleware();
 app.UseRouting();
 app.UseAuthentication();
 app.UseAuthorization();

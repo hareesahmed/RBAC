@@ -23,6 +23,7 @@ namespace UserManagement.Application.Users.Handlers
                 OrganizationId = request.OrganizationId,
                 Username = request.Username,
                 Email = request.Email,
+                PasswordHash = request.PasswordHash,
                 FirstName = request.FirstName,
                 LastName = request.LastName,
                 Phone = request.Phone,

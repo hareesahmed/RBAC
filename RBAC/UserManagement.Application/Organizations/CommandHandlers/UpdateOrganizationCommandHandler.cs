@@ -25,7 +25,7 @@ namespace UserManagement.Application.Organizations.CommandHandlers
                 SubscriptionPlan = request.SubscriptionPlan,
                 MaxUsers = request.MaxUsers,
                 Settings = request.Settings,
-                CreatedAt = request.CreatedAt,
+                UpdatedBy = request.UpdatedBy,
                 UpdatedAt = DateTime.UtcNow
             };
 

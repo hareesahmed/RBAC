@@ -17,25 +17,25 @@ namespace UserManagement.Domain.Models.Entity
         [Required(ErrorMessage = "Username is required")]
         [StringLength(50, MinimumLength = 3, ErrorMessage = "Username must be between 3 and 50 characters")]
         [RegularExpression(@"^[a-zA-Z0-9._-]+$", ErrorMessage = "Username can only contain letters, numbers, dots, underscores, and hyphens")]
-        public string Username { get; set; } = string.Empty;
+        public required string Username { get; set; } 
 
         [Required(ErrorMessage = "Email is required")]
         [EmailAddress(ErrorMessage = "Invalid email format")]
         [StringLength(100, ErrorMessage = "Email cannot exceed 100 characters")]
-        public string Email { get; set; } = string.Empty;
+        public required string Email { get; set; } 
 
         [Required(ErrorMessage = "Password hash is required")]
         [StringLength(255, ErrorMessage = "Password hash cannot exceed 255 characters")]
         [JsonIgnore] 
-        public string PasswordHash { get; set; } = string.Empty;
+        public required string PasswordHash { get; set; }
 
         [Required(ErrorMessage = "First name is required")]
         [StringLength(50, MinimumLength = 1, ErrorMessage = "First name must be between 1 and 50 characters")]
-        public string FirstName { get; set; } = string.Empty;
+        public required string FirstName { get; set; } 
 
         [Required(ErrorMessage = "Last name is required")]
         [StringLength(50, MinimumLength = 1, ErrorMessage = "Last name must be between 1 and 50 characters")]
-        public string LastName { get; set; } = string.Empty;
+        public required string LastName { get; set; } 
 
         [Phone(ErrorMessage = "Invalid phone number format")]
         [StringLength(20, ErrorMessage = "Phone number cannot exceed 20 characters")]

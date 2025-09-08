@@ -7,10 +7,10 @@ namespace UserManagement.Application.ScreenActions.Commands
     {
         public Guid ExtId { get; set; }
         public int ScreenId { get; set; }
-        public string Name { get; set; }
-        public string Code { get; set; }
+        public required string Name { get; set; }
+        public required string Code { get; set; }
         public string? Description { get; set; }
-        public string ActionType { get; set; }
+        public required string ActionType { get; set; }
         public string? ButtonText { get; set; }
         public string? Icon { get; set; }
         public bool IsDangerous { get; set; } = false;
