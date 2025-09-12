@@ -28,7 +28,7 @@ namespace AwalUnitTesting.Controllers.Contactss
             {
                 StatusCode = 200,
                 Success = true,
-                Result = new List<Contacts> { new Contacts { ExtId = Guid.NewGuid(), ContactName = "TestContacts" } }
+                Result = new List<Contacts> { new Contacts { ExtId = Guid.NewGuid(), ContactOwner = "TestContacts" } }
             };
 
             _mediatorMock
@@ -52,7 +52,7 @@ namespace AwalUnitTesting.Controllers.Contactss
             {
                 StatusCode = 200,
                 Success = true,
-                Result = new Contacts { ExtId = ContactsId, ContactName = "Contacts1" }
+                Result = new Contacts { ExtId = ContactsId, ContactOwner = "Contacts1" }
             };
 
             _mediatorMock
@@ -69,7 +69,7 @@ namespace AwalUnitTesting.Controllers.Contactss
         [Fact]
         public async Task Create_ShouldSendCommandAndReturnResult()
         {
-            var command = new CreateContactCommand { ContactName = "NewContacts" };
+            var command = new CreateContactCommand { ContactOwner = "NewContacts" };
             var response = new ResponseEntity<Guid>
             {
                 StatusCode = 201,
@@ -91,7 +91,7 @@ namespace AwalUnitTesting.Controllers.Contactss
         [Fact]
         public async Task Update_ShouldSendCommandAndReturnResult()
         {
-            var command = new UpdateContactCommand { ContactName = "UpdatedContacts" };
+            var command = new UpdateContactCommand { ContactOwner = "UpdatedContacts" };
             var response = new ResponseEntity<bool>
             {
                 StatusCode = 200,

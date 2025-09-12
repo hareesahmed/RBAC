@@ -25,7 +25,7 @@ namespace Core.API.Controllers
             return StatusCode(result.StatusCode, result);
         }
 
-        [HttpGet("GetContactsByExtId")]
+        [HttpGet("GetContactsById")]
         public async Task<IActionResult> GetContactsByExtId(Guid extId)
         {
             var response = await _mediator.Send(new GetContactByExtIdQuery(extId));
@@ -39,14 +39,14 @@ namespace Core.API.Controllers
             return StatusCode(response.StatusCode, response);
         }
 
-        [HttpPut("UpdateContactsByExtId")]
+        [HttpPut("UpdateContactsById")]
         public async Task<ActionResult<ResponseEntity<bool>>> UpdateContactsByExtId([FromBody] UpdateContactCommand command)
         {
             var result = await _mediator.Send(command);
             return StatusCode(result.StatusCode, result);
         }
 
-        [HttpDelete("DeleteContactsByExtId")]
+        [HttpDelete("DeleteContactsById")]
         public async Task<ActionResult<ResponseEntity<bool>>> DeleteContactsByExtId(Guid extId)
         {
             var result = await _mediator.Send(new DeleteContactCommand { ExtId = extId });

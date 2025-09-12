@@ -18,6 +18,6 @@ namespace Core.Domain.Models.Common
         public int? UpdatedBy { get; set; }
         public DateTime UpdatedAt { get; set; } = DateTime.UtcNow;
         public bool IsDeleted { get; set; }
-        public DateTime DeletedAt { get; set; }
+        public DateTime DeletedAt { get; set; } = DateTime.UtcNow;
     }
 }

@@ -20,18 +20,41 @@ namespace Core.Application.Contact.CommandHandler
             {
                 var contactEntity = new Contacts
                 {
-                    ExtId = Guid.NewGuid(), 
-                    ContactName = request.ContactName,
-                    Title = request.Title,
-                    Company = request.Company,
-                    CrNumber = request.CrNumber,
-                    Type = request.Type,
+                    ContactOwner = request.ContactOwner,
+                    LeadSourceId = request.LeadSourceId,
+                    CustId = request.CustId,
+                    Currency = request.Currency,
+                    FirstName = request.FirstName,
+                    LastName = request.LastName,
+                    AccountName = request.AccountName,
+                    JobTitleId = request.JobTitleId,
                     Email = request.Email,
-                    ScreenId = request.ScreenId,
-                    CreatedBy = request.CreatedBy,
-                    UpdatedBy = request.UpdatedBy,
-                    IsActive = true
+                    SecondaryEmail = request.SecondaryEmail,
+                    VatId = request.VatId,
+                    ContactTypeId = request.ContactTypeId,
+                    Shareholder = request.Shareholder,
+                    DepartmentId = request.DepartmentId,
+                    Phone = request.Phone,
+                    HomePhone = request.HomePhone,
+                    OtherPhone = request.OtherPhone,
+                    Fax = request.Fax,
+                    Mobile = request.Mobile,
+                    AssistantId = request.AssistantId,
+                    AssistantPhone = request.AssistantPhone,
+                    ReportingTo = request.ReportingTo,
+                    SkypeId = request.SkypeId,
+                    TwitterId = request.TwitterId,
+                    EmployeeAddress = request.EmployeeAddress,
+                    CityId = request.CityId,
+                    CustomerCompanyId = request.CustomerCompanyId,
+                    SourceId = request.SourceId,
+                    CountryId = request.CountryId,
+                    IsActive = request.IsActive,
+                    ScreenId = 1,
+                    CreatedBy = 1,
+                    UpdatedBy = 1
                 };
+
                 var response = await _contactRepository.CreateContactAsync(contactEntity);
 
                 return new ResponseEntity<Guid>

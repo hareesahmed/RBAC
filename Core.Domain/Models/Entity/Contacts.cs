@@ -14,13 +14,36 @@ namespace Core.Domain.Models.Entity
         [Key]
         [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
         public int Id { get; set; }
-        public Guid ExtId { get; set; }
-        public string ContactName { get; set; }
-        public string Title { get; set; }
-        public string Company { get; set; }
-        public long? CrNumber { get; set; }
-        public string Type { get; set; }
+        public Guid ExtId { get; set; } = Guid.NewGuid();
+        public string ContactOwner { get; set; }
+        public int? LeadSourceId { get; set; }
+        public int? CustId { get; set; }
+        public int? Currency { get; set; }
+        public string FirstName { get; set; }
+        public string LastName { get; set; }
+        public string AccountName { get; set; } 
+        public int? JobTitleId { get; set; }
         public string Email { get; set; }
-        public bool IsActive { get; set; }
+        public string? SecondaryEmail { get; set; }
+        public int? VatId { get; set; }
+        public int? ContactTypeId { get; set; }
+        public string? Shareholder { get; set; }
+        public int? DepartmentId { get; set; }
+        public string? Phone { get; set; }
+        public string? HomePhone { get; set; }
+        public string? OtherPhone { get; set; }
+        public string? Fax { get; set; }
+        public string? Mobile { get; set; }
+        public int? AssistantId { get; set; }
+        public int? AssistantPhone { get; set; }
+        public int? ReportingTo { get; set; }
+        public string? SkypeId { get; set; }
+        public string? TwitterId { get; set; }
+        public int? EmployeeAddress { get; set; }
+        public int? CityId { get; set; }
+        public int? CustomerCompanyId { get; set; }
+        public int? SourceId { get; set; }
+        public int? CountryId { get; set; }
+        public bool IsActive { get; set; } 
     }
 }
