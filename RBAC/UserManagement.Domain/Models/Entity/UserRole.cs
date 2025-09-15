@@ -23,8 +23,7 @@ namespace UserManagement.Domain.Models.Entity
 
         public DateTime? ExpiresAt { get; set; }
 
-        [Required]
-        public string AssignmentContext { get; set; } = "{}";
+        public string? AssignmentContext { get; set; } = "{}";
 
 
         // public User? User { get; set; }

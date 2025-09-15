@@ -169,7 +169,7 @@ WHERE ext_id = @extId AND is_active = true AND is_deleted = false;</value>
  (
      @ExtId, @OrganizationId, @Name, @Code, @Description, @MenuType, 
      true, false, @CreatedBy, @CreatedAt, @UpdatedBy, @UpdatedAt
- );</value>
+ )  RETURNING ext_id;</value>
   </data>
   <data name="Put" xml:space="preserve">
     <value> UPDATE manage_users.navigation_menus SET 

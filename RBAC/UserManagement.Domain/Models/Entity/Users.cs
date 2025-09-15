@@ -58,11 +58,6 @@ namespace UserManagement.Domain.Models.Entity
         public int FailedLoginAttempts { get; set; } = 0;
 
         public DateTime? LockedUntil { get; set; }
-
-        [Required]
-        public string Preferences { get; set; } = "{}";
-
-        // public Organization? Organization { get; set; }
-        // public List<UserRole> UserRoles { get; set; } = new();
+        public string? Preferences { get; set; } = "{}";
     }
 }

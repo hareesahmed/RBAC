@@ -146,7 +146,7 @@
      @ResourceType, @ResourcePath, @HttpMethod, @Description, @IsProtected, 
      @ParentResourceId, @Metadata::jsonb, true, false, 0, 
      @CreatedAt, 0, @UpdatedAt
- );</value>
+ )  RETURNING ext_id;</value>
   </data>
   <data name="Put" xml:space="preserve">
     <value> UPDATE manage_users.resources SET

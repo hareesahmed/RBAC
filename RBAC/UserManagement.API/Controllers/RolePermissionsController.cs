@@ -14,12 +14,9 @@ namespace UserManagement.API.Controllers
     public class RolePermissionsController : ControllerBase
     {
         private readonly IMediator _mediator;
-        private readonly ILogger<RolePermissionsController> _logger;
-
-        public RolePermissionsController(IMediator mediator, ILogger<RolePermissionsController> logger)
+        public RolePermissionsController(IMediator mediator)
         {
             _mediator = mediator;
-            _logger = logger;
         }
 
         [HttpGet("GetRolePermissionByExtId")]

@@ -130,7 +130,7 @@ namespace UserManagement.Infrastructure.ResourceFiles {
         /// (
         ///     @ExtId, @OrganizationId, @Name, @Code, @Description, @MenuType, 
         ///     true, false, @CreatedBy, @CreatedAt, @UpdatedBy, @UpdatedAt
-        /// );.
+        /// )  RETURNING ext_id;.
         /// </summary>
         internal static string Post {
             get {

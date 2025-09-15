@@ -200,6 +200,7 @@ WHERE ext_id = @extId AND is_active = true AND is_deleted = false;</value>
             @IsActive, @IsDeleted,
             @CreatedBy, @CreatedAt,
             @UpdatedBy, @UpdatedAt
-        );</value>
+        )
+  RETURNING ext_id;</value>
   </data>
 </root>

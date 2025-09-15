@@ -27,7 +27,6 @@ namespace UserManagement.Domain.Models.Entity
         public string? BaseUrl { get; set; }
 
         [StringLength(20, ErrorMessage = "Version cannot exceed 20 characters")]
-        [RegularExpression(@"^v?\d+\.\d+\.\d+(-[a-zA-Z0-9]+)*$", ErrorMessage = "Version must follow semantic versioning format (e.g., v1.0.0 or 1.0.0)")]
         public string? Version { get; set; }
 
         public bool IsActive { get; set; }

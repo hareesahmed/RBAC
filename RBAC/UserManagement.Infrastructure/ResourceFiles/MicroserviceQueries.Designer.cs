@@ -134,7 +134,8 @@ namespace UserManagement.Infrastructure.ResourceFiles {
         ///     @ExtId, @Name, @Code, @Description, @BaseUrl, @Version,
         ///     @HealthCheckEndpoint, @DocumentationUrl, @IsActive, @ScreenId,
         ///     @IsDeleted, @CreatedBy, @CreatedAt, @UpdatedBy, @UpdatedAt
-        /// );
+        /// )
+        ///  RETURNING ext_id;
         ///.
         /// </summary>
         internal static string Post {

@@ -91,7 +91,7 @@ namespace UserManagement.Infrastructure.ResourceFiles {
         ///   Looks up a localized string similar to   INSERT INTO manage_users.screen_actions
         ///  (ext_id,screen_id, screen_action_name, screen_action_code, description,action_type, button_text, icon,is_dangerous,requires_confirmation,sort_order,is_active,created_at, updated_at)
         ///  VALUES 
-        ///  (@ExtId,@ScreenId, @Name, @Code,@Description,@ActionType,@ButtonText, @Icon,@IsDangerous,@RequiresConfirmation,@SortOrder,@IsActive, @CreatedAt, @UpdatedAt);.
+        ///  (@ExtId,@ScreenId, @Name, @Code,@Description,@ActionType,@ButtonText, @Icon,@IsDangerous,@RequiresConfirmation,@SortOrder,@IsActive, @CreatedAt, @UpdatedAt)  RETURNING ext_id;.
         /// </summary>
         internal static string Post {
             get {

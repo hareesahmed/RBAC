@@ -14,12 +14,9 @@ namespace UserManagement.API.Controllers
     public class MicroserviceController : ControllerBase
     {
         private readonly IMediator _mediator;
-        private readonly ILogger<MicroserviceController> _logger;
-
-        public MicroserviceController(IMediator mediator, ILogger<MicroserviceController> logger)
+        public MicroserviceController(IMediator mediator)
         {
             _mediator = mediator;
-            _logger = logger;
         }
 
         [HttpGet("GetAllMicroservices")]

@@ -1,6 +1,7 @@
 ﻿using MediatR;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -10,13 +11,32 @@ namespace UserManagement.Application.Microservices.Commands
 {
     public class CreateMicroserviceCommand : IRequest<ResponseEntity<Guid>>
     {
-        public required string Name { get; set; } 
-        public required string Code { get; set; } 
+        [Required(ErrorMessage = "Microservice name is required")]
+        [StringLength(100, MinimumLength = 2, ErrorMessage = "Microservice name must be between 2 and 100 characters")]
+        public  string Name { get; set; }
+
+        [Required(ErrorMessage = "Microservice code is required")]
+        [StringLength(50, MinimumLength = 2, ErrorMessage = "Microservice code must be between 2 and 50 characters")]
+        [RegularExpression(@"^[A-Z0-9_]+$", ErrorMessage = "Microservice code must contain only uppercase letters, numbers, and underscores")]
+        public  string Code { get; set; }
+
+        [StringLength(500, ErrorMessage = "Description cannot exceed 500 characters")]
         public string? Description { get; set; }
+
+        [Url(ErrorMessage = "Invalid base URL format")]
+        [StringLength(500, ErrorMessage = "Base URL cannot exceed 500 characters")]
         public string? BaseUrl { get; set; }
+
+        [StringLength(20, ErrorMessage = "Version cannot exceed 20 characters")]
         public string? Version { get; set; }
-        public bool IsActive { get; set; } = true;
+
+        public bool IsActive { get; set; }
+
+        [StringLength(500, ErrorMessage = "Health check endpoint cannot exceed 500 characters")]
         public string? HealthCheckEndpoint { get; set; }
+
+        [Url(ErrorMessage = "Invalid documentation URL format")]
+        [StringLength(500, ErrorMessage = "Documentation URL cannot exceed 500 characters")]
         public string? DocumentationUrl { get; set; }
     }
 

@@ -19,13 +19,10 @@ namespace UserManagement.Domain.Models.Entity
         public required string Code { get; set; } 
 
         [StringLength(150, ErrorMessage = "Domain cannot exceed 150 characters")]
-        [RegularExpression(@"^[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$", ErrorMessage = "Invalid domain format")]
         public string? Domain { get; set; }
 
         [Required]
         [StringLength(20)]
-        [RegularExpression(@"^(?i)(active|inactive|suspended)$",
-     ErrorMessage = "Status must be active, inactive, or suspended")]
         public string Status { get; set; } = "Active";
 
         [StringLength(50, ErrorMessage = "Subscription plan cannot exceed 50 characters")]
@@ -34,8 +31,7 @@ namespace UserManagement.Domain.Models.Entity
         [Range(1, 10000, ErrorMessage = "Max users must be between 1 and 10000")]
         public int MaxUsers { get; set; } = 100;
 
-        [Required]
-        public string Settings { get; set; } = "{}";
+        public string? Settings { get; set; } = "{}";
         public bool IsActive { get; set; }
 
     }

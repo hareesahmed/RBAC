@@ -91,7 +91,7 @@ namespace UserManagement.Infrastructure.ResourceFiles {
         ///   Looks up a localized string similar to INSERT INTO manage_users.screens 
         ///(ext_id ,microservice_id , screen_name , screen_code , display_name , description , screen_type , route_path , parent_screen_id ,icon ,sort_order ,is_menu_item ,is_active,metadata ,created_at , updated_at, created_by , updated_by )
         ///VALUES 
-        ///(@ExtId,@MicroserviceId, @Name, @Code, @DisplayName,@Description,@ScreenType,@RoutePath, @ParentScreenId,@Icon,@SortOrder,@IsMenuItem,@IsActive,@Metadata::jsonb, @CreatedAt, @UpdatedAt, @CreatedBy, @UpdatedBy);.
+        ///(@ExtId,@MicroserviceId, @Name, @Code, @DisplayName,@Description,@ScreenType,@RoutePath, @ParentScreenId,@Icon,@SortOrder,@IsMenuItem,@IsActive,@Metadata::jsonb, @CreatedAt, @UpdatedAt, @CreatedBy, @UpdatedBy)  RETURNING ext_id;.
         /// </summary>
         internal static string Post {
             get {

@@ -14,12 +14,9 @@ namespace UserManagement.API.Controllers
     public class ResourcesController : ControllerBase
     {
         private readonly IMediator _mediator;
-        private readonly ILogger<ResourcesController> _logger;
-
-        public ResourcesController(IMediator mediator, ILogger<ResourcesController> logger)
+        public ResourcesController(IMediator mediator)
         {
             _mediator = mediator;
-            _logger = logger;
         }
 
         [HttpGet("GetAllResources")]

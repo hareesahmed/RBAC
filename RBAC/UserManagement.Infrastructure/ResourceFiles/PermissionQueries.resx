@@ -181,6 +181,6 @@ WHERE ext_id = @ExtId;</value>
    is_system_permission, ""is_active"", created_at, updated_at)
   VALUES
   (@ExtId, @ResourceId, @Name, @Code, @Action, @Description, 
-   @IsSystemPermission, @IsActive, @CreatedAt, @UpdatedAt);</value>
+   @IsSystemPermission, @IsActive, @CreatedAt, @UpdatedAt)  RETURNING ext_id;</value>
   </data>
 </root>

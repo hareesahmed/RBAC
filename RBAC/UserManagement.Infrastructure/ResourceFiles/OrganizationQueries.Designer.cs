@@ -124,7 +124,7 @@ namespace UserManagement.Infrastructure.ResourceFiles {
         ///   Looks up a localized string similar to  INSERT INTO manage_users.organizations 
         /// (ext_id, org_name, org_code, domain, org_status, subscription_plan, max_users, settings, created_at, updated_at, created_by, updated_by,is_active)
         /// VALUES 
-        /// (@ExtId, @Name, @Code, @Domain, @Status, @SubscriptionPlan, @MaxUsers, @Settings::jsonb, @CreatedAt, @UpdatedAt, @CreatedBy, @UpdatedBy,@IsActive);.
+        /// (@ExtId, @Name, @Code, @Domain, @Status, @SubscriptionPlan, @MaxUsers, @Settings::jsonb, @CreatedAt, @UpdatedAt, @CreatedBy, @UpdatedBy,@IsActive)  RETURNING ext_id;.
         /// </summary>
         internal static string Post {
             get {

@@ -14,12 +14,9 @@ namespace UserManagement.API.Controllers
     public class NavigationMenusController : ControllerBase
     {
         private readonly IMediator _mediator;
-        private readonly ILogger<NavigationMenusController> _logger;
-
-        public NavigationMenusController(IMediator mediator, ILogger<NavigationMenusController> logger)
+        public NavigationMenusController(IMediator mediator)
         {
             _mediator = mediator;
-            _logger = logger;
         }
 
         [HttpGet("GetAllNavigationMenus")]

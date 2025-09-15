@@ -25,14 +25,12 @@ namespace UserManagement.Domain.Models.Entity
 
         [Required(ErrorMessage = "Resource type is required")]
         [StringLength(50, ErrorMessage = "Resource type cannot exceed 50 characters")]
-        [RegularExpression(@"^(API|PAGE|COMPONENT|FEATURE|SERVICE)$", ErrorMessage = "Resource type must be API, PAGE, COMPONENT, FEATURE, or SERVICE")]
         public  required string ResourceType { get; set; } 
 
         [StringLength(500, ErrorMessage = "Resource path cannot exceed 500 characters")]
         public string? ResourcePath { get; set; }
 
         [StringLength(10, ErrorMessage = "HTTP method cannot exceed 10 characters")]
-        [RegularExpression(@"^(GET|POST|PUT|DELETE|PATCH|HEAD|OPTIONS)$", ErrorMessage = "Invalid HTTP method")]
         public string? HttpMethod { get; set; }
 
         [StringLength(500, ErrorMessage = "Description cannot exceed 500 characters")]
@@ -41,19 +39,8 @@ namespace UserManagement.Domain.Models.Entity
         public bool IsProtected { get; set; } 
 
         public int? ParentResourceId { get; set; }
-
-        [Required]
-        public string Metadata { get; set; } = "{}";       
+        public string? Metadata { get; set; } = "{}";       
         public bool IsActive { get; set; } 
 
-        // Navigation properties
-        [JsonIgnore]
-        public Screen? Screen { get; set; }
-
-        [JsonIgnore]
-        public Microservice? Microservice { get; set; }
-
-        [JsonIgnore]
-        public List<Permission> Permissions { get; set; } = new();
     }
 }

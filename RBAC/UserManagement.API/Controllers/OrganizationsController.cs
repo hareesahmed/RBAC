@@ -14,12 +14,9 @@ namespace UserManagement.API.Controllers
     public class OrganizationsController : ControllerBase
     {
         private readonly IMediator _mediator;
-        private readonly ILogger<OrganizationsController> _logger;
-
-        public OrganizationsController(IMediator mediator, ILogger<OrganizationsController> logger)
+        public OrganizationsController(IMediator mediator)
         {
             _mediator = mediator;
-            _logger = logger;
         }
 
         [HttpGet("GetAllOrganizations")]

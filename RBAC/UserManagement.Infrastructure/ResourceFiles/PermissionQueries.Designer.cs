@@ -127,7 +127,7 @@ namespace UserManagement.Infrastructure.ResourceFiles {
         ///   is_system_permission, &quot;&quot;is_active&quot;&quot;, created_at, updated_at)
         ///  VALUES
         ///  (@ExtId, @ResourceId, @Name, @Code, @Action, @Description, 
-        ///   @IsSystemPermission, @IsActive, @CreatedAt, @UpdatedAt);.
+        ///   @IsSystemPermission, @IsActive, @CreatedAt, @UpdatedAt)  RETURNING ext_id;.
         /// </summary>
         internal static string Post {
             get {

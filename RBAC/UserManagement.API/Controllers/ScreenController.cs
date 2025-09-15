@@ -14,12 +14,9 @@ namespace UserManagement.API.Controllers
     public class ScreenController : ControllerBase
     {
         private readonly IMediator _mediator;
-        private readonly ILogger<ScreenController> _logger;
-
-        public ScreenController(IMediator mediator, ILogger<ScreenController> logger)
+        public ScreenController(IMediator mediator)
         {
             _mediator = mediator;
-            _logger = logger;
         }
 
         [HttpGet("GetAllScreen")]

@@ -28,9 +28,16 @@ namespace UserManagement.UnitTesting.UnitTestCases.Users
         public async Task GetUsers_ReturnsOkResult()
         {
             var users = new List<User>
-            {
-                new User { Username = "JohnDoe", Email = "john@example.com" }
-            };
+             {
+                    new User
+                    {
+                        Username = "JohnDoe",
+                        Email = "john@example.com",
+                        PasswordHash = "john.doe",
+                        FirstName = "John",
+                        LastName = "Doe"
+                    }
+                };
             var response = new ResponseEntity<IEnumerable<User>>
             {
                 Result = users,
@@ -51,7 +58,14 @@ namespace UserManagement.UnitTesting.UnitTestCases.Users
         [Fact]
         public async Task GetUserByExtId_ReturnsOkResult()
         {
-            var user = new User { Username = "JaneDoe", Email = "jane@example.com" };
+            var user = new User
+            {
+                Username = "JaneDoe",
+                Email = "jane@example.com",
+                PasswordHash = "secure.hash",
+                FirstName = "Jane",
+                LastName = "Doe"
+            };
             var response = new ResponseEntity<User>
             {
                 Result = user,

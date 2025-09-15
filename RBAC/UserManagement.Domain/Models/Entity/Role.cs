@@ -25,9 +25,7 @@ namespace UserManagement.Domain.Models.Entity
         [StringLength(500, ErrorMessage = "Description cannot exceed 500 characters")]
         public string? Description { get; set; }
 
-        [Required]
         [StringLength(20)]
-        [RegularExpression(@"^(system|custom|department|project)$", ErrorMessage = "Role type must be system, custom, department, or project")]
         public string RoleType { get; set; } = "custom";
 
         public bool IsActive { get; set; } = true;

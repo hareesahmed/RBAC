@@ -20,7 +20,6 @@ namespace UserManagement.Domain.Models.Entity
 
         [Required(ErrorMessage = "Action is required")]
         [StringLength(50, ErrorMessage = "Action cannot exceed 50 characters")]
-        [RegularExpression(@"^(CREATE|READ|UPDATE|DELETE|EXECUTE|MANAGE)$", ErrorMessage = "Action must be CREATE, READ, UPDATE, DELETE, EXECUTE, or MANAGE")]
         public required string Action { get; set; }
 
         [StringLength(500, ErrorMessage = "Description cannot exceed 500 characters")]

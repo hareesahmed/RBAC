@@ -14,23 +14,17 @@ namespace UserManagement.API.Controllers
     public class PermissionsController : ControllerBase
     {
         private readonly IMediator _mediator;
-        private readonly ILogger<PermissionsController> _logger;
 
-        public PermissionsController(IMediator mediator, ILogger<PermissionsController> logger)
+        public PermissionsController(IMediator mediator)
         {
             _mediator = mediator;
-            _logger = logger;
         }
 
         [HttpGet("GetAllPermissions")]
         public async Task<ActionResult<ResponseEntity<IEnumerable<Permission>>>> GetAllPermissions()
         {
-            _logger.LogInformation("GetAllPermissions request received");
 
             var result = await _mediator.Send(new GetAllPermissionsQuery());
-
-            _logger.LogInformation("Retrieved {Count} permissions", result?.Result?.Count() ?? 0);
-
             return StatusCode(result.StatusCode, result);
         }
 
