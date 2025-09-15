@@ -25,31 +25,15 @@ namespace UserManagement.API.Controllers
         [HttpGet("GetRolePermissionByExtId")]
         public async Task<ActionResult<ResponseEntity<RolePermission?>>> GetRolePermissionByExtId(Guid extId)
         {
-            _logger.LogInformation("GetRolePermissionByExtId request received for Id: {ExtId}", extId);
 
             var result = await _mediator.Send(new GetRolePermissionsByExtIdQuery { ExtId = extId });
-
-            if (result == null)
-            {
-                _logger.LogWarning("No role permission found for Id: {ExtId}", extId);
-            }
-            else
-            {
-                _logger.LogInformation("Successfully retrieved role permission for Id: {ExtId}", extId);
-            }
-
             return StatusCode(result?.StatusCode ?? 200, result);
         }
 
         [HttpPost("CreateRolePermissions")]
         public async Task<ActionResult<ResponseEntity<Guid>>> CreateRolePermissions([FromBody] CreateRolePermissionCommand command)
         {
-            _logger.LogInformation("CreateRolePermissions request received: {@Command}", command);
-
             var result = await _mediator.Send(command);
-
-            _logger.LogInformation("RolePermission created successfully with Id: {RolePermissionId}", result?.Result);
-
             return StatusCode(result.StatusCode, result);
         }
     }
